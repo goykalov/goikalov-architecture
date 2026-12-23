@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goykalov.github.io/goikalov-architecture/sitemap.xml

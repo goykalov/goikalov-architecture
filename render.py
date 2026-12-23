@@ -1,11 +1,12 @@
 """Generate the static portfolio and Russian profile. Run with python3 render.py."""
 import json
+import re
 from pathlib import Path
 from html import escape as esc
 
 BASE = Path(__file__).parent
 OUT = BASE/'dist'
-ROOT = 'https://goikalov-architecture.grisagojkalov.chatgpt.site'
+ROOT = 'https://goykalov.github.io/goikalov-architecture'
 NAME = 'Grigorii Goikalov'
 EMAIL = 'grisha.goykalov@mail.ru'
 CHANNEL = 'https://t.me/grisha_goy'
@@ -215,6 +216,15 @@ def ru_footer():
 <div class="social"><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">Telegram</a><a href="{CHANNEL}" target="_blank" rel="noopener noreferrer">Канал</a><a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
 <div class="fine"><span>© 2026 {RU_NAME}</span><a href="#top">Наверх</a></div></footer>"""
 
+def portable_links(html, path):
+    """Keep local links inside the site even when hosted at a subdirectory."""
+    prefix = '../' * (path.count('/') - 1) or './'
+    html = re.sub(r'(\b(?:src|href|poster)=")/(?!/)', lambda m: m[1]+prefix, html)
+    def candidates(match):
+        entries = [item.strip() for item in match[1].split(',')]
+        return 'srcset="'+', '.join(prefix+x[1:] if x.startswith('/') else x for x in entries)+'"'
+    return re.sub(r'srcset="([^"]*)"', candidates, html)
+
 def make(path,title,description,content,cover='modelcover.webp', extra=None):
     target=OUT/path.strip('/')
     target.mkdir(parents=True,exist_ok=True)
@@ -231,7 +241,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
     schema=metadata(path,title,description,cover,extra,lang)
-    (target/'index.html').write_text(f"""<!doctype html>
+    document=f"""<!doctype html>
 <html lang="{lang}" id="top">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -241,6 +251,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <meta name="author" content="{'Гойкалов Григорий' if ru else NAME}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{ROOT+path}">
+<link rel="sitemap" type="application/xml" href="{ROOT}/sitemap.xml">
 {alternates}
 <meta property="og:locale" content="{'ru_RU' if ru else 'en_US'}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{RU_NAME if ru else NAME}">
@@ -261,7 +272,8 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <main id="main" class="wrap" tabindex="-1">
 {content}
 </main>{ru_footer() if ru else footer(home)}
-</body></html>""")
+</body></html>"""
+    (target/'index.html').write_text(portable_links(document, path), encoding='utf-8')
 
 
 def art(p):
@@ -438,6 +450,6 @@ if __name__=='__main__':
     drawings()
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>2026-12-23</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>2026-12-24</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
-
+    (OUT/'.nojekyll').touch()

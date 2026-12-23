@@ -1,19 +1,19 @@
 # Grigorii Goikalov · Computational Architecture
 
-[Portfolio](https://goikalov-architecture.grisagojkalov.chatgpt.site/) · [Григорий Гойкалов — проекты и контакты](https://goikalov-architecture.grisagojkalov.chatgpt.site/ru/) · [Portfolio PDF](https://goikalov-architecture.grisagojkalov.chatgpt.site/portfolio.pdf)
+[Portfolio on GitHub Pages](https://goykalov.github.io/goikalov-architecture/) · [Григорий Гойкалов — проекты и контакты](https://goykalov.github.io/goikalov-architecture/ru/) · [Portfolio PDF](https://goykalov.github.io/goikalov-architecture/portfolio.pdf)
 
 I use drawings and 3D surveys to build parametric models in Rhino and Grasshopper. For *Nalichnik*, I used depth maps from those models to guide ornament generation in ComfyUI, then tested the relief in a 1:10 print.
 
-[![The Nalichnik scale model](dist/images/link-modelcover.jpg)](https://goikalov-architecture.grisagojkalov.chatgpt.site/work/nalichnik/)
+[![The Nalichnik scale model](dist/images/link-modelcover.jpg)](https://goykalov.github.io/goikalov-architecture/work/nalichnik/)
 
 ## Selected work
 
-- [Nalichnik](https://goikalov-architecture.grisagojkalov.chatgpt.site/work/nalichnik/) — depth conditioning and additive fabrication, with V. Pivaev
-- [Chamya](https://goikalov-architecture.grisagojkalov.chatgpt.site/work/chamya/) — a floodplain house on branching timber supports
-- [Northern Hemiun](https://goikalov-architecture.grisagojkalov.chatgpt.site/work/hemiun/) — an anamorphic installation on permafrost
-- [Garnet Bracelet](https://goikalov-architecture.grisagojkalov.chatgpt.site/work/garnet/) — a double-height interior, with Kirill Zakhlebaev
-- [Koporye Fortress](https://goikalov-architecture.grisagojkalov.chatgpt.site/work/koporye/) — a survey reconstructed from roughly 3,000 photographs
-- [Selected drawings](https://goikalov-architecture.grisagojkalov.chatgpt.site/drawings/)
+- [Nalichnik](https://goykalov.github.io/goikalov-architecture/work/nalichnik/) — depth conditioning and additive fabrication, with V. Pivaev
+- [Chamya](https://goykalov.github.io/goikalov-architecture/work/chamya/) — a floodplain house on branching timber supports
+- [Northern Hemiun](https://goykalov.github.io/goikalov-architecture/work/hemiun/) — an anamorphic installation on permafrost
+- [Garnet Bracelet](https://goykalov.github.io/goikalov-architecture/work/garnet/) — a double-height interior, with Kirill Zakhlebaev
+- [Koporye Fortress](https://goykalov.github.io/goikalov-architecture/work/koporye/) — a survey reconstructed from roughly 3,000 photographs
+- [Selected drawings](https://goykalov.github.io/goikalov-architecture/drawings/)
 
 ## Local preview
 
@@ -28,6 +28,8 @@ Open [the English portfolio](http://127.0.0.1:8000/) or [the Russian profile](ht
 ## Editing
 
 Run `python3 render.py` from the repository root after changing project data or templates. The generator uses the Python standard library. It writes the HTML pages, favicon, sitemap and robots.txt. Image dimensions and responsive variants are listed in `dimensions.json`. CSS, JavaScript, the PDF, fonts, images and video live directly in `dist/`.
+
+GitHub Pages serves the contents of `dist/` from the root of the `gh-pages` branch. The `main` branch holds the build script and source files. After rebuilding, publish the contents of `dist/`, including `.nojekyll`, to `gh-pages`.
 
 The canonical URLs point to the public portfolio. Keep `ROOT` in `render.py` in sync with the primary domain and the sitemap dates with the actual page changes. Search engine verification files are deployment-specific.
 

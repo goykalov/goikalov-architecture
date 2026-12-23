@@ -1,10 +1,11 @@
 'use strict';
 (() => {
+  const siteRoot = new URL("./", document.currentScript.src);
   // Retain links shared before the project pages had permanent URLs.
   const legacy = location.hash.match(/^#project\/(nalichnik|chamya|hemiun|garnet|koporye)$/);
-  if (legacy) return location.replace('/work/' + legacy[1] + '/');
+  if (legacy) return location.replace(new URL('work/' + legacy[1] + '/', siteRoot));
   if (['#projects','#compare','#drawings'].includes(location.hash)) {
-    return location.replace(location.hash === '#drawings' ? '/drawings/' : '/work/');
+    return location.replace(new URL(location.hash === '#drawings' ? 'drawings/' : 'work/', siteRoot));
   }
   const header = document.querySelector('.top');
   const menu = document.getElementById('menu');

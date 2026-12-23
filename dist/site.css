@@ -1,4 +1,4 @@
-@font-face{font-family:Manrope;src:url('/fonts/manrope-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('fonts/manrope-regular.woff') format('woff');font-weight:400;font-display:swap}
 
 :root {
   color-scheme:dark;
@@ -57,7 +57,7 @@ img,video{height:auto;max-width:100%;width:100%}
 .chamya .side-frame img{object-position:50% 79%}
 .hemiun .side-frame img{object-position:58% 90%}
 .film-slot video{filter:grayscale(1);object-fit:contain;background:#0c0c0c}
-.film-slot{background:#0c0c0c url("/images/prototype-640.webp") center/contain no-repeat}
+.film-slot{background:#0c0c0c url("images/prototype-640.webp") center/contain no-repeat}
 .caption{grid-area:2/1/3/2;display:block;width:fit-content;max-width:100%}
 .caption .meta{color:var(--dim)}
 
@@ -412,7 +412,7 @@ body:has(dialog[open]){overflow:hidden}
 
 
 /* The English edition only requests the Latin font. */
-@font-face{font-family:Manrope;src:url('/fonts/manrope-cyrillic.woff') format('woff');font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url('fonts/manrope-cyrillic.woff') format('woff');font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 .profile-links{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .russian .masthead h1{font-size:min(7.25vw,9.7rem);word-spacing:.04em}
 .russian .tile p{font-size:clamp(1rem,1.08vw,1.35rem);text-wrap:pretty;max-width:45ch}

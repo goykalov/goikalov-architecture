@@ -96,7 +96,7 @@ captions = {
  'grigorii':'Portrait of Grigorii Goikalov',
  'study-1':'Saint Basil’s Cathedral, red ink',
  'study-2':'Constructing the head, work in progress',
- 'study-3':'Interior study after an architectural print',
+ 'study-3':'Vaulted interior, graphite study',
  'study-4':'Michelangelo’s David, plaster cast study',
  'study-5':'Figure group, copy study',
  'study-6':'Geometric solids in perspective',
@@ -104,7 +104,7 @@ captions = {
  'study-8':'Plaster cast in the studio',
  'study-9':'Watercolours and architectural sketches',
  'study-10':'Study of a bearded head in graphite',
- 'study-11':'A vaulted interior drawn on site'
+ 'study-11':'The drawing held up to the original interior'
 }
 bio = 'I study architecture at the Ioganson Art Lyceum of the Russian Academy of Arts. I build parametric models from drawings and 3D scans, then use their geometry to guide image generation in ComfyUI.'
 tools = 'Rhino, Grasshopper, Python, ComfyUI, ControlNet, Metashape, Revit and 3ds Max.'

@@ -31,6 +31,6 @@ Run `python3 render.py` from the repository root after changing project data or 
 
 GitHub Pages serves the contents of `dist/` from the root of the `gh-pages` branch. The `main` branch holds the build script and source files. After rebuilding, publish the contents of `dist/`, including `.nojekyll`, to `gh-pages`.
 
-The canonical URLs point to the public portfolio. Keep `ROOT` in `render.py` in sync with the primary domain and the sitemap dates with the actual page changes. Search engine verification files are deployment-specific.
+The canonical URLs point to the public portfolio. Keep `ROOT` in `render.py` in sync with the primary domain and the sitemap dates with the actual page changes. Keep the Google Search Console verification file in `dist/` unchanged on future deployments. It must remain available at the root of the published portfolio.
 
 Manrope is distributed under the [SIL Open Font License](dist/fonts/OFL.txt). Project credits are listed on the individual pages.

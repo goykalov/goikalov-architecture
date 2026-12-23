@@ -30,20 +30,6 @@ items = [
    topic="From relief to prototype",
    body="We split the surround into a crown, two jambs and a sill. The proposed PETG assembly follows the existing window opening. A 1:10 print let us examine the fine tracery and the depth of the relief in raking light.",
    plates=[["carving","relief"],["nalichnik","facade"]]),
- dict(id="chamya", name="Chamya", type="Floodplain dwelling", year=2026, cover="board",hero="board",pair="chamya",
-   subtitle="Recursive branching in a glulam support system",
-   text="A triangular dwelling sits above a floodplain on branching glulam supports. Three rounds of subdivision turn a single stem into 27 branches beneath a continuous band of weathering steel.",
-   note="Third prize, Young Artist category · Igor Minakov Award, 2026.", links=[("minakov","Exhibition at the Repin Academy")],
-   topic="Ternary branching",
-   body="I used the same three-way division at the scale of the plan and the support. The rooms gather around a central void. Below, the branches fan out towards the floor plate, leaving the ground open to seasonal flooding.",
-   plates=[["sketches","recursion"],["floor","elevation"],["chamya"]]),
- dict(id="hemiun",name="Northern Hemiun",type="Arctic installation",year=2026,cover="frost",hero="frost",pair="pavilion",
-   subtitle="Anamorphic structure on permafrost",
-   text="From one viewpoint, the tips of a radial array of posts trace a pyramid. A few steps sideways dissolve the outline. In winter, drifting snow fills the gaps between the posts.",
-   note="Concept proposal · Permafrost landscape.", links=[],
-   topic="Differential settlement",
-   body="The proposal places the posts on helical piles. If the ground thaws unevenly, relative movement between the supports would distort the silhouette. The sharp outline depends on the ground beneath it as much as on the viewer’s position.",
-   plates=[["winter","snow"],["pavilion"]]),
  dict(id="garnet",name="Garnet Bracelet",type="Residential interior",year=2026,cover="hearth",hero="hearth",pair="rug",
    subtitle="Section, joinery and daylight in a double-height room",
    text="A timber mezzanine brings the ceiling down over the kitchen and leaves the living room open to the full height of the glazing. A continuous run of built-in joinery connects the two spaces.",
@@ -52,9 +38,23 @@ items = [
    topic="Material junctions",
    body="At the hearth, a low stone plinth meets a full-height timber panel. The relief on the adjacent wall catches light from the side. As the sun moves, the shadow of the mullions crosses the red rug and shifts the focus from the window to the fireplace.",
    plates=[["garnet","rug"],["interior-sketch","kitchen"]]),
+ dict(id="hemiun",name="Northern Hemiun",type="Arctic installation",year=2026,cover="frost",hero="frost",pair="pavilion",
+   subtitle="Anamorphic structure on permafrost",
+   text="From one viewpoint, the tips of a radial array of posts trace a pyramid. A few steps sideways dissolve the outline. In winter, drifting snow fills the gaps between the posts.",
+   note="Concept proposal · Permafrost landscape.", links=[],
+   topic="Differential settlement",
+   body="The proposal places the posts on helical piles. If the ground thaws unevenly, relative movement between the supports would distort the silhouette. The sharp outline depends on the ground beneath it as much as on the viewer’s position.",
+   plates=[["winter","snow"],["pavilion"]]),
+ dict(id="chamya", name="Chamya", type="Floodplain dwelling", year=2026, cover="board",hero="board",pair="chamya",
+   subtitle="Recursive branching in a glulam support system",
+   text="A triangular dwelling sits above a floodplain on branching glulam supports. Three rounds of subdivision turn a single stem into 27 branches beneath a continuous band of weathering steel.",
+   note="Third prize, Young Artist category · Igor Minakov Award, 2026.", links=[("minakov","Exhibition at the Repin Academy")],
+   topic="Ternary branching",
+   body="I used the same three-way division at the scale of the plan and the support. The rooms gather around a central void. Below, the branches fan out towards the floor plate, leaving the ground open to seasonal flooding.",
+   plates=[["sketches","recursion"],["floor","elevation"],["chamya"]]),
  dict(id="koporye",name="Koporye Fortress",type="Heritage survey",year=2026,cover="survey",hero="fortress",pair="fortress",
    subtitle="Multi-scale photogrammetry and mesh reconstruction",
-   text="I used around 3,000 photographs to reconstruct Koporye Fortress at two scales. A site model records the enceinte and gate towers. A denser model isolates the northern curtain wall.",
+   text="I used around 3,000 photographs to reconstruct Koporye Fortress at two scales. A site model records the perimeter walls and gate towers. A denser model isolates the northern curtain wall.",
    note="Presented to the Committee for Urban Planning and Architecture, Saint Petersburg.",links=[],
    topic="The missing wall",
    body="I read the wall alignment in plan from the point cloud, then compared it with the surviving masonry at the tower. The proposed metal mesh traces the lost volume while keeping the irregular edge of the ruin visible through it.",
@@ -64,7 +64,7 @@ captions = {
  'modelcover':'The 1:10 printed window surround held against a brick façade',
  'board':'Chamya competition board for the Igor Minakov Award, with the original Russian annotations',
  'frost':'Oblique aerial view through the radial array of snow-covered posts',
- 'hearth':'The stone hearth, fluted wall and stair in the double-height living room',
+ 'hearth':'The stone hearth, textured wall and stair in the double-height living room',
  'relief':'Three-dimensional relief model of the crown, jambs and sill',
  'map1':'First source height map in cluster A',
  'map2':'Second source height map in cluster A',
@@ -95,13 +95,16 @@ captions = {
  'wall':'Aerial view of the proposed intervention at the tower',
  'grigorii':'Portrait of Grigorii Goikalov',
  'study-1':'Saint Basil’s Cathedral, red ink',
+ 'study-2':'Constructing the head, work in progress',
  'study-3':'Interior study after an architectural print',
  'study-4':'Michelangelo’s David, plaster cast study',
  'study-5':'Figure group, copy study',
  'study-6':'Geometric solids in perspective',
  'study-7':'Architectural capriccio, copy study',
  'study-8':'Plaster cast in the studio',
- 'study-10':'Study of a bearded head in graphite'
+ 'study-9':'Watercolours and architectural sketches',
+ 'study-10':'Study of a bearded head in graphite',
+ 'study-11':'A vaulted interior drawn on site'
 }
 bio = 'I study architecture at the Ioganson Art Lyceum of the Russian Academy of Arts. I build parametric models from drawings and 3D scans, then use their geometry to guide image generation in ComfyUI.'
 tools = 'Rhino, Grasshopper, Python, ComfyUI, ControlNet, Metashape, Revit and 3ds Max.'
@@ -141,11 +144,14 @@ def refs(items):
     lead='<span class="press-label">Press</span>' if items and items[0][0] =='tatlin' else ''
     return '<div class="refs">'+lead+''.join(link(k,name) for k,name in items)+'</div>' if items else ''
 
-def header(home):
+def header(path):
+    home=path=='/'
+    work_current=' aria-current="page"' if path=='/work/' else (' aria-current="location"' if path.startswith('/work/') else '')
+    art_current=' aria-current="page"' if path=='/drawings/' else ''
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
 <a href="/" class="signature" aria-label="Grigorii Goikalov, home">{mark}{'' if home else '<span>Grigorii Goikalov</span>'}</a>
-<nav id="menu" aria-label="Main"><a href="/work/">{grid} Projects</a><a href="/#recognition">Recognition</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+<nav id="menu" aria-label="Main"><a href="/work/"{work_current}>{grid} Projects</a><a href="/drawings/"{art_current}>Artworks</a><a href="/#recognition">Recognition</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
 <a href="/portfolio.pdf" target="_blank" rel="noopener" class="pdf" aria-label="Open English portfolio PDF">{paper}<span>Portfolio </span>PDF</a>
 <button id="menu-switch" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true"></span></button>
 </header>"""
@@ -156,6 +162,7 @@ def footer(home):
 <div class="social"><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">Telegram</a><a href="{CHANNEL}" target="_blank" rel="noopener noreferrer">Journal</a><a href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
 <div class="fine"><span>© 2026 Grigorii Goikalov</span><a href="#top">Back to top</a></div></footer>"""
 
+RU_LISTING = 'Гойкалов Григорий'
 RU_NAME = 'Григорий Гойкалов'
 GITHUB = 'https://github.com/goykalov'
 PERSON_ID = ROOT+'/#grigorii-goikalov'
@@ -168,7 +175,7 @@ def person(ru):
         '@type':'Person', '@id':PERSON_ID, 'name':name,
         'givenName':'Григорий' if ru else 'Grigorii',
         'familyName':'Гойкалов' if ru else 'Goikalov',
-        'alternateName':[NAME if ru else RU_NAME, 'Гойкалов Григорий', 'Grigoriy Goykalov'],
+        'alternateName':[NAME if ru else RU_NAME, RU_LISTING, 'Grigory Goikalov', 'Grigoriy Goykalov'],
         'url':ROOT+'/', 'image':ROOT+'/images/grigorii.webp',
         'sameAs':[CHANNEL, INSTAGRAM, GITHUB],
         'knowsAbout':['Вычислительная архитектура' if ru else 'Computational architecture',
@@ -205,7 +212,7 @@ def ru_header():
     return f"""<a class="skip" href="#main">К содержанию</a>
 <header class="top wrap">
 <a href="/" class="signature" hreflang="en" aria-label="Grigorii Goikalov, English portfolio">{mark}</a>
-<nav id="menu" aria-label="Навигация"><a href="#work">{grid} Проекты</a><a href="#recognition">Награды</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
+<nav id="menu" aria-label="Навигация"><a href="#work">{grid} Проекты</a><a href="/drawings/" hreflang="en">Искусство</a><a href="#recognition">Награды</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
 <a href="/" lang="en" hreflang="en" class="pdf">English</a>
 <button id="menu-switch" type="button" aria-expanded="false" aria-controls="menu" hidden>Меню <span aria-hidden="true"></span></button>
 </header>"""
@@ -232,8 +239,13 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
     ru=path=='/ru/'
     lang='ru' if ru else 'en'
     card_key=Path(cover).stem
-    card=f'link-{card_key}.jpg'
-    card_alt='Напечатанный на 3D-принтере макет наличника в масштабе 1:10' if ru else captions[card_key]
+    if card_key=='modelcover':
+        card='nalichnik-brick.jpg'
+        card_width,card_height=960,1080
+    else:
+        card=f'link-{card_key}.jpg'
+        card_width,card_height=1200,630
+    card_alt='Белый макет резного наличника в масштабе 1:10 на фоне кирпичной стены' if ru else captions[card_key]
     alternates=''
     if home or ru:
         alternates='\n'.join(f'<link rel="alternate" hreflang="{code}" href="{ROOT+address}">' for code,address in LANGUAGES.items())
@@ -248,7 +260,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#101010">
-<meta name="author" content="{'Гойкалов Григорий' if ru else NAME}">
+<meta name="author" content="{RU_LISTING if ru else NAME}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{ROOT+path}">
 <link rel="sitemap" type="application/xml" href="{ROOT}/sitemap.xml">
@@ -257,18 +269,18 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{RU_NAME if ru else NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{ROOT+path}"><meta property="og:image" content="{ROOT}/images/{card}">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="{card_width}"><meta property="og:image:height" content="{card_height}">
 <meta property="og:image:alt" content="{esc(card_alt)}"><meta name="twitter:image" content="{ROOT}/images/{card}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="{esc(card_alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=17">
 <link rel="stylesheet" href="/section-cut.css">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/site.js"></script>
+<script defer src="/site.js?v=17"></script>
 <script defer src="/section-cut.js"></script>
 </head>
-<body class="{'home' if home else 'russian' if ru else 'inside'}">{ru_header() if ru else header(home)}
+<body class="{'home' if home else 'russian' if ru else 'inside'}">{ru_header() if ru else header(path)}
 <main id="main" class="wrap" tabindex="-1">
 {content}
 </main>{ru_footer() if ru else footer(home)}
@@ -283,12 +295,14 @@ def summary(p):
     return f'{p["type"]}<span class="divider" aria-hidden="true"></span>{p["year"]}'
 
 def slide(p,i):
-    a=photo(p['cover'],'(max-width: 700px) 92vw, 37vw' if i<3 else '(max-width: 700px) 92vw, 61vw',first=(i==0))
+    a=photo(p['cover'],'(max-width: 700px) 92vw, 37vw' if p['id'] not in ('garnet','koporye') else '(max-width: 700px) 92vw, 61vw',first=(i==0))
     target=art(p)
     if p['id']=='nalichnik':
-        second="""<figure class="film-slot"><video id="hero-video" width="1280" height="736" controls muted loop playsinline preload="none" poster="/images/prototype-640.webp" aria-label="Printing the Nalichnik scale model in 3D"><source src="/media/printing.mp4" type="video/mp4"><a href="/media/printing.mp4">Watch the 3D print</a></video></figure>"""
+        second="""<a class="film-slot" href="/media/printing.mp4" aria-label="Play video of the Nalichnik model being printed">
+<video id="hero-video" width="1280" height="736" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="/images/prototype-640.webp" aria-hidden="true"><source src="/media/printing.mp4" type="video/mp4"></video></a>"""
     else:
-        second=f'<a href="{target}" class="side-frame" aria-hidden="true" tabindex="-1">{photo(p["pair"],"58vw",alt="")}</a>'
+        pair_size='58vw' if p['id'] in ('chamya','hemiun') else '36vw'
+        second=f'<a href="{target}" class="side-frame" aria-hidden="true" tabindex="-1">{photo(p["pair"],pair_size,alt="")}</a>'
     return f"""<div class="slide {p['id']}">
 <div class="stage-media">
 <a class="cover-frame" href="{target}" aria-label="View {p['name']}">{a}</a>
@@ -315,24 +329,29 @@ def home():
 <section class="profile" id="about">
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw')}</div>
 <div class="bio"><h2>About</h2><p>{bio}</p>
-<div class="profile-links"><a class="line-link" href="/drawings/">Selected drawings</a>
+<div class="profile-links"><a class="line-link" href="/drawings/">Artworks</a>
 <a class="line-link" href="/ru/" hreflang="ru">Profile in Russian</a>
 <a class="line-link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
 <div class="toolbox"><h3>Tools</h3><p>{tools}</p>
 <h3>Training</h3><p>Revit for Architects, ITMO University, 2026.</p></div>
 </section>"""
-    make('/',NAME+' — Computational Architecture','Selected projects, research and drawings by Grigorii Goikalov, an architecture student in Saint Petersburg working with computational design and generative AI.',body)
+    make('/',NAME+' — Computational Architecture','Architecture, drawings and research by Grigorii Goikalov. Parametric modelling, photogrammetry and generative design in Saint Petersburg.',body)
+
+def tile_size(p):
+    if p['id']=='koporye':
+        return '(max-width: 1050px) 94vw, 62vw'
+    return '(max-width: 700px) 94vw, (max-width: 1050px) 46vw, 31vw'
 
 def index():
-    cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],'(max-width: 700px) 94vw, (max-width: 1050px) 46vw, 31vw' if i < 3 else '(max-width: 700px) 94vw, 46vw',first=(i==0))}</div>
+    cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
-    make('/work/','Selected projects — '+NAME,'Five architecture, interior and computational design projects by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Drawings</a></div>
+    make('/work/','Selected projects — '+NAME,'Five architecture, interior and computational design projects by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
-def figure(key,sc='46vw',eager=False):
+def figure(key,sc='46vw',eager=False,small='94vw'):
     label=captions[key]
-    return f"""<figure class="image-{key}"><a href="/images/{key}.webp" class="enlarge" data-title="{esc(label)}" aria-label="Enlarge image. {esc(label)}">{photo(key,'(max-width: 660px) 94vw, '+sc,first=eager)}
-<span class="expand">{expand}</span></a>{"" if eager else f"<figcaption>{label}</figcaption>"}</figure>"""
+    return f"""<figure class="image-{key}"><a href="/images/{key}.webp" class="enlarge" data-title="{esc(label)}" aria-label="Enlarge image. {esc(label)}">{photo(key,'(max-width: 700px) '+small+', '+sc,first=eager)}
+<span class="expand">{expand}</span></a>{"" if eager and not key.startswith('study-') else f"<figcaption>{label}</figcaption>"}</figure>"""
 
 def movie(name, label,poster,w,h):
     return f"""<figure class="film"><video controls playsinline muted preload="none" poster="/images/{poster}.webp" width="{w}" height="{h}" aria-label="{label}"><source src="/media/{name}.mp4" type="video/mp4"><a href="/media/{name}.mp4">{label}</a></video><figcaption>{label}</figcaption></figure>"""
@@ -396,9 +415,9 @@ def detail(p,i):
 
 
 def drawings():
-    row=''.join(figure('study-'+str(n),'(max-width: 900px) 45vw, 30vw',i==0) for i,n in enumerate([1,7,3,4,10,8,5,6]))
+    row=''.join(figure('study-'+str(n),'(max-width: 1050px) 45vw, 30vw',i==0,small='44vw') for i,n in enumerate([1,7,3,4,2,10,11,6,8,5,9]))
     row+=movie("drawing-process","Drawing an architectural capriccio","drawing-420",720,1280)
-    make('/drawings/','Selected drawings — '+NAME,'Architectural drawing, studies of plaster casts and perspective exercises by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected drawings</h1><a class="line-link" href="/work/">All projects</a></div>
+    make('/drawings/','Artworks — '+NAME,'Architectural drawings, watercolours, studies of plaster casts and sketches from life by Grigorii Goikalov.',f"""<div class="page-title"><h1>Artworks</h1><a class="line-link" href="/work/">All projects</a></div>
 <div class="drawings">{row}</div>""",'study-7.webp')
 
 def russian_profile():
@@ -412,7 +431,7 @@ def russian_profile():
     tiles=[]
     for i,p in enumerate(items):
         name,caption,alt=names[p['id']]
-        size='(max-width: 700px) 94vw, (max-width: 1050px) 46vw, 31vw' if i < 3 else '(max-width: 700px) 94vw, 46vw'
+        size=tile_size(p)
         image=photo(p['cover'],size,alt=alt,first=i==0)
         tiles.append(f"""<a class="tile {p['id']}" href="{art(p)}" hreflang="en">
 <div class="tile-image">{image}</div><div class="tile-label"><h2>{name}</h2><span>{p['year']}</span></div><p>{caption}</p></a>""")
@@ -430,16 +449,16 @@ def russian_profile():
 <section class="profile" id="about">
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw',alt='Григорий Гойкалов')}</div>
 <div class="bio"><h2>Обо мне</h2>
-<p>Учусь на архитектурном отделении лицея имени Б. В. Иогансона при Российской академии художеств. Исследую, как перевести рисунок или обмер в алгоритм.</p>
+<p>Учусь на архитектурном отделении художественного лицея имени Б. В. Иогансона при Российской академии художеств. Исследую, как перевести рисунок или обмер в алгоритм.</p>
 <p>Для проекта «Наличник» я написал скрипт на Python в Grasshopper. Он снимает карты высот с объёмных моделей резьбы. По этим картам я сравниваю орнаменты и задаю форму оконного проёма в ComfyUI.</p>
 <a class="line-link" href="/work/nalichnik/#experiment" hreflang="en">Эксперимент с ControlNet</a></div>
 <div class="toolbox"><h3 lang="en">{NAME}</h3>
 <p><a href="/" class="line-link" hreflang="en">Портфолио на английском</a><br>
-<a href="/drawings/" class="line-link" hreflang="en">Академический рисунок</a><br>
+<a href="/drawings/" class="line-link" hreflang="en">Рисунок и живопись</a><br>
 <a class="line-link" href="/portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF</a></p></div>
 </section>"""
-    make('/ru/',RU_NAME+' — вычислительная архитектура и проекты',
-         'Григорий Гойкалов, Санкт-Петербург. Архитектурное портфолио, параметрическое моделирование в Rhino и Grasshopper, генерация фасадов в ComfyUI и фотограмметрия.',body)
+    make('/ru/',RU_LISTING+' — архитектурное портфолио, Санкт-Петербург',
+         'Григорий Гойкалов. Вычислительная архитектура, архитектурный рисунок и фотограмметрия. Проекты «Наличник», «Гранатовый браслет» и «Чамья», награды и контакты.',body)
 
 
 if __name__=='__main__':

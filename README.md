@@ -4,16 +4,16 @@
 
 I use drawings and 3D surveys to build parametric models in Rhino and Grasshopper. For *Nalichnik*, I used depth maps from those models to guide ornament generation in ComfyUI, then tested the relief in a 1:10 print.
 
-[![The Nalichnik scale model](dist/images/link-modelcover.jpg)](https://goykalov.github.io/goikalov-architecture/work/nalichnik/)
+[![The Nalichnik scale model](dist/images/nalichnik-brick.jpg)](https://goykalov.github.io/goikalov-architecture/work/nalichnik/)
 
 ## Selected work
 
 - [Nalichnik](https://goykalov.github.io/goikalov-architecture/work/nalichnik/) — depth conditioning and additive fabrication, with V. Pivaev
-- [Chamya](https://goykalov.github.io/goikalov-architecture/work/chamya/) — a floodplain house on branching timber supports
-- [Northern Hemiun](https://goykalov.github.io/goikalov-architecture/work/hemiun/) — an anamorphic installation on permafrost
 - [Garnet Bracelet](https://goykalov.github.io/goikalov-architecture/work/garnet/) — a double-height interior, with Kirill Zakhlebaev
+- [Northern Hemiun](https://goykalov.github.io/goikalov-architecture/work/hemiun/) — an anamorphic installation on permafrost
+- [Chamya](https://goykalov.github.io/goikalov-architecture/work/chamya/) — a floodplain house on branching timber supports
 - [Koporye Fortress](https://goykalov.github.io/goikalov-architecture/work/koporye/) — a survey reconstructed from roughly 3,000 photographs
-- [Selected drawings](https://goykalov.github.io/goikalov-architecture/drawings/)
+- [Artworks](https://goykalov.github.io/goikalov-architecture/drawings/)
 
 ## Local preview
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goikalov-architecture.grisagojkalov.chatgpt.site/sitemap.xml

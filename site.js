@@ -39,7 +39,7 @@
   const touchNavigation = (target,step) => {
     let point=null, blockUntil=0;
     target.addEventListener('touchstart', e => {
-      point=e.touches.length===1 && !e.target.closest('video') ? e.touches[0] : null;
+      point=e.touches.length===1 && !e.target.closest('video[controls]') ? e.touches[0] : null;
     },{passive:true});
     target.addEventListener('touchcancel',()=>point=null,{passive:true});
     target.addEventListener('touchend', e=>{
@@ -60,36 +60,54 @@
   if (viewport) {
     const selectors=[...document.querySelectorAll('.thumb')];
     const slides=[viewport.firstElementChild, ...Array.from(document.querySelectorAll('.stage template'),t=>t.content.firstElementChild)];
-    // The looping print film belongs to the first spread only.
+    // The print plays only while visible. The frame itself is the pause button.
     const film=document.getElementById('hero-video');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let autoPlay=!reduced.matches && !navigator.connection?.saveData;
-    let inFrame=false, userPaused=false, programPause=false;
+    const allowMotion=()=>!reduced.matches && !navigator.connection?.saveData;
+    let inFrame=false, wantsPlayback=allowMotion();
     const syncFilm=()=>{
       if (!film) return;
-      if (!film.isConnected || !inFrame || document.hidden || menu.classList.contains('open')) {
-        if (!film.paused) {programPause=true;film.pause()}
-      } else if (autoPlay && !userPaused && film.paused) {
+      if (!film.isConnected || !inFrame || document.hidden || menu.classList.contains('open') || !wantsPlayback) {
+        if (!film.paused) film.pause();
+      } else if (film.paused) {
         film.muted=true;
-        const start=film.play();
-        if(start)start.catch(()=>{});
+        film.play()?.catch(updateFilmLabel);
       }
     };
+    function updateFilmLabel(){
+      const action=film.paused ? 'Play' : 'Pause';
+      film.parentElement.setAttribute('aria-label',action+' video of the Nalichnik model being printed');
+    }
     if(film){
-      film.addEventListener('pause',()=>{
-        if(!programPause && film.isConnected && !document.hidden && inFrame)userPaused=true;
-        programPause=false;
+      const trigger=film.closest('.film-slot');
+      film.controls=false;
+      film.muted=film.defaultMuted=true;
+      trigger.setAttribute('role','button');
+      trigger.addEventListener('click',e=>{
+        if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+        if(film.error) return; // Retain the direct link as a fallback.
+        e.preventDefault();
+        inFrame=true;
+        wantsPlayback=film.paused;
+        syncFilm();
       });
-      film.addEventListener('play',()=>{userPaused=false});
+      trigger.addEventListener('keydown',e=>{
+        if(e.key===' '){e.preventDefault();if(!e.repeat)trigger.click()}
+      });
+      film.addEventListener('pause',updateFilmLabel);
+      film.addEventListener('play',updateFilmLabel);
       reduced.addEventListener?.('change',()=>{
-        autoPlay=!reduced.matches && !navigator.connection?.saveData;
-        if(!autoPlay && !film.paused){programPause=true;film.pause()}
+        if(reduced.matches) wantsPlayback=false;
         syncFilm();
       });
       document.addEventListener('visibilitychange',syncFilm);
+      window.addEventListener('pageshow',syncFilm);
       new MutationObserver(syncFilm).observe(menu,{attributes:true,attributeFilter:['class']});
       if('IntersectionObserver' in window){
-        new IntersectionObserver(([entry])=>{inFrame=entry.isIntersecting;syncFilm()},{threshold:.03}).observe(film);
+        new IntersectionObserver(([entry])=>{
+          inFrame=entry.isIntersecting && entry.intersectionRatio>=.03;
+          syncFilm();
+        },{threshold:.03}).observe(film);
       }else{inFrame=true;syncFilm()}
     }
     let active=0, turn=0;
@@ -115,7 +133,7 @@
       slide.classList.add('is-new');
       if(focused)slide.querySelector('.cover-frame').focus({preventScroll:true});
       active=next;
-      history.replaceState({...history.state, featured:active},'');
+      history.replaceState({...history.state, featured:control.pathname},'');
     }
     selectors.forEach((a,i)=>{
       a.setAttribute('role','button');
@@ -138,7 +156,8 @@
       }
     });
     touchNavigation(viewport,d=>show(active+d));
-    if(Number.isInteger(history.state?.featured)&&slides[history.state.featured])show(history.state.featured);
+    const previous=selectors.findIndex(a=>a.pathname===history.state?.featured);
+    if(previous>0) show(previous);
   }
   const definition=document.getElementById('definition');
   if (definition && location.hash==='#definition') definition.open=true;
@@ -160,6 +179,52 @@
     level.addEventListener('input',update);
     update();
   }
+  // Keep the seek bar below the image on the two on-demand films.
+  document.querySelectorAll('.film video').forEach(film=>{
+    const bar=document.createElement('div');
+    bar.className='film-bar';
+    const toggleFilm=document.createElement('button');
+    toggleFilm.type='button';
+    const seek=document.createElement('input');
+    seek.type='range';
+    seek.min='0';
+    seek.step='0.05';
+    seek.value='0';
+    seek.disabled=true;
+    seek.setAttribute('aria-label','Video position');
+    const clock=document.createElement('span');
+    const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    const render=()=>{
+      const played=format(film.currentTime);
+      const ready=Number.isFinite(film.duration) && film.duration>0;
+      seek.disabled=!ready;
+      if(ready) seek.max=String(film.duration);
+      seek.value=String(film.currentTime);
+      const label=film.ended ? 'Replay' : film.paused ? 'Play' : 'Pause';
+      if(toggleFilm.textContent!==label) toggleFilm.textContent=label;
+      clock.textContent=played+(ready ? ' / '+format(film.duration) : '');
+      seek.setAttribute('aria-valuetext',clock.textContent);
+    };
+    const playOrPause=()=>{
+      if(!film.paused) film.pause();
+      else film.play()?.catch(render);
+    };
+    bar.append(toggleFilm,seek,clock);
+    film.after(bar);
+    film.controls=false;
+    film.classList.add('inline-film');
+    toggleFilm.addEventListener('click',playOrPause);
+    film.addEventListener('click',playOrPause);
+    seek.addEventListener('input',()=>{film.currentTime=seek.valueAsNumber});
+    for(const name of ['loadedmetadata','timeupdate','durationchange','play','pause','ended']) film.addEventListener(name,render);
+    film.addEventListener('error',()=>{
+      bar.hidden=true;
+      film.classList.remove('inline-film');
+      film.controls=true;
+    });
+    render();
+  });
+
   const pictures=[...document.querySelectorAll('.enlarge')];
   if (!pictures.length || typeof HTMLDialogElement==='undefined') return;
   const dialog=document.createElement('dialog');

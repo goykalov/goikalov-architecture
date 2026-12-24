@@ -41,6 +41,25 @@
       "edges_base.png": "cb81dd6bb8804ef391751de5301fa13b2f519bac1379f53c335f481007d03c0d"
     }
   },
+  "flux_image": {
+    "job": "flux_image",
+    "prompt_id": "2dcc92ae-9339-4e0c-aa48-18cf2743859d",
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "queue_to_completion_seconds": 798.78,
+    "seed": 2407,
+    "artifacts": {
+      "flux_revision.png": "4d3e55169b81de1fa998210a372b20ecaffe8ee4e9ea064127a40d7453803e03"
+    },
+    "inputs": {
+      "4": {
+        "name": "um_revision_model.png",
+        "sha256": "671ffb57a0a55f7220bf3465bca3871f96c2782a902c31e49388ceee6c85807a"
+      }
+    }
+  },
   "flux_text": {
     "job": "flux_text",
     "prompt_id": "86d6c804-3746-4974-93a2-4e0795bea5d7",

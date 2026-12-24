@@ -1,0 +1,549 @@
+{
+  "audit": {
+    "width": 512,
+    "height": 384,
+    "pixels": 196608,
+    "fully_locked_pixels": 176155,
+    "full_pass_changed_pixels": 156617,
+    "full_pass_changed_outside_mask": 136221,
+    "composite_changed_pixels": 19326,
+    "changed_outside_mask": 0,
+    "max_absolute_byte_difference_outside": 0,
+    "mask_definition": "Zero value in the saved 8-bit mask. A difference in any RGB byte counts as a change.",
+    "interpretation": "The pixel test checks only the final composite. Dimensions are measured in the 3D model.",
+    "sd_base_sha256": "5642e0cf27fb9ecb7144414a5a907762036d770398371455cc5e3690cea6d8e1",
+    "sd_revision_sha256": "86e43d7b3a479e3463d677f5192e6165146e5e637c7a1f0406e6d8eb8b41aa13",
+    "locked_sha256": "e70646fe1b55820f3c964be584fc410dfba8f01603b7aacb07bc0a98fa3d533e",
+    "area_sha256": "8952697b02e46354531284012257700b888671c9b03bf0d8d13f806d6763f26a"
+  },
+  "base": {
+    "job": "base",
+    "graph": "01_depth_study",
+    "seed": 2407,
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "prompt_id": "5021050f-2868-4133-9cf5-a2254edecc96",
+    "queue_to_completion_seconds": 288.18,
+    "inputs": {
+      "1": {
+        "name": "um_base_model.png",
+        "sha256": "3ca35850da4e9254c9f48732119f4d3cb5d0625a2722cecc58fddd8d00b6811c"
+      },
+      "3": {
+        "name": "um_base_depth.png",
+        "sha256": "16b7c9c516da028672a7ca4f854580d22e545e46acd1d807a7cc674f634448d0"
+      }
+    },
+    "artifacts": {
+      "sd_base.png": "5642e0cf27fb9ecb7144414a5a907762036d770398371455cc5e3690cea6d8e1",
+      "edges_base.png": "cb81dd6bb8804ef391751de5301fa13b2f519bac1379f53c335f481007d03c0d"
+    }
+  },
+  "flux_text": {
+    "job": "flux_text",
+    "prompt_id": "86d6c804-3746-4974-93a2-4e0795bea5d7",
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "queue_to_completion_seconds": 154.44,
+    "seed": null,
+    "conditioning_checksum": "2e4cb458fc7421383438bea8624ca81cc13e2a138e5c9d58784908ac082692bb"
+  },
+  "local": {
+    "job": "local",
+    "graph": "02_local_revision",
+    "seed": null,
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "prompt_id": "b882e7b2-6969-4bdb-9302-04bc6f8717ca",
+    "queue_to_completion_seconds": 2.34,
+    "inputs": {
+      "1": {
+        "name": "um_base_mask.png",
+        "sha256": "f7ba2c6a4edca9413be42bbfe0f44378b90fc1dd30ece2a2bef6c62074ba8edf"
+      },
+      "4": {
+        "name": "um_revision_mask.png",
+        "sha256": "c77fb08f727b3c9c1709d12fa56f133e1b038808a694bccfbb7bda54aa204559"
+      },
+      "19": {
+        "name": "sd_base.png",
+        "sha256": "5642e0cf27fb9ecb7144414a5a907762036d770398371455cc5e3690cea6d8e1"
+      },
+      "20": {
+        "name": "sd_revision.png",
+        "sha256": "86e43d7b3a479e3463d677f5192e6165146e5e637c7a1f0406e6d8eb8b41aa13"
+      }
+    },
+    "artifacts": {
+      "delta.png": "7101396fc90ac1f699b6cadad32af6f75c0ccbdd45a4e7fc40664b27dd7175dc",
+      "locked.png": "e70646fe1b55820f3c964be584fc410dfba8f01603b7aacb07bc0a98fa3d533e",
+      "area.png": "8952697b02e46354531284012257700b888671c9b03bf0d8d13f806d6763f26a"
+    }
+  },
+  "no_depth": {
+    "job": "no_depth",
+    "graph": "01_depth_study",
+    "seed": 2407,
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "prompt_id": "1cca11cf-9283-419f-acc1-1443eac63a02",
+    "queue_to_completion_seconds": 227.63,
+    "inputs": {
+      "1": {
+        "name": "um_revision_model.png",
+        "sha256": "671ffb57a0a55f7220bf3465bca3871f96c2782a902c31e49388ceee6c85807a"
+      },
+      "3": {
+        "name": "um_revision_depth.png",
+        "sha256": "6d95267da0d8a8297e77229d35df6b6e6f27bc44e70ac245d2141354af937187"
+      }
+    },
+    "artifacts": {
+      "sd_no_depth.png": "9e5f3afbc1f29ed1e38bd1bfd5c565aeb202710843f0dca47d5549724257dcb5",
+      "edges_no_depth.png": "6854464321ce4cfa3c2bd46641f5be7bdaf9a19b68780a511bb359c86e25f542"
+    }
+  },
+  "plates": {
+    "job": "plates",
+    "graph": "00_projection",
+    "seed": null,
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "prompt_id": "6d9486b5-3ccf-4ac3-9821-dee31ef1f2b8",
+    "queue_to_completion_seconds": 47.54,
+    "inputs": {
+      "1": {
+        "name": "um_base_model.png",
+        "sha256": "3ca35850da4e9254c9f48732119f4d3cb5d0625a2722cecc58fddd8d00b6811c"
+      },
+      "2": {
+        "name": "um_base_depth.png",
+        "sha256": "16b7c9c516da028672a7ca4f854580d22e545e46acd1d807a7cc674f634448d0"
+      },
+      "11": {
+        "name": "um_revision_model.png",
+        "sha256": "671ffb57a0a55f7220bf3465bca3871f96c2782a902c31e49388ceee6c85807a"
+      },
+      "12": {
+        "name": "um_revision_depth.png",
+        "sha256": "6d95267da0d8a8297e77229d35df6b6e6f27bc44e70ac245d2141354af937187"
+      }
+    },
+    "artifacts": {
+      "plate_base.png": "19078559b034f6a849f1bc07ed085bc2442c8ba1c4a8e57c81e458434140c6f9",
+      "plate_revision.png": "ffd5e278de0111a123964fe641f5f5ae1166da116ce618469ca07db08e63d6a1"
+    }
+  },
+  "revision": {
+    "job": "revision",
+    "graph": "01_depth_study",
+    "seed": 2407,
+    "engine": {
+      "version": "0.50.0",
+      "device": "cpu"
+    },
+    "prompt_id": "774f38ea-937b-4393-a0db-dc72d53fed4a",
+    "queue_to_completion_seconds": 167.46,
+    "inputs": {
+      "1": {
+        "name": "um_revision_model.png",
+        "sha256": "671ffb57a0a55f7220bf3465bca3871f96c2782a902c31e49388ceee6c85807a"
+      },
+      "3": {
+        "name": "um_revision_depth.png",
+        "sha256": "6d95267da0d8a8297e77229d35df6b6e6f27bc44e70ac245d2141354af937187"
+      }
+    },
+    "artifacts": {
+      "sd_revision.png": "86e43d7b3a479e3463d677f5192e6165146e5e637c7a1f0406e6d8eb8b41aa13",
+      "edges_revision.png": "d29fb53439c618add2e21cd42e51a8c1e396beca36a0b69a3a556970370057ed"
+    }
+  },
+  "ui": [
+    {
+      "graph": "00_projection.json",
+      "nodes": 14,
+      "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+      "workflow_sha256": "bcf22b8b3817233b991cc44aee03a7168e28dc7f6f3e1873f7a32aca2e48f462",
+      "api_sha256": "2271868f90e60fb8de6c266125a84c2aec9ea7d0adc81e3e5c6e82a09957dbcc"
+    },
+    {
+      "graph": "01_depth_study.json",
+      "nodes": 15,
+      "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+      "workflow_sha256": "41b8323af8269992e14910d6528b0227353062ab6e6ae2499915d3b2ea89959d",
+      "api_sha256": "7720d2eed098e136443b2ccdc61364e436d8b8451748234ad680800e44ad059c"
+    },
+    {
+      "graph": "02_local_revision.json",
+      "nodes": 21,
+      "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+      "workflow_sha256": "80755113257a4a644a7e3f64d80a8a1e52f01cb23127c9268f1a8faeaf5c3686",
+      "api_sha256": "7d868c21d02508a170eece998b70dcb1494c29cd6d36ba1eb8a626a9adf5542e"
+    },
+    {
+      "graph": "03_flux_reference.json",
+      "nodes": 16,
+      "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+      "workflow_sha256": "530da34a010d3b3c43742e40c4e9efedf50bf2908fbb5e1d3e2a6793fb09eb58",
+      "api_sha256": "8a29b37da9cfefb5aeee7442baff3a222927d7973c71b67d0b1b283d2c7e21e9"
+    }
+  ],
+  "weights": [
+    {
+      "filename": "v1-5-pruned-emaonly.safetensors",
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors",
+      "bytes": 4265146304,
+      "sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa"
+    },
+    {
+      "filename": "control_v11f1p_sd15_depth_fp16.safetensors",
+      "url": "https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/resolve/main/control_v11f1p_sd15_depth_fp16.safetensors",
+      "bytes": 722601100,
+      "sha256": "1c4a79aa52fb63f607cb9ff479ea5aa1923b6ceb21267bd14b69bd05d7b617be"
+    },
+    {
+      "filename": "flux-2-klein-4b-fp8.safetensors",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors",
+      "bytes": 4070624520,
+      "sha256": "97ed34fe0567e436200f2faee3939b88f2b5d99f8af2a4dc16532c4245c0ccb6"
+    },
+    {
+      "filename": "qwen_3_4b_fp4_flux2.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+      "bytes": 3848213998,
+      "sha256": "3eab03a77adb0ee5304a4e677d5c10ac22f9049c1d7c894adca4f8bb39206ca8"
+    },
+    {
+      "filename": "flux2-vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors",
+      "bytes": 336211292,
+      "sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"
+    }
+  ],
+  "mcp": [
+    {
+      "protocol": "2025-11-25",
+      "tools": [
+        "compare_blocks",
+        "check_workflows",
+        "run_study"
+      ]
+    },
+    {
+      "compare_blocks": {
+        "changed_blocks": [
+          "B"
+        ],
+        "widths_m": [
+          12,
+          18
+        ],
+        "floor_area_proxy_m2": [
+          40006,
+          40006
+        ],
+        "difference_m2": 0
+      }
+    },
+    {
+      "check_workflows": {
+        "engine": {
+          "version": "0.50.0",
+          "device": "cpu"
+        },
+        "graphs": {
+          "00_projection": {
+            "node_count": 14,
+            "missing": []
+          },
+          "01_depth_study": {
+            "node_count": 15,
+            "missing": []
+          },
+          "02_local_revision": {
+            "node_count": 21,
+            "missing": []
+          },
+          "03_flux_reference": {
+            "node_count": 16,
+            "missing": []
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "run_study": {
+        "folder": "runs/20261225_022902_454464",
+        "jobs": [
+          {
+            "job": "plates",
+            "graph": "00_projection",
+            "seed": null,
+            "engine": {
+              "version": "0.50.0",
+              "device": "cpu"
+            },
+            "prompt_id": "6d9486b5-3ccf-4ac3-9821-dee31ef1f2b8",
+            "queue_to_completion_seconds": 47.54,
+            "inputs": {
+              "1": {
+                "name": "um_base_model.png",
+                "sha256": "3ca35850da4e9254c9f48732119f4d3cb5d0625a2722cecc58fddd8d00b6811c"
+              },
+              "2": {
+                "name": "um_base_depth.png",
+                "sha256": "16b7c9c516da028672a7ca4f854580d22e545e46acd1d807a7cc674f634448d0"
+              },
+              "11": {
+                "name": "um_revision_model.png",
+                "sha256": "671ffb57a0a55f7220bf3465bca3871f96c2782a902c31e49388ceee6c85807a"
+              },
+              "12": {
+                "name": "um_revision_depth.png",
+                "sha256": "6d95267da0d8a8297e77229d35df6b6e6f27bc44e70ac245d2141354af937187"
+              }
+            },
+            "artifacts": {
+              "plate_base.png": "19078559b034f6a849f1bc07ed085bc2442c8ba1c4a8e57c81e458434140c6f9",
+              "plate_revision.png": "ffd5e278de0111a123964fe641f5f5ae1166da116ce618469ca07db08e63d6a1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "dimensions": [
+    {
+      "shift_west_m": 0,
+      "passage_at_quay_m": 12,
+      "plot_m2": 19680,
+      "footprints_m2": {
+        "A": 1694,
+        "B": 1428,
+        "C": 1615,
+        "D": 1680
+      },
+      "site_coverage_percent": 32.61,
+      "indicative_floor_area_m2": 40006,
+      "indicative_far": 2.033,
+      "max_height_m": 34.0,
+      "dimensions": "[west, south, east, north, storeys]",
+      "wings": {
+        "A": [
+          [
+            -74,
+            40,
+            -12,
+            54,
+            8
+          ],
+          [
+            -74,
+            7,
+            -60,
+            40,
+            6
+          ],
+          [
+            -26,
+            14,
+            -12,
+            40,
+            6
+          ]
+        ],
+        "B": [
+          [
+            -64,
+            -48,
+            -6,
+            -34,
+            5
+          ],
+          [
+            -64,
+            -34,
+            -50,
+            -7,
+            7
+          ],
+          [
+            -20,
+            -34,
+            -6,
+            -17,
+            4
+          ]
+        ],
+        "C": [
+          [
+            12,
+            40,
+            74,
+            54,
+            7
+          ],
+          [
+            12,
+            7,
+            26,
+            40,
+            6
+          ],
+          [
+            59,
+            21,
+            74,
+            40,
+            10
+          ]
+        ],
+        "D": [
+          [
+            6,
+            -48,
+            20,
+            -7,
+            5
+          ],
+          [
+            20,
+            -21,
+            72,
+            -7,
+            6
+          ],
+          [
+            58,
+            -48,
+            72,
+            -21,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shift_west_m": 6,
+      "passage_at_quay_m": 18,
+      "plot_m2": 19680,
+      "footprints_m2": {
+        "A": 1694,
+        "B": 1428,
+        "C": 1615,
+        "D": 1680
+      },
+      "site_coverage_percent": 32.61,
+      "indicative_floor_area_m2": 40006,
+      "indicative_far": 2.033,
+      "max_height_m": 34.0,
+      "dimensions": "[west, south, east, north, storeys]",
+      "wings": {
+        "A": [
+          [
+            -74,
+            40,
+            -12,
+            54,
+            8
+          ],
+          [
+            -74,
+            7,
+            -60,
+            40,
+            6
+          ],
+          [
+            -26,
+            14,
+            -12,
+            40,
+            6
+          ]
+        ],
+        "B": [
+          [
+            -70,
+            -48,
+            -12,
+            -34,
+            5
+          ],
+          [
+            -70,
+            -34,
+            -56,
+            -7,
+            7
+          ],
+          [
+            -26,
+            -34,
+            -12,
+            -17,
+            4
+          ]
+        ],
+        "C": [
+          [
+            12,
+            40,
+            74,
+            54,
+            7
+          ],
+          [
+            12,
+            7,
+            26,
+            40,
+            6
+          ],
+          [
+            59,
+            21,
+            74,
+            40,
+            10
+          ]
+        ],
+        "D": [
+          [
+            6,
+            -48,
+            20,
+            -7,
+            5
+          ],
+          [
+            20,
+            -21,
+            72,
+            -7,
+            6
+          ],
+          [
+            58,
+            -48,
+            72,
+            -21,
+            4
+          ]
+        ]
+      }
+    }
+  ]
+}

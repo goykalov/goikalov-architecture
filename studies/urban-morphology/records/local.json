@@ -1,0 +1,34 @@
+{
+  "job": "local",
+  "graph": "02_local_revision",
+  "seed": null,
+  "engine": {
+    "version": "0.50.0",
+    "device": "cpu"
+  },
+  "prompt_id": "b882e7b2-6969-4bdb-9302-04bc6f8717ca",
+  "queue_to_completion_seconds": 2.34,
+  "inputs": {
+    "1": {
+      "name": "um_base_mask.png",
+      "sha256": "f7ba2c6a4edca9413be42bbfe0f44378b90fc1dd30ece2a2bef6c62074ba8edf"
+    },
+    "4": {
+      "name": "um_revision_mask.png",
+      "sha256": "c77fb08f727b3c9c1709d12fa56f133e1b038808a694bccfbb7bda54aa204559"
+    },
+    "19": {
+      "name": "sd_base.png",
+      "sha256": "5642e0cf27fb9ecb7144414a5a907762036d770398371455cc5e3690cea6d8e1"
+    },
+    "20": {
+      "name": "sd_revision.png",
+      "sha256": "86e43d7b3a479e3463d677f5192e6165146e5e637c7a1f0406e6d8eb8b41aa13"
+    }
+  },
+  "artifacts": {
+    "delta.png": "7101396fc90ac1f699b6cadad32af6f75c0ccbdd45a4e7fc40664b27dd7175dc",
+    "locked.png": "e70646fe1b55820f3c964be584fc410dfba8f01603b7aacb07bc0a98fa3d533e",
+    "area.png": "8952697b02e46354531284012257700b888671c9b03bf0d8d13f806d6763f26a"
+  }
+}

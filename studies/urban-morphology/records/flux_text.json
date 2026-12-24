@@ -1,0 +1,11 @@
+{
+  "job": "flux_text",
+  "prompt_id": "86d6c804-3746-4974-93a2-4e0795bea5d7",
+  "engine": {
+    "version": "0.50.0",
+    "device": "cpu"
+  },
+  "queue_to_completion_seconds": 154.44,
+  "seed": null,
+  "conditioning_checksum": "2e4cb458fc7421383438bea8624ca81cc13e2a138e5c9d58784908ac082692bb"
+}

@@ -1,0 +1,25 @@
+{
+  "job": "revision",
+  "graph": "01_depth_study",
+  "seed": 2407,
+  "engine": {
+    "version": "0.50.0",
+    "device": "cpu"
+  },
+  "prompt_id": "774f38ea-937b-4393-a0db-dc72d53fed4a",
+  "queue_to_completion_seconds": 167.46,
+  "inputs": {
+    "1": {
+      "name": "um_revision_model.png",
+      "sha256": "671ffb57a0a55f7220bf3465bca3871f96c2782a902c31e49388ceee6c85807a"
+    },
+    "3": {
+      "name": "um_revision_depth.png",
+      "sha256": "6d95267da0d8a8297e77229d35df6b6e6f27bc44e70ac245d2141354af937187"
+    }
+  },
+  "artifacts": {
+    "sd_revision.png": "86e43d7b3a479e3463d677f5192e6165146e5e637c7a1f0406e6d8eb8b41aa13",
+    "edges_revision.png": "d29fb53439c618add2e21cd42e51a8c1e396beca36a0b69a3a556970370057ed"
+  }
+}

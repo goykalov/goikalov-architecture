@@ -144,6 +144,7 @@ def refs(items):
     lead='<span class="press-label">Press</span>' if items and items[0][0] =='tatlin' else ''
     return '<div class="refs">'+lead+''.join(link(k,name) for k,name in items)+'</div>' if items else ''
 
+captions['urban']='West Quay, a four-block massing model with the western frontage in terracotta.'
 def header(path):
     home=path=='/'
     work_current=' aria-current="page"' if path=='/work/' else (' aria-current="location"' if path.startswith('/work/') else '')
@@ -244,7 +245,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         card_width,card_height=960,1080
     else:
         card=f'link-{card_key}.jpg'
-        card_width,card_height=1200,630
+        card_width,card_height=(1792,1344) if card_key=='urban' else (1200,630)
     card_alt='Белый макет резного наличника в масштабе 1:10 на фоне кирпичной стены' if ru else captions[card_key]
     alternates=''
     if home or ru:
@@ -252,6 +253,9 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<meta property="og:locale:alternate" content="'+('en_US' if ru else 'ru_RU')+'">'
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
+    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css">' if path=='/work/urban-morphology/' else ''
+    if home or path=='/work/':
+        urban_assets='<link rel="stylesheet" href="/urban-link.css">'
     schema=metadata(path,title,description,cover,extra,lang)
     document=f"""<!doctype html>
 <html lang="{lang}" id="top">
@@ -275,7 +279,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css?v=17">
-<link rel="stylesheet" href="/section-cut.css">
+<link rel="stylesheet" href="/section-cut.css">{urban_assets}
 <script type="application/ld+json">{schema}</script>
 <script defer src="/site.js?v=17"></script>
 <script defer src="/section-cut.js"></script>
@@ -285,6 +289,8 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 {content}
 </main>{ru_footer() if ru else footer(home)}
 </body></html>"""
+    if path=='/work/urban-morphology/':
+        document=document.replace('href="/portfolio.pdf"','href="/work/urban-morphology/West_Quay.pdf"').replace('<span>Portfolio </span>PDF','<span>Study </span>PDF').replace('Open English portfolio PDF','Open the West Quay study PDF')
     (target/'index.html').write_text(portable_links(document, path), encoding='utf-8')
 
 
@@ -318,6 +324,7 @@ def home():
     events=''.join(f'<li><span class="date">{date}</span><div class="info"><h3>{name}</h3><p>{text}</p></div>{refs(links)}</li>' for date,name,text,links in awardrows)
     body=f"""<div class="masthead"><h1>{NAME}</h1>
 <p class="field">Computational Architecture<br><span>Saint Petersburg, Russia</span></p></div>
+<a class="urban-link" href="/work/urban-morphology/"><img src="/images/urban.webp" width="1792" height="1344" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">ComfyUI · ControlNet · FLUX.2</span><span class="urban-act">View study <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>
 <section class="stage" aria-label="Selected projects" aria-roledescription="carousel">
 <div class="stage-view" aria-live="polite" aria-atomic="true">{first}</div>
 {others}
@@ -329,7 +336,8 @@ def home():
 <section class="profile" id="about">
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw')}</div>
 <div class="bio"><h2>About</h2><p>{bio}</p>
-<div class="profile-links"><a class="line-link" href="/drawings/">Artworks</a>
+<div class="profile-links"><a class="line-link" href="/work/urban-morphology/#files">ComfyUI workflows</a>
+<a class="line-link" href="/drawings/">Artworks</a>
 <a class="line-link" href="/ru/" hreflang="ru">Profile in Russian</a>
 <a class="line-link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
 <div class="toolbox"><h3>Tools</h3><p>{tools}</p>
@@ -345,7 +353,8 @@ def tile_size(p):
 def index():
     cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
-    make('/work/','Selected projects — '+NAME,'Five architecture, interior and computational design projects by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
+    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1792" height="1344" alt="Four courtyard blocks on a riverfront"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>Urban design · Controlled generation</p></a>'+cards
+    make('/work/','Selected projects — '+NAME,'Six architecture, interior and computational design projects by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
 def figure(key,sc='46vw',eager=False,small='94vw'):
@@ -467,8 +476,12 @@ if __name__=='__main__':
     index()
     for i,p in enumerate(items): detail(p,i)
     drawings()
+    make('/work/urban-morphology/','Urban Morphology — ComfyUI study — '+NAME,
+         'A six-metre shift widens the passage to the river. Compare a fixed urban model, depth ControlNet and FLUX.2 in ComfyUI.',
+         (BASE/'urban.html').read_text(encoding='utf-8'),'urban.webp',
+         {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
-    paths=['/','/ru/','/work/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>2026-12-24</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-25" if path in ("/","/work/","/work/urban-morphology/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

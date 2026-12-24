@@ -1,0 +1,1098 @@
+{
+ "KSampler": {
+  "input_order": {
+   "required": [
+    "model",
+    "seed",
+    "steps",
+    "cfg",
+    "sampler_name",
+    "scheduler",
+    "positive",
+    "negative",
+    "latent_image",
+    "denoise"
+   ]
+  },
+  "output": [
+   "LATENT"
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "control_after_generate": true
+     }
+    ],
+    "steps": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "cfg": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "sampler_name": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ],
+    "scheduler": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ],
+    "positive": [
+     "CONDITIONING",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "negative": [
+     "CONDITIONING",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "latent_image": [
+     "LATENT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "denoise": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "CheckpointLoaderSimple": {
+  "input_order": {
+   "required": [
+    "ckpt_name"
+   ]
+  },
+  "output": [
+   "MODEL",
+   "CLIP",
+   "VAE"
+  ],
+  "output_name": [
+   "MODEL",
+   "CLIP",
+   "VAE"
+  ],
+  "input": {
+   "required": {
+    "ckpt_name": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "CLIPTextEncode": {
+  "input_order": {
+   "required": [
+    "text",
+    "clip"
+   ]
+  },
+  "output": [
+   "CONDITIONING"
+  ],
+  "output_name": [
+   "CONDITIONING"
+  ],
+  "input": {
+   "required": {
+    "text": [
+     "STRING",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "clip": [
+     "CLIP",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "VAEDecode": {
+  "input_order": {
+   "required": [
+    "samples",
+    "vae"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "vae": [
+     "VAE",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "VAEEncode": {
+  "input_order": {
+   "required": [
+    "pixels",
+    "vae"
+   ]
+  },
+  "output": [
+   "LATENT"
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "input": {
+   "required": {
+    "pixels": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "vae": [
+     "VAE",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "VAELoader": {
+  "input_order": {
+   "required": [
+    "vae_name"
+   ]
+  },
+  "output": [
+   "VAE"
+  ],
+  "output_name": [
+   "VAE"
+  ],
+  "input": {
+   "required": {
+    "vae_name": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "SaveImage": {
+  "input_order": {
+   "required": [
+    "images",
+    "filename_prefix"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "images"
+  ],
+  "input": {
+   "required": {
+    "images": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "filename_prefix": [
+     "STRING",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "LoadImage": {
+  "input_order": {
+   "required": [
+    "image"
+   ]
+  },
+  "output": [
+   "IMAGE",
+   "MASK"
+  ],
+  "output_name": [
+   "IMAGE",
+   "MASK"
+  ],
+  "input": {
+   "required": {
+    "image": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ImageScale": {
+  "input_order": {
+   "required": [
+    "image",
+    "upscale_method",
+    "width",
+    "height",
+    "crop"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "upscale_method": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "crop": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "CLIPLoader": {
+  "input_order": {
+   "required": [
+    "clip_name",
+    "type"
+   ],
+   "optional": [
+    "device"
+   ]
+  },
+  "output": [
+   "CLIP"
+  ],
+  "output_name": [
+   "CLIP"
+  ],
+  "input": {
+   "required": {
+    "clip_name": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ],
+    "type": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   },
+   "optional": {
+    "device": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "UNETLoader": {
+  "input_order": {
+   "required": [
+    "unet_name",
+    "weight_dtype"
+   ]
+  },
+  "output": [
+   "MODEL"
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "input": {
+   "required": {
+    "unet_name": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ],
+    "weight_dtype": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ControlNetApplyAdvanced": {
+  "input_order": {
+   "required": [
+    "positive",
+    "negative",
+    "control_net",
+    "image",
+    "strength",
+    "start_percent",
+    "end_percent"
+   ],
+   "optional": [
+    "vae"
+   ]
+  },
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "negative": [
+     "CONDITIONING",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "control_net": [
+     "CONTROL_NET",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "strength": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "start_percent": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "end_percent": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   },
+   "optional": {
+    "vae": [
+     "VAE",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ControlNetLoader": {
+  "input_order": {
+   "required": [
+    "control_net_name"
+   ]
+  },
+  "output": [
+   "CONTROL_NET"
+  ],
+  "output_name": [
+   "CONTROL_NET"
+  ],
+  "input": {
+   "required": {
+    "control_net_name": [
+     [],
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ImageBlend": {
+  "input_order": {
+   "required": [
+    "image1",
+    "image2",
+    "blend_factor",
+    "blend_mode"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "input": {
+   "required": {
+    "image1": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "image2": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "blend_factor": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "blend_mode": [
+     "COMBO",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ImageBlur": {
+  "input_order": {
+   "required": [
+    "image",
+    "blur_radius",
+    "sigma"
+   ]
+  },
+  "output": [
+   "COMFY_MATCHTYPE_V3"
+  ],
+  "output_name": [
+   "blurred"
+  ],
+  "input": {
+   "required": {
+    "image": [
+     "COMFY_MATCHTYPE_V3",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "blur_radius": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "sigma": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ImageCompositeMasked": {
+  "input_order": {
+   "required": [
+    "destination",
+    "source",
+    "x",
+    "y",
+    "resize_source"
+   ],
+   "optional": [
+    "mask"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "input": {
+   "required": {
+    "destination": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "source": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "x": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "y": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "resize_source": [
+     "BOOLEAN",
+     {
+      "control_after_generate": false
+     }
+    ]
+   },
+   "optional": {
+    "mask": [
+     "MASK",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "MaskToImage": {
+  "input_order": {
+   "required": [
+    "mask"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "input": {
+   "required": {
+    "mask": [
+     "MASK",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ImageToMask": {
+  "input_order": {
+   "required": [
+    "image",
+    "channel"
+   ]
+  },
+  "output": [
+   "MASK"
+  ],
+  "output_name": [
+   "MASK"
+  ],
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "channel": [
+     "COMBO",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "MaskComposite": {
+  "input_order": {
+   "required": [
+    "destination",
+    "source",
+    "x",
+    "y",
+    "operation"
+   ]
+  },
+  "output": [
+   "MASK"
+  ],
+  "output_name": [
+   "MASK"
+  ],
+  "input": {
+   "required": {
+    "destination": [
+     "MASK",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "source": [
+     "MASK",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "x": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "y": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "operation": [
+     "COMBO",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "GrowMask": {
+  "input_order": {
+   "required": [
+    "mask",
+    "expand",
+    "tapered_corners"
+   ]
+  },
+  "output": [
+   "MASK"
+  ],
+  "output_name": [
+   "MASK"
+  ],
+  "input": {
+   "required": {
+    "mask": [
+     "MASK",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "expand": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "tapered_corners": [
+     "BOOLEAN",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ThresholdMask": {
+  "input_order": {
+   "required": [
+    "mask",
+    "value"
+   ]
+  },
+  "output": [
+   "MASK"
+  ],
+  "output_name": [
+   "MASK"
+  ],
+  "input": {
+   "required": {
+    "mask": [
+     "MASK",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "value": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "Canny": {
+  "input_order": {
+   "required": [
+    "image",
+    "low_threshold",
+    "high_threshold"
+   ]
+  },
+  "output": [
+   "IMAGE"
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "low_threshold": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "high_threshold": [
+     "FLOAT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "KSamplerSelect": {
+  "input_order": {
+   "required": [
+    "sampler_name"
+   ]
+  },
+  "output": [
+   "SAMPLER"
+  ],
+  "output_name": [
+   "SAMPLER"
+  ],
+  "input": {
+   "required": {
+    "sampler_name": [
+     "COMBO",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "BasicGuider": {
+  "input_order": {
+   "required": [
+    "model",
+    "conditioning"
+   ]
+  },
+  "output": [
+   "GUIDER"
+  ],
+  "output_name": [
+   "GUIDER"
+  ],
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "conditioning": [
+     "CONDITIONING",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "RandomNoise": {
+  "input_order": {
+   "required": [
+    "noise_seed"
+   ]
+  },
+  "output": [
+   "NOISE"
+  ],
+  "output_name": [
+   "NOISE"
+  ],
+  "input": {
+   "required": {
+    "noise_seed": [
+     "INT",
+     {
+      "control_after_generate": true
+     }
+    ]
+   }
+  }
+ },
+ "SamplerCustomAdvanced": {
+  "input_order": {
+   "required": [
+    "noise",
+    "guider",
+    "sampler",
+    "sigmas",
+    "latent_image"
+   ]
+  },
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "output_name": [
+   "output",
+   "denoised_output"
+  ],
+  "input": {
+   "required": {
+    "noise": [
+     "NOISE",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "guider": [
+     "GUIDER",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "sampler": [
+     "SAMPLER",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "sigmas": [
+     "SIGMAS",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "latent_image": [
+     "LATENT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "EmptyFlux2LatentImage": {
+  "input_order": {
+   "required": [
+    "width",
+    "height",
+    "batch_size"
+   ]
+  },
+  "output": [
+   "LATENT"
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "input": {
+   "required": {
+    "width": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "batch_size": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "Flux2Scheduler": {
+  "input_order": {
+   "required": [
+    "steps",
+    "width",
+    "height"
+   ]
+  },
+  "output": [
+   "SIGMAS"
+  ],
+  "output_name": [
+   "SIGMAS"
+  ],
+  "input": {
+   "required": {
+    "steps": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ },
+ "ReferenceLatent": {
+  "input_order": {
+   "required": [
+    "conditioning"
+   ],
+   "optional": [
+    "latent"
+   ]
+  },
+  "output": [
+   "CONDITIONING"
+  ],
+  "output_name": [
+   "CONDITIONING"
+  ],
+  "input": {
+   "required": {
+    "conditioning": [
+     "CONDITIONING",
+     {
+      "control_after_generate": false
+     }
+    ]
+   },
+   "optional": {
+    "latent": [
+     "LATENT",
+     {
+      "control_after_generate": false
+     }
+    ]
+   }
+  }
+ }
+}

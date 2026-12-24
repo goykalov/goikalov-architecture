@@ -1,0 +1,229 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_base_model.png"
+    },
+    "_meta": {
+      "title": "01    /    Measured model"
+    }
+  },
+  "2": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 512,
+      "height": 384,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Model reference"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_base_depth.png"
+    },
+    "_meta": {
+      "title": "02    /    Camera depth"
+    }
+  },
+  "4": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "3",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 512,
+      "height": 384,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Depth reference"
+    }
+  },
+  "5": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "v1-5-pruned-emaonly.safetensors"
+    },
+    "_meta": {
+      "title": "Stable Diffusion 1.5"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "2",
+        0
+      ],
+      "vae": [
+        "5",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Original image latent"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        1
+      ],
+      "text": "architectural competition illustration, aerial architectural scale model of an urban waterfront masterplan, courtyard housing, pale limestone facades, subtle terracotta cladding, shaded recessed windows, trees in courtyards, light grey flat roofs, stone promenade, muted green river, Nordic daylight, precise architectural detail"
+    },
+    "_meta": {
+      "title": "Architectural brief"
+    }
+  },
+  "8": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        1
+      ],
+      "text": "text, watermark, label, signature, skyscraper, curved roof, noisy, distorted, busy, haze, bridge, clouds"
+    },
+    "_meta": {
+      "title": "Exclusions"
+    }
+  },
+  "9": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11f1p_sd15_depth_fp16.safetensors"
+    },
+    "_meta": {
+      "title": "SD 1.5   /   Depth v1.1"
+    }
+  },
+  "10": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "7",
+        0
+      ],
+      "negative": [
+        "8",
+        0
+      ],
+      "control_net": [
+        "9",
+        0
+      ],
+      "image": [
+        "4",
+        0
+      ],
+      "strength": 0.92,
+      "start_percent": 0.0,
+      "end_percent": 0.92,
+      "vae": [
+        "5",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Depth constraint"
+    }
+  },
+  "11": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "10",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 2407,
+      "steps": 8,
+      "cfg": 5.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.53
+    },
+    "_meta": {
+      "title": "Fixed seed   /   2407"
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Raw generation"
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/sd_base"
+    },
+    "_meta": {
+      "title": "Review image"
+    }
+  },
+  "14": {
+    "class_type": "Canny",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "low_threshold": 0.1,
+      "high_threshold": 0.25
+    },
+    "_meta": {
+      "title": "Depth discontinuities"
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/edges_base"
+    },
+    "_meta": {
+      "title": "Check edges"
+    }
+  }
+}

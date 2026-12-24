@@ -1,0 +1,192 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_base_model.png"
+    },
+    "_meta": {
+      "title": "Model"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_base_depth.png"
+    },
+    "_meta": {
+      "title": "Depth"
+    }
+  },
+  "3": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 1024,
+      "height": 768,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Align image"
+    }
+  },
+  "4": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 1024,
+      "height": 768,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Align depth"
+    }
+  },
+  "5": {
+    "class_type": "Canny",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "low_threshold": 0.1,
+      "high_threshold": 0.25
+    },
+    "_meta": {
+      "title": "Depth edges"
+    }
+  },
+  "6": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "3",
+        0
+      ],
+      "image2": [
+        "5",
+        0
+      ],
+      "blend_factor": 0.83,
+      "blend_mode": "screen"
+    },
+    "_meta": {
+      "title": "Overlay"
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/plate_base"
+    },
+    "_meta": {
+      "title": "Check projection"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_revision_model.png"
+    },
+    "_meta": {
+      "title": "Model"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_revision_depth.png"
+    },
+    "_meta": {
+      "title": "Depth"
+    }
+  },
+  "13": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "11",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 1024,
+      "height": 768,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Align image"
+    }
+  },
+  "14": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 1024,
+      "height": 768,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Align depth"
+    }
+  },
+  "15": {
+    "class_type": "Canny",
+    "inputs": {
+      "image": [
+        "14",
+        0
+      ],
+      "low_threshold": 0.1,
+      "high_threshold": 0.25
+    },
+    "_meta": {
+      "title": "Depth edges"
+    }
+  },
+  "16": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "13",
+        0
+      ],
+      "image2": [
+        "15",
+        0
+      ],
+      "blend_factor": 0.83,
+      "blend_mode": "screen"
+    },
+    "_meta": {
+      "title": "Overlay"
+    }
+  },
+  "17": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/plate_revision"
+    },
+    "_meta": {
+      "title": "Check projection"
+    }
+  }
+}

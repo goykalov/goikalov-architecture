@@ -8,6 +8,7 @@ I use drawings and 3D surveys to build parametric models in Rhino and Grasshoppe
 
 ## Selected work
 
+- [Urban Morphology](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/) — a six-metre shift on a riverfront. [ComfyUI workflows, editable models and run records](studies/urban-morphology/)
 - [Nalichnik](https://goykalov.github.io/goikalov-architecture/work/nalichnik/) — depth conditioning and additive fabrication, with V. Pivaev
 - [Garnet Bracelet](https://goykalov.github.io/goikalov-architecture/work/garnet/) — a double-height interior, with Kirill Zakhlebaev
 - [Northern Hemiun](https://goykalov.github.io/goikalov-architecture/work/hemiun/) — an anamorphic installation on permafrost

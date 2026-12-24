@@ -1,0 +1,292 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_base_mask.png"
+    },
+    "_meta": {
+      "title": "Base silhouette"
+    }
+  },
+  "2": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 512,
+      "height": 384,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Register to view"
+    }
+  },
+  "3": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "Read silhouette"
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_revision_mask.png"
+    },
+    "_meta": {
+      "title": "Revision silhouette"
+    }
+  },
+  "5": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 512,
+      "height": 384,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Register to view"
+    }
+  },
+  "6": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "Read silhouette"
+    }
+  },
+  "7": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "3",
+        0
+      ],
+      "source": [
+        "6",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "add"
+    },
+    "_meta": {
+      "title": "Union of both positions"
+    }
+  },
+  "8": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "7",
+        0
+      ],
+      "expand": 12,
+      "tapered_corners": true
+    },
+    "_meta": {
+      "title": "Extend by 12 px"
+    }
+  },
+  "9": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Expanded mask"
+    }
+  },
+  "10": {
+    "class_type": "ImageBlur",
+    "inputs": {
+      "image": [
+        "9",
+        0
+      ],
+      "blur_radius": 7,
+      "sigma": 3.0
+    },
+    "_meta": {
+      "title": "Soft boundary"
+    }
+  },
+  "12": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "Alpha"
+    }
+  },
+  "13": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "mask": [
+        "12",
+        0
+      ],
+      "value": 0.01
+    },
+    "_meta": {
+      "title": "Remove alpha below 1%"
+    }
+  },
+  "14": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "12",
+        0
+      ],
+      "source": [
+        "13",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    },
+    "_meta": {
+      "title": "Limit feather to the zone"
+    }
+  },
+  "15": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "14",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Final edit mask"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "15",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/area"
+    },
+    "_meta": {
+      "title": "Inspect mask"
+    }
+  },
+  "19": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_sd_base.png"
+    },
+    "_meta": {
+      "title": "Original generation"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_sd_revision.png"
+    },
+    "_meta": {
+      "title": "Revised generation"
+    }
+  },
+  "16": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "19",
+        0
+      ],
+      "source": [
+        "20",
+        0
+      ],
+      "mask": [
+        "14",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false
+    },
+    "_meta": {
+      "title": "Apply local edit"
+    }
+  },
+  "21": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "19",
+        0
+      ],
+      "image2": [
+        "16",
+        0
+      ],
+      "blend_factor": 1.0,
+      "blend_mode": "difference"
+    },
+    "_meta": {
+      "title": "Absolute difference"
+    }
+  },
+  "18": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/locked"
+    },
+    "_meta": {
+      "title": "Local result"
+    }
+  },
+  "17": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "21",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/delta"
+    },
+    "_meta": {
+      "title": "Difference"
+    }
+  }
+}

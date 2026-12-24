@@ -1,0 +1,17 @@
+{
+  "width": 512,
+  "height": 384,
+  "pixels": 196608,
+  "fully_locked_pixels": 176155,
+  "full_pass_changed_pixels": 156617,
+  "full_pass_changed_outside_mask": 136221,
+  "composite_changed_pixels": 19326,
+  "changed_outside_mask": 0,
+  "max_absolute_byte_difference_outside": 0,
+  "mask_definition": "Zero value in the saved 8-bit mask. A difference in any RGB byte counts as a change.",
+  "interpretation": "The pixel test checks only the final composite. Dimensions are measured in the 3D model.",
+  "sd_base_sha256": "5642e0cf27fb9ecb7144414a5a907762036d770398371455cc5e3690cea6d8e1",
+  "sd_revision_sha256": "86e43d7b3a479e3463d677f5192e6165146e5e637c7a1f0406e6d8eb8b41aa13",
+  "locked_sha256": "e70646fe1b55820f3c964be584fc410dfba8f01603b7aacb07bc0a98fa3d533e",
+  "area_sha256": "8952697b02e46354531284012257700b888671c9b03bf0d8d13f806d6763f26a"
+}

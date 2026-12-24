@@ -1,0 +1,88 @@
+# Urban Morphology · West Quay
+
+[Interactive case study](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/) · [Illustrated PDF](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay.pdf) · [Workflow kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Workflows.zip) · [Rhino kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Rhino.zip)
+
+West Quay is a fictional four-block neighbourhood. Its waterfront opening widens from 12 m to 18 m when block B shifts six metres west. The indicative floor area stays at 40,006 m². Can a generative image reflect that move without changing the other blocks?
+
+This independent portfolio study was developed with AI assistance using Codex, Blender, rhino3dm and ComfyUI. It is uncommissioned. The full source directory here includes Blender scenes, original outputs and records. The smaller website kits are subsets.
+
+## Quick demonstration in ComfyUI
+
+1. Start a local ComfyUI server. The tested version was 0.50.0. Only built-in nodes are used.
+2. Copy the eight supplied PNGs from `input` into ComfyUI's input directory, keeping their names. Optionally run `python tools/stage_inputs.py "PATH/TO/ComfyUI/input"`. The helper skips identical files and stops at a filename conflict.
+3. Drop `workflow/02_local_revision.json` onto the ComfyUI canvas and click Run. The two SD passes are included. The graph merges the projected silhouettes, expands the mask, softens the boundary and composites just that area. Outputs include the final image, saved mask and difference. No model files are needed.
+4. Open `workflow/00_projection.json` for the depth-edge overlays on both views. This also needs no weights.
+5. With the first two model files installed, use `workflow/01_depth_study.json` for a diffusion pass. Select the matching model and depth images together. To test the effect of ControlNet alone, use the revision inputs both times. Change strength from 0.92 to 0 while keeping the image latent. The comparison is image-to-image in both cases.
+6. The fourth graph `03_flux_reference.json` separately tests materials and light using FLUX.2 Klein 4B. This graph uses the three other weights and its own image-reference path.
+
+The workflow folder contains visual graphs, and api contains native request payloads. To recompile them, use `python tools/compile_graphs.py` in a copy of the kit. The script overwrites the eight JSON files using the included minimal node type definitions. For manual loading, start with the workflow JSONs. Embedded PNG metadata may refer to hashed upload names generated during an automated run.
+
+## Automation
+
+The standard-library Python runner targets a local server on 127.0.0.1. It uploads inputs via /api/upload/image, submits prompts via /api/prompt, reads /api/history and saves PNGs from /api/view. No API key or external service is required. Run the commands from the folder containing this README. Python 3.10+ is recommended.
+
+    python tools/run.py check
+    python tools/run.py plates
+    python tools/run.py local
+    python tools/run.py pair --seed 2407
+    python tools/run.py no_depth --seed 2407
+    python tools/run.py flux
+
+Add `--port 8000` for a server using that port. On Windows, Run_Windows.cmd offers a menu. Each job creates a separate runs folder. The pair job generates both SD passes, then assembles a new composite from the results. The local job uses the supplied pair. Timings include waiting in the queue and polling. A timeout does not cancel a queued job. For interactive runs, choose the specific graph instead of queuing all models at once.
+
+### Model files
+
+Use the indicated subfolders under ComfyUI/models. Filenames must match the graphs. Download only the weights you need, subject to the terms of their source repositories. Weights are excluded. Direct URLs, byte sizes and hashes are in [weights.json](records/weights.json).
+
+- checkpoints · [v1-5-pruned-emaonly.safetensors](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/tree/main)
+- controlnet · [control_v11f1p_sd15_depth_fp16.safetensors](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/tree/main)
+- diffusion_models · [flux-2-klein-4b-fp8.safetensors](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/tree/main)
+- text_encoders · [qwen_3_4b_fp4_flux2.safetensors](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/tree/main/split_files/text_encoders)
+- vae · [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/tree/main/split_files/vae)
+
+The reference runs used a Linux CPU. For the FLUX run, the text encoder and image stage were queued separately to limit peak memory. The supplied standard graph joins the steps for a single run. The split request payloads are in tools/split_flux. For the two-stage variant on an installation with default output and embeddings folders, start the server and run the first command below. It saves the prompt conditioning and copies it as WestQuay_Preencoded.safetensors into the installation's models/embeddings folder. Restart the local server to release the encoder and refresh the embedding list before the second command. The helper refuses to overwrite a different cached file.
+
+    python tools/flux_stages.py text "PATH/TO/ComfyUI"
+    python tools/flux_stages.py image "PATH/TO/ComfyUI"
+
+### Local MCP
+
+Install the MCP Python SDK in a dedicated environment with `python -m pip install "mcp==1.29.0"`. Start ComfyUI. The local stdio server accepts only the documented study stages. Update the absolute paths in this example to match your machine.
+
+```json
+{
+  "mcpServers": {
+    "west-quay": {
+      "command": "/absolute/path/to/python",
+      "args": ["/absolute/path/to/tools/urban_mcp.py"],
+      "env": {"COMFY_PORT": "8188"}
+    }
+  }
+}
+```
+
+Run `python tools/test_mcp.py` for compare_blocks and check_workflows. Add `plates` to call run_study and save a pair of depth overlays. The records folder includes the actual stdio client session.
+
+## What was checked
+
+- SD 1.5 image-to-image at 512 × 384, seed 2407, eight steps, DPM++ 2M with Karras scheduling, CFG 5.5 and denoise 0.53. ControlNet strength is 0.92 from 0 to 0.92 of the diffusion schedule. The no-depth control keeps the revised source latent.
+- The editable region is the union of the two projected block silhouettes at output resolution. Expand by 12 pixels, blur with a radius of 7 and sigma 3, then clip alpha below 1%. In the exported mask, a black pixel must have the same RGB bytes in the original and the composite. See records/audit.json. Install Pillow and NumPy and run `python tools/audit.py` in the full source directory or `python tools/audit.py runs/YOUR_PAIR_FOLDER` after running a new pair.
+- This test concerns the final composite. The diffusion image may invent facade details, planting, storeys and street furniture. Use the model for dimensions. FLUX.2 is a separate reference-conditioned edit using four Euler steps. The model family and sampler both change. Expect some variation across runtimes and hardware.
+
+## Geometry and rendering
+
+geometry/blocks.py defines twelve wings in metres. The area estimate sums the footprint of each wing multiplied by its storey count. Site area is 19,680 m². The estimate excludes facade details and rooftop equipment. No statutory floor area, construction or code compliance is implied. The 3DM files contain closed Breps for massing. Blender adds architectural detail, the public realm, context and lighting. The camera and depth mapping are fixed across both cases. Depth and mask passes use simplified geometry.
+
+Run the following in a copy of the full directory to regenerate the derivatives. The reference environment used Blender 4.3.2 and rhino3dm 9.2.0.
+
+    python geometry/blocks.py
+    python -m pip install rhino3dm==9.2.0
+    python geometry/export_rhino.py
+    blender -b -P geometry/build.py -- base passes
+    blender -b -P geometry/build.py -- revision passes
+    blender -b -P geometry/build.py -- base final
+    blender -b -P geometry/build.py -- revision final
+    node tools/clean_metadata.cjs
+
+The last command removes Blender paths and other metadata from the six generated PNGs without touching the compressed pixel stream. Grasshopper users may load geometry/grasshopper.py into a Python 3 component. Its header lists the inputs and outputs. The 3DM files were validated using rhino3dm. The optional Grasshopper component and Windows launcher have not been tested in their native environments.
+

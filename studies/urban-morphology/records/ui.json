@@ -1,0 +1,30 @@
+[
+  {
+    "graph": "00_projection.json",
+    "nodes": 14,
+    "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+    "workflow_sha256": "bcf22b8b3817233b991cc44aee03a7168e28dc7f6f3e1873f7a32aca2e48f462",
+    "api_sha256": "2271868f90e60fb8de6c266125a84c2aec9ea7d0adc81e3e5c6e82a09957dbcc"
+  },
+  {
+    "graph": "01_depth_study.json",
+    "nodes": 15,
+    "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+    "workflow_sha256": "41b8323af8269992e14910d6528b0227353062ab6e6ae2499915d3b2ea89959d",
+    "api_sha256": "7720d2eed098e136443b2ccdc61364e436d8b8451748234ad680800e44ad059c"
+  },
+  {
+    "graph": "02_local_revision.json",
+    "nodes": 21,
+    "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+    "workflow_sha256": "80755113257a4a644a7e3f64d80a8a1e52f01cb23127c9268f1a8faeaf5c3686",
+    "api_sha256": "7d868c21d02508a170eece998b70dcb1494c29cd6d36ba1eb8a626a9adf5542e"
+  },
+  {
+    "graph": "03_flux_reference.json",
+    "nodes": 16,
+    "round_trip": "ComfyUI UI graphToPrompt matched supplied API class types and inputs",
+    "workflow_sha256": "530da34a010d3b3c43742e40c4e9efedf50bf2908fbb5e1d3e2a6793fb09eb58",
+    "api_sha256": "8a29b37da9cfefb5aeee7442baff3a222927d7973c71b67d0b1b283d2c7e21e9"
+  }
+]

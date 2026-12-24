@@ -1,0 +1,36 @@
+{
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp4_flux2.safetensors",
+      "type": "flux2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Qwen 3   /   4B"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Photograph this exact architectural model as a real Nordic waterfront neighbourhood in the golden light of a clear October afternoon. Preserve the aerial camera, building footprints, flat roofs, open courtyards, promenade and piers. Subtle red brick on the front left, warm stone on the other blocks, deep window reveals, autumn trees, calm blue green water. No lettering."
+    },
+    "_meta": {
+      "title": "Edit instructions"
+    }
+  },
+  "21": {
+    "class_type": "SaveConditioning",
+    "inputs": {
+      "conditioning": [
+        "7",
+        0
+      ],
+      "filename_prefix": "WestQuayCache/appearance"
+    }
+  }
+}

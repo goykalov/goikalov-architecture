@@ -12,14 +12,17 @@
     buttons.forEach(b => b.addEventListener('click', () => choose(b.dataset[attr])));
     choose(buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset[attr]);
   }
+  const brief=one('.um-brief > p');
+  const question=brief.textContent;
   group('setting', key => {
+    brief.textContent=key==='2'?'FLUX.2 Klein 4B used the revised model as an image reference. The piers remain visible, but the trees and facades change. Dimensions below refer to the model.':question;
     page.dataset.phase=key;
     many('figure[data-phase]').forEach(f=>{
       f.classList.toggle('um-show',f.dataset.phase===key);
       f.setAttribute('aria-hidden',String(f.dataset.phase!==key));
     });
-    one('#um-dim').textContent=key==='1'?'18 m':'12 m';
-    one('.um-plan svg').setAttribute('aria-label',key==='1'?
+    one('#um-dim').textContent=key!=='0'?'18 m':'12 m';
+    one('.um-plan svg').setAttribute('aria-label',key!=='0'?
       'Revision. Block B shifts west, leaving 18 metres at the quay.':
       'Original plan with 12 metres between blocks B and D.');
   });

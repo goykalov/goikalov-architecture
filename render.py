@@ -106,8 +106,8 @@ captions = {
  'study-10':'Study of a bearded head in graphite',
  'study-11':'The drawing held up to the original interior'
 }
-bio = 'I study architecture at the Ioganson Art Lyceum of the Russian Academy of Arts. I build parametric models from drawings and 3D scans, then use their geometry to guide image generation in ComfyUI.'
-tools = 'Rhino, Grasshopper, Python, ComfyUI, ControlNet, Metashape, Revit and 3ds Max.'
+bio = 'I build parametric models and use them to guide image generation in ComfyUI. My studies range from a 3D-printed window surround to a four-block waterfront plan. I study architecture at the Ioganson Art Lyceum of the Russian Academy of Arts.'
+tools = 'Rhino · Grasshopper · Blender · ComfyUI · ControlNet · FLUX.2 · Python · ComfyUI API · MCP · Metashape · Revit · 3ds Max'
 awardrows=[
  ('Dec 2026','Zodchestvo','Diploma of the Union of Architects of Russia, Moscow.',[('zod','Festival')]),
  ('Nov 2026','Design Perspective','First prize in the <a href="https://www.lamarty.ru/lamarty/news/news-1233.html" target="_blank" rel="noopener noreferrer">Lamarty category</a> for <a href="/work/garnet/">Garnet Bracelet</a>, with Kirill Zakhlebaev.',[('tatlin','TATLIN'),('archi','Archi.ru')]),
@@ -337,13 +337,14 @@ def home():
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw')}</div>
 <div class="bio"><h2>About</h2><p>{bio}</p>
 <div class="profile-links"><a class="line-link" href="/work/urban-morphology/#files">ComfyUI workflows</a>
+<a class="line-link" href="/work/garnet/#textiles">Interior colour study</a>
 <a class="line-link" href="/drawings/">Artworks</a>
 <a class="line-link" href="/ru/" hreflang="ru">Profile in Russian</a>
 <a class="line-link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
 <div class="toolbox"><h3>Tools</h3><p>{tools}</p>
 <h3>Training</h3><p>Revit for Architects, ITMO University, 2026.</p></div>
 </section>"""
-    make('/',NAME+' — Computational Architecture','Architecture, drawings and research by Grigorii Goikalov. Parametric modelling, photogrammetry and generative design in Saint Petersburg.',body)
+    make('/',NAME+' — Computational Architecture','Grigorii Goikalov studies computational architecture in Saint Petersburg. Explore controlled image generation, parametric models and architectural drawings.',body)
 
 def tile_size(p):
     if p['id']=='koporye':
@@ -370,7 +371,7 @@ def experiment():
         return f"""<div class="sources"><div>{photo(a,'110px')}{photo(b,'110px')}</div><div>{photo(c,'128px')}</div>
         <span>Source pair {letter}</span><span>Prototype {letter}</span></div>"""
     return f"""<section class="experiment" id="experiment"><div><h2>Depth conditioning in ComfyUI</h2>
-<p>For my lecture at Klauzura, I used a depth map to control the opening in a generated window surround. With the prompt and seed fixed, I changed only the ControlNet strength. At 0.85 the opening reappeared, while the carving and glazing bars changed.</p></div>
+<p>At Klauzura I showed how a depth map guides the shape of a window opening. With the prompt and seed fixed, I changed only the ControlNet strength. At 0.85 the opening reappeared, while the carving and glazing bars changed.</p></div>
 <div class="plates triple">{figure("depth","28vw")}{figure("free","28vw")}{figure("guided","28vw")}</div>
 <p class="settings">Stable Diffusion 1.5 · Seed 42 · 24 steps · CFG 5.5 · 512 × 512</p>
 <details class="underlay" id="definition">
@@ -403,6 +404,16 @@ def method(p):
     insight=branches() if p['id']=='chamya' else ''
     return f"""<section class="process-note {p['id']}-note"><h2>{p['topic']}</h2><p>{p['body']}</p>{insight}</section>"""
 
+DIMS.update({'garnet-indigo':(1024,1536),'garnet-green':(1024,1536)})
+captions.update({'garnet-indigo':'02   /   Indigo','garnet-green':'03   /   Deep green'})
+
+def textile_study():
+    original=figure('rug','28vw').replace('<figcaption>'+captions['rug']+'</figcaption>', '<figcaption>01   /   Competition image</figcaption>')
+    return f"""<section class="experiment" id="textiles"><div><h2>One room, three palettes</h2>
+<p>A separate ComfyUI study revisits the red rug and chair in the competition render. A colour key isolates the reds. Two branches change their colour while retaining the original light and shadow.</p></div>
+<div class="plates triple">{original}{figure('garnet-indigo','28vw')}{figure('garnet-green','28vw')}</div>
+<p class="settings">AI-assisted post-production study · 24 native nodes · <a class="line-link" href="/work/garnet/Garnet_ComfyUI.zip" download>Workflow and source image (ZIP)</a></p></section>"""
+
 def detail(p,i):
     content=f"""<div class="case-head"><div class="case-copy">
 <div class="meta">{summary(p)}</div>
@@ -415,7 +426,10 @@ def detail(p,i):
         content+='<div class="fabrication" id="fabrication">'+figure('print','29vw')+movie("printing","Layer-by-layer fabrication of the 1:10 prototype","prototype-640",1280,736)+'</div>'
     else:
         content+=method(p)
+    if p['id']=='garnet':
+        content+=textile_study()
     for pa in p['plates']:
+        if p['id']=='garnet' and 'rug' in pa:pa=['garnet']
         content+='<div class="plates '+('pair' if len(pa)>1 else 'single')+'">'+''.join(figure(k,'45vw' if len(pa)>1 else '81vw') for k in pa)+'</div>'
     nex=items[(i+1)%len(items)]
     content+=f"""<nav class="next" aria-label="Project navigation"><a href="/work/">{grid} All projects</a>
@@ -482,6 +496,6 @@ if __name__=='__main__':
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-25" if path in ("/","/work/","/work/urban-morphology/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-25" if path in ("/","/work/","/work/garnet/","/work/nalichnik/","/work/urban-morphology/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

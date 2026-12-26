@@ -1,0 +1,86 @@
+[
+  {
+    "opening_m": 12,
+    "west_margin_m": 18,
+    "horizontal_angle_deg": 12.92,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1119330,
+    "changed": 453370,
+    "changed_outside": 0,
+    "far_edge_model_px": 898.42,
+    "far_edge_depth_px": 898,
+    "offset_px": -0.42
+  },
+  {
+    "opening_m": 13,
+    "west_margin_m": 17,
+    "horizontal_angle_deg": 13.98,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1141504,
+    "changed": 431325,
+    "changed_outside": 0,
+    "far_edge_model_px": 920.15,
+    "far_edge_depth_px": 919,
+    "offset_px": -1.15
+  },
+  {
+    "opening_m": 14,
+    "west_margin_m": 16,
+    "horizontal_angle_deg": 15.04,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1163295,
+    "changed": 409495,
+    "changed_outside": 0,
+    "far_edge_model_px": 941.89,
+    "far_edge_depth_px": 941,
+    "offset_px": -0.89
+  },
+  {
+    "opening_m": 15,
+    "west_margin_m": 15,
+    "horizontal_angle_deg": 16.1,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1185468,
+    "changed": 387348,
+    "changed_outside": 0,
+    "far_edge_model_px": 963.62,
+    "far_edge_depth_px": 962,
+    "offset_px": -1.62
+  },
+  {
+    "opening_m": 16,
+    "west_margin_m": 14,
+    "horizontal_angle_deg": 17.14,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1207253,
+    "changed": 365540,
+    "changed_outside": 0,
+    "far_edge_model_px": 985.36,
+    "far_edge_depth_px": 984,
+    "offset_px": -1.36
+  },
+  {
+    "opening_m": 17,
+    "west_margin_m": 13,
+    "horizontal_angle_deg": 18.18,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1229428,
+    "changed": 343380,
+    "changed_outside": 0,
+    "far_edge_model_px": 1007.09,
+    "far_edge_depth_px": 1005,
+    "offset_px": -2.09
+  },
+  {
+    "opening_m": 18,
+    "west_margin_m": 12,
+    "horizontal_angle_deg": 19.22,
+    "floor_area_proxy_m2": 40006,
+    "protected": 1460088,
+    "changed": 112749,
+    "changed_outside": 0,
+    "far_edge_model_px": 1028.83,
+    "far_edge_depth_px": 1027,
+    "offset_px": -1.83
+  }
+]

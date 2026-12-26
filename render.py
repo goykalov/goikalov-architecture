@@ -13,6 +13,7 @@ CHANNEL = 'https://t.me/grisha_goy'
 TELEGRAM = 'https://t.me/GoykalovGrigoriy'
 INSTAGRAM = 'https://www.instagram.com/grishagoikalov/'
 LINKS = {
+    "drill": "https://archi.ru/russia/101312/kto-v-siti-kto-v-gory",
   "tatlin": "https://tatlin.ru/articles/ix_mezhdunarodnyj_konkurs_molodyx_dizajnerov_dizajn-perspektiva",
   "archi": "https://archi.ru/news/103095/v-moskve-nagradili-laureatov-konkursa-molodykh-dizainerov-dizain-perspektiva",
   "lamarty": "https://www.lamarty.ru/lamarty/news/news-1233.html",
@@ -113,6 +114,7 @@ awardrows=[
  ('Nov 2026','Design Perspective','First prize in the <a href="https://www.lamarty.ru/lamarty/news/news-1233.html" target="_blank" rel="noopener noreferrer">Lamarty category</a> for <a href="/work/garnet/">Garnet Bracelet</a>, with Kirill Zakhlebaev.',[('tatlin','TATLIN'),('archi','Archi.ru')]),
  ('Nov 2026','The Grasshopper Theory','Guest lecture at Klauzura on <a href="/work/nalichnik/#experiment">using Rhino geometry in ComfyUI</a>.',[('lecture','Event'),('announcement','Announcement')]),
  ('Apr 2026','Igor Minakov Award','Third prize in the Young Artist category for <a href="/work/chamya/">Chamya</a>.',[('minakov','Exhibition')]),
+ ('2025','Skyscrapers','Winner in the Best Amateur Project category for Drill Tower.',[('drill','Archi.ru')]),
 ]
 
 mark = '<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.9"><path d="M45 20.7A21.15 21.15 0 1 0 45.1 24.9H24"/></svg>'
@@ -170,6 +172,11 @@ PERSON_ID = ROOT+'/#grigorii-goikalov'
 SITE_ID = ROOT+'/#website'
 LANGUAGES = {'en':'/', 'ru':'/ru/', 'x-default':'/'}
 
+def urban_link(ru=False):
+    action = 'Смотреть' if ru else 'View study'
+    language = ' hreflang="en"' if ru else ''
+    return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban.webp" width="1792" height="1344" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">ComfyUI · ControlNet · FLUX.2</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
+
 def person(ru):
     name = RU_NAME if ru else NAME
     return {
@@ -196,6 +203,13 @@ def metadata(path, title, description, cover, extra, lang):
     }
     if profile:
         schema['mainEntity']=person(ru)
+        schema['mainEntity']['award'] = (
+            ['Небоскрёбы 2025 — Лучший любительский проект, Drill Tower',
+             'Дизайн-перспектива 2026 — первое место в номинации Lamarty, Гранатовый браслет']
+            if ru else
+            ['Skyscrapers 2025 — Best Amateur Project, Drill Tower',
+             'Design Perspective 2026 — First prize in the Lamarty category, Garnet Bracelet']
+        )
     else:
         schema['author']=person(False)
     if extra:
@@ -254,7 +268,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
     urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css">' if path=='/work/urban-morphology/' else ''
-    if home or path=='/work/':
+    if home or ru or path=='/work/':
         urban_assets='<link rel="stylesheet" href="/urban-link.css">'
     schema=metadata(path,title,description,cover,extra,lang)
     document=f"""<!doctype html>
@@ -324,7 +338,7 @@ def home():
     events=''.join(f'<li><span class="date">{date}</span><div class="info"><h3>{name}</h3><p>{text}</p></div>{refs(links)}</li>' for date,name,text,links in awardrows)
     body=f"""<div class="masthead"><h1>{NAME}</h1>
 <p class="field">Computational Architecture<br><span>Saint Petersburg, Russia</span></p></div>
-<a class="urban-link" href="/work/urban-morphology/"><img src="/images/urban.webp" width="1792" height="1344" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">ComfyUI · ControlNet · FLUX.2</span><span class="urban-act">View study <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>
+{urban_link()}
 <section class="stage" aria-label="Selected projects" aria-roledescription="carousel">
 <div class="stage-view" aria-live="polite" aria-atomic="true">{first}</div>
 {others}
@@ -339,7 +353,7 @@ def home():
 <div class="profile-links"><a class="line-link" href="/work/urban-morphology/#files">ComfyUI workflows</a>
 <a class="line-link" href="/work/garnet/#textiles">Interior colour study</a>
 <a class="line-link" href="/drawings/">Artworks</a>
-<a class="line-link" href="/ru/" hreflang="ru">Profile in Russian</a>
+<a class="line-link" href="/ru/" hreflang="ru"><span lang="ru">Григорий Гойкалов</span> · Russian profile</a>
 <a class="line-link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
 <div class="toolbox"><h3>Tools</h3><p>{tools}</p>
 <h3>Training</h3><p>Revit for Architects, ITMO University, 2026.</p></div>
@@ -461,12 +475,14 @@ def russian_profile():
     events=[
         ('Дек 2026','Зодчество','Диплом Союза архитекторов России. Гостиный двор, Москва.',[('zod','Фестиваль')]),
         ('Ноя 2026','Дизайн-перспектива','Первое место в номинации Lamarty за интерьер «Гранатовый браслет» вместе с Кириллом Захлебаевым.',[('tatlin','TATLIN'),('archi','Archi.ru')]),
-        ('Ноя 2026','The Grasshopper Theory','На лекции в «Клаузуре» я показал, как с помощью карты глубины из Rhino и ControlNet сохранить геометрию фасада при генерации в ComfyUI.',[('lecture','Программа')]),
-        ('Апр 2026','Премия Игоря Минакова','Третье место в номинации «Юный художник» за проект «Чамья».',[('minakov','Выставка')])
+        ('Ноя 2026','The Grasshopper Theory','На лекции в «Клаузуре» я показал, как карта глубины из Rhino и ControlNet помогают сохранить форму оконного проёма при генерации в ComfyUI.',[('lecture','Программа')]),
+        ('Апр 2026','Премия Игоря Минакова','Третье место в номинации «Юный художник» за проект «Чамья».',[('minakov','Выставка')]),
+        ('2025','Небоскрёбы','Победа в номинации «Лучший любительский проект» за проект Drill Tower.',[('drill','Archi.ru')])
     ]
     rows=''.join(f'<li><span class="date">{date}</span><div class="info"><h3>{name}</h3><p>{text}</p></div><div class="refs">{"".join(link(k,txt) for k,txt in links)}</div></li>' for date,name,text,links in events)
     body=f"""<div class="masthead"><h1>{RU_NAME}</h1>
 <p class="field">Вычислительная архитектура<br><span>Санкт-Петербург</span></p></div>
+{urban_link(ru=True)}
 <section class="tiles" id="work" aria-label="Избранные проекты. Подробные страницы на английском">{"".join(tiles)}</section>
 <section class="ledger" id="recognition"><h2>Награды и выступления</h2><ul>{rows}</ul></section>
 <section class="profile" id="about">
@@ -481,7 +497,7 @@ def russian_profile():
 <a class="line-link" href="/portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF</a></p></div>
 </section>"""
     make('/ru/',RU_LISTING+' — архитектурное портфолио, Санкт-Петербург',
-         'Григорий Гойкалов. Вычислительная архитектура, архитектурный рисунок и фотограмметрия. Проекты «Наличник», «Гранатовый браслет» и «Чамья», награды и контакты.',body)
+         'Григорий Гойкалов — архитектурное портфолио. Вычислительная архитектура, рисунок и фотограмметрия. «Наличник», «Гранатовый браслет» и Urban Morphology.',body)
 
 
 if __name__=='__main__':
@@ -496,6 +512,6 @@ if __name__=='__main__':
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-25" if path in ("/","/work/","/work/garnet/","/work/nalichnik/","/work/urban-morphology/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-26" if path in ("/","/ru/") else "2026-12-25" if path in ("/work/","/work/garnet/","/work/nalichnik/","/work/urban-morphology/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

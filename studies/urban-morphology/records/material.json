@@ -1,0 +1,27 @@
+{
+  "job": "material",
+  "graph": "06_material",
+  "seed": 2407,
+  "engine": {
+    "version": "0.50.0",
+    "device": "cpu"
+  },
+  "prompt_id": "5084196e-1d9a-4497-8241-f120b4f73162",
+  "queue_to_completion_seconds": 178.96,
+  "inputs": {
+    "1": {
+      "name": "um_daylight.png",
+      "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+    },
+    "2": {
+      "name": "um_return.png",
+      "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+    }
+  },
+  "artifacts": {
+    "material_test.png": "f4d3d1016f2b45af552e4df868fe3c8b1e131d620472f0ede26815ef9cf5b73a",
+    "material_base.png": "dc7fa7bbfe6ff9380a3567f28500155cbd02d4727b4b1ed2edfa2e2335904b16",
+    "material_depth.png": "358c333824f95ef469750d486dbdbed6a4a87e79cb4757a12626be061882f1fb"
+  },
+  "denoise": 0.49
+}

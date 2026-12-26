@@ -10,7 +10,9 @@ async def main():
             info=await client.initialize()
             print(json.dumps({'protocol':info.protocolVersion,'tools':[o.name for o in (await client.list_tools()).tools]}))
             calls=[('compare_blocks',{}),('check_workflows',{})]
-            if len(sys.argv)>1:calls.append(('run_study',{'stage':sys.argv[1]}))
+            if len(sys.argv)>1 and sys.argv[1]=='passage':
+                calls.append(('revise_passage',{'width_m':int(sys.argv[2]) if len(sys.argv)>2 else 15}))
+            elif len(sys.argv)>1:calls.append(('run_study',{'stage':sys.argv[1]}))
             for name,args in calls:
                 result=await client.call_tool(name,args)
                 if result.isError:raise RuntimeError(result.content[0].text)

@@ -1,0 +1,245 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_daylight.png"
+    },
+    "_meta": {
+      "title": "18 m   /   Long face"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_return.png"
+    },
+    "_meta": {
+      "title": "12 m   /   Return"
+    }
+  },
+  "3": {
+    "class_type": "WestQuayView",
+    "inputs": {
+      "reference": [
+        "1",
+        0
+      ],
+      "return_plate": [
+        "2",
+        0
+      ],
+      "opening": 18
+    },
+    "_meta": {
+      "title": "Passage width in metres"
+    }
+  },
+  "4": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "3",
+        0
+      ],
+      "x": 1024,
+      "y": 280,
+      "width": 512,
+      "height": 512
+    },
+    "_meta": {
+      "title": "Window study"
+    }
+  },
+  "16": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "3",
+        2
+      ],
+      "x": 1024,
+      "y": 280,
+      "width": 512,
+      "height": 512
+    },
+    "_meta": {
+      "title": "Depth crop"
+    }
+  },
+  "5": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "v1-5-pruned-emaonly.safetensors"
+    },
+    "_meta": {
+      "title": "SD 1.5"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "4",
+        0
+      ],
+      "vae": [
+        "5",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Window study"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        1
+      ],
+      "text": "architectural photograph, oblique street view of a contemporary residential building clad with dark weathered bronze metal window frames, dark green patinated copper rainscreen cladding, vertical standing seams, deep reveals, glass reflections, stone paving, soft overcast northern daylight, muted, detailed"
+    },
+    "_meta": {
+      "title": "Material"
+    }
+  },
+  "8": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        1
+      ],
+      "text": "text, watermark, render, red brick, terracotta, fantasy, car, figure, oversaturated, noise"
+    },
+    "_meta": {
+      "title": "Exclusions"
+    }
+  },
+  "9": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11f1p_sd15_depth_fp16.safetensors"
+    },
+    "_meta": {
+      "title": "Depth v1.1"
+    }
+  },
+  "10": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "7",
+        0
+      ],
+      "negative": [
+        "8",
+        0
+      ],
+      "control_net": [
+        "9",
+        0
+      ],
+      "image": [
+        "16",
+        0
+      ],
+      "strength": 0.85,
+      "start_percent": 0.0,
+      "end_percent": 0.9,
+      "vae": [
+        "5",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Inverse depth of B"
+    }
+  },
+  "11": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "10",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 2407,
+      "steps": 10,
+      "cfg": 5.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.49
+    },
+    "_meta": {
+      "title": "Fixed seed   /   2407"
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Raw generation"
+    }
+  },
+  "14": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/material_base"
+    },
+    "_meta": {
+      "title": "01    /   Input"
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/material_depth"
+    },
+    "_meta": {
+      "title": "02    /   Depth"
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/material_test"
+    },
+    "_meta": {
+      "title": "03    /   Sample"
+    }
+  }
+}

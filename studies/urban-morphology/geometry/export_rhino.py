@@ -1,7 +1,7 @@
 """Run with Python and rhino3dm. Solids and dimensions in metres."""
 from blocks import *
 import rhino3dm as r
-for pos,name in [(0,'base'),(6,'revision')]:
+for pos,name in enumerate(['base','w13','w14','middle','w16','w17','revision']):
     m=r.File3dm()
     m.Settings.ModelUnitSystem=r.UnitSystem.Meters
     def layer(title,rgb):

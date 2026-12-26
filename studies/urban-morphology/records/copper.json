@@ -1,0 +1,27 @@
+{
+  "job": "copper",
+  "graph": "06_material",
+  "seed": 2407,
+  "engine": {
+    "version": "0.50.0",
+    "device": "cpu"
+  },
+  "prompt_id": "98e2bb6e-5d01-4643-93ec-b0f898ece0fc",
+  "queue_to_completion_seconds": 206.09,
+  "inputs": {
+    "1": {
+      "name": "um_daylight.png",
+      "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+    },
+    "2": {
+      "name": "um_return.png",
+      "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+    }
+  },
+  "artifacts": {
+    "copper_test.png": "6341c6a7091d95be402c768fd15802205fbcf01546f03923373506f05d0b7493",
+    "copper_base.png": "47d2a66a5798d019bba236f598f18219758b16b285fae7c9c862adf84baac77f",
+    "copper_depth.png": "5912c7fef16d1f90491f744f600bdffef2a3275f9852a29197b4d5f78dffa238"
+  },
+  "denoise": 0.72
+}

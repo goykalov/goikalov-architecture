@@ -1,0 +1,303 @@
+[
+  {
+    "folder": "runs/sweep_c73c7c21/12",
+    "measurements": {
+      "opening_m": 12,
+      "west_margin_m": 18,
+      "horizontal_angle_deg": 12.92,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1119330,
+      "changed": 453370,
+      "changed_outside": 0,
+      "far_edge_model_px": 898.42,
+      "far_edge_depth_px": 898,
+      "offset_px": -0.42
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "79320d17-c7f5-4a50-88b3-acdefe2f86c1",
+      "queue_to_completion_seconds": 2.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "4d7a8c1ce85b797eb09eaefc409cb64694f4d85fe1563fce2e14f3def9cc44b7",
+        "daylight_area.png": "1b516b755b8eb397e987fd466531bac420130d6e34e000b64eb04cc479385409",
+        "daylight_depth.png": "ee08091584112401ddc76476ace569d1f6c254b9f8308ca802ee9ab2caff0404",
+        "daylight_delta.png": "87438a989fa63f317b7e52a866c5ccf3595c9ca3fb7e794452140ff10ff6205e"
+      },
+      "width_m": 12
+    }
+  },
+  {
+    "folder": "runs/sweep_c73c7c21/13",
+    "measurements": {
+      "opening_m": 13,
+      "west_margin_m": 17,
+      "horizontal_angle_deg": 13.98,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1141504,
+      "changed": 431325,
+      "changed_outside": 0,
+      "far_edge_model_px": 920.15,
+      "far_edge_depth_px": 919,
+      "offset_px": -1.15
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "d5f1b260-b894-4739-8d3d-3647cd7c21d1",
+      "queue_to_completion_seconds": 1.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "dee85b0b3bdd44a01f6fd2cb047ba1dbc8064ec592b678b1d0acc495e236f47a",
+        "daylight_area.png": "9c1bad01baa1fa490e6610ac0911756e905a7b5796332f02b645e9fec76ad616",
+        "daylight_depth.png": "e9ea285010f7a936193d91a309e678c11316efda4d8a6e4b4290c3921b3f06f2",
+        "daylight_delta.png": "143272311eac35e39798aec93c180aef10869dab819b2c768c45c36c5924a56e"
+      },
+      "width_m": 13
+    }
+  },
+  {
+    "folder": "runs/sweep_c73c7c21/14",
+    "measurements": {
+      "opening_m": 14,
+      "west_margin_m": 16,
+      "horizontal_angle_deg": 15.04,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1163295,
+      "changed": 409495,
+      "changed_outside": 0,
+      "far_edge_model_px": 941.89,
+      "far_edge_depth_px": 941,
+      "offset_px": -0.89
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "f49cd677-d326-4659-8e55-5c0975368d45",
+      "queue_to_completion_seconds": 1.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "67d5611957859c022649ef69abebe303cb5c8df6a17661be691f30345e882757",
+        "daylight_area.png": "cdfd627f992bead73a99280fc53f527e3d0e0f9b4ea9eefdd05baccaca721957",
+        "daylight_depth.png": "7ca4ed236b17e66b7b236adb4fca8d693b16060627b83c26a7f5104b449f5a0f",
+        "daylight_delta.png": "33f8f642b860933d811c075f4d71797746a4b30fbbc9e62dd69142e84ccc1974"
+      },
+      "width_m": 14
+    }
+  },
+  {
+    "folder": "runs/sweep_c73c7c21/15",
+    "measurements": {
+      "opening_m": 15,
+      "west_margin_m": 15,
+      "horizontal_angle_deg": 16.1,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1185468,
+      "changed": 387348,
+      "changed_outside": 0,
+      "far_edge_model_px": 963.62,
+      "far_edge_depth_px": 962,
+      "offset_px": -1.62
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "7633bd32-6622-4e21-9c65-50abfeaf142e",
+      "queue_to_completion_seconds": 1.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "5b8a811b4403b9ab44dda13fb9ba4ccb8d72ff45107aa7c00ebdbff363b21c38",
+        "daylight_area.png": "ff6cb9a2275999c6a41df3d8fd2607933116d5df58a0b6c23433fa4e6a87fa7e",
+        "daylight_depth.png": "c2ce40e8318bb26640bb5c20185793d65ca74c6a9e552de465d4330458f230dc",
+        "daylight_delta.png": "bb658cbf7fe5824983e922951c15f7c645c0d992a2e0d75c5488af7e4bbe095b"
+      },
+      "width_m": 15
+    }
+  },
+  {
+    "folder": "runs/sweep_c73c7c21/16",
+    "measurements": {
+      "opening_m": 16,
+      "west_margin_m": 14,
+      "horizontal_angle_deg": 17.14,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1207253,
+      "changed": 365540,
+      "changed_outside": 0,
+      "far_edge_model_px": 985.36,
+      "far_edge_depth_px": 984,
+      "offset_px": -1.36
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "0642d352-abe3-4973-a858-fd9411e6e296",
+      "queue_to_completion_seconds": 1.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "ce4a8033aa059dd22ba644552c8d115d49bec806702b4d00454eb4cb7ec336f8",
+        "daylight_area.png": "3bd7e116d86e9d925fb54a5c0fd4b089488ec321a62116f7a4059ea50691eff2",
+        "daylight_depth.png": "e56df8019eda45ee86726c309dbf0a849845297fa74b666ad66382942750ccee",
+        "daylight_delta.png": "c66aa5e49acb2eccc23b504deaafc3e344a1731d367d63cf4be1c8a07a415e1b"
+      },
+      "width_m": 16
+    }
+  },
+  {
+    "folder": "runs/sweep_c73c7c21/17",
+    "measurements": {
+      "opening_m": 17,
+      "west_margin_m": 13,
+      "horizontal_angle_deg": 18.18,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1229428,
+      "changed": 343380,
+      "changed_outside": 0,
+      "far_edge_model_px": 1007.09,
+      "far_edge_depth_px": 1005,
+      "offset_px": -2.09
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "e8199855-3654-4944-aba1-89d01395e0d6",
+      "queue_to_completion_seconds": 1.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "c146a3f6e405781c660a69ec6824ebc8af8e3459664d02a65ef52f1ca670f293",
+        "daylight_area.png": "43f89c1f6cb2cd2129bf8393f65c5a793aad7884805364fff868952e003fe4dc",
+        "daylight_depth.png": "3d2c13dbf52acfbe6e936d7565d46020e2cb546f36f976b335abce247ecbe3f4",
+        "daylight_delta.png": "e5736da2473d813a17886729751e31d1fbe5dd87cd4595d3f29271a90fac13a1"
+      },
+      "width_m": 17
+    }
+  },
+  {
+    "folder": "runs/sweep_c73c7c21/18",
+    "measurements": {
+      "opening_m": 18,
+      "west_margin_m": 12,
+      "horizontal_angle_deg": 19.22,
+      "floor_area_proxy_m2": 40006,
+      "protected": 1460088,
+      "changed": 112749,
+      "changed_outside": 0,
+      "far_edge_model_px": 1028.83,
+      "far_edge_depth_px": 1027,
+      "offset_px": -1.83
+    },
+    "run": {
+      "job": "daylight",
+      "graph": "05_daylight",
+      "seed": null,
+      "engine": {
+        "version": "0.50.0",
+        "device": "cpu"
+      },
+      "prompt_id": "80700e4d-ded1-46e6-be0f-cc8a800c00c7",
+      "queue_to_completion_seconds": 1.01,
+      "inputs": {
+        "1": {
+          "name": "um_daylight.png",
+          "sha256": "70cdcab0285bdd305cd1f978069f0a9abf9941279e0f058e95e2918a0ac19614"
+        },
+        "2": {
+          "name": "um_return.png",
+          "sha256": "a43ac10efee3278250b83a9a86e7f0ea38459b5629fef5231557899f1a9a3902"
+        }
+      },
+      "artifacts": {
+        "daylight_view.png": "76b8ddfb6f5f6ecb0a2b2c5703bbdfb3c568a1986efd0e71b1dca0d045f9e38f",
+        "daylight_area.png": "3008cbe56b2d0fb17516f911c0a6f8d3fa086ae0b8842968cfa8c21adbcaa85c",
+        "daylight_depth.png": "f5910f868f5e589544e512c2fde669b3364a31b7b630e34418b091bc8e8720cd",
+        "daylight_delta.png": "feb31332412b3658e563a7462dd750d5e51238d19d93941ec28432ae3df1e7f9"
+      },
+      "width_m": 18
+    }
+  }
+]

@@ -26,5 +26,7 @@ if __name__=='__main__':
     ms=[metrics(s) for s in (0,6)]
     assert [x['passage_at_quay_m'] for x in ms]==[12,18] and all(x['indicative_floor_area_m2']==40006 for x in ms)
     Path(__file__).with_name('metrics.json').write_text(json.dumps(ms,indent=2)+'\n')
+    series=[metrics(i) for i in range(7)]
+    Path(__file__).with_name('passages.json').write_text(json.dumps(series,indent=2)+'\n')
     for m in ms:print(m['passage_at_quay_m'],m['indicative_floor_area_m2'])
 

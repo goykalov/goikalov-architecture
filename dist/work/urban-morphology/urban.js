@@ -15,10 +15,23 @@
   group('setting', width => {
     page.dataset.width=width;
     one('#um-dim').textContent=width+' m';
-    many('.um-stage figure, .um-plan [data-width]').forEach(el => {
+    many('[data-width]').forEach(el => {
+      el.hidden=el.dataset.width!==width;
       el.setAttribute('aria-hidden',String(el.dataset.width!==width));
     });
   });
+  one('#um-middle').addEventListener('click', () => {
+    one('button[data-layer="photo"]').click();
+    one('[data-setting="15"]').click();
+  });
+  many('[data-setting]').forEach((btn,i,all) => btn.addEventListener('keydown', e => {
+    const pos={ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:all.length-1}[e.key];
+    if(pos===undefined) return;
+    e.preventDefault();
+    const next=all[Math.max(0,Math.min(pos,all.length-1))];
+    next.focus();
+    next.click();
+  }));
   group('layer', mode => page.dataset.layer=mode);
   many('.um-lens').forEach(box => {
     const slider=box.querySelector('input');
@@ -35,7 +48,7 @@
     sync();
   });
   function revealTest() {
-    if (['#compare','#method'].includes(location.hash)){
+    if (['#compare','#method','#material'].includes(location.hash) && one(location.hash)){
       one('.experiments').open=true;
       one(location.hash).scrollIntoView();
     }

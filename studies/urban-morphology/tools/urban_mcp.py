@@ -16,8 +16,13 @@ def check_workflows()->dict:
     """Check graphs against the local ComfyUI node and model lists."""
     return check()
 @server.tool()
-def run_study(stage:Literal['plates','pair','local','no_depth','flux','street'],seed:int=2407)->dict:
-    """Queue a packaged graph locally and save PNGs and a run record. Pair generates two views and a composite. Plates, street and local use no weights."""
+def run_study(stage:Literal['plates','pair','local','no_depth','flux','street','daylight','material','copper'],seed:int=2407)->dict:
+    """Queue a packaged graph locally and save PNGs and a run record. Pair generates two views and a composite. Plates, daylight, street and local use no weights."""
     return run(stage,seed)
+@server.tool()
+def revise_passage(width_m:int=15)->dict:
+    """Move B in one-metre increments. Return plan metrics and an RGB check for a width of 12 to 18 metres."""
+    from passage import revise
+    return revise(width_m)
 if __name__=='__main__':server.run(transport='stdio')
 

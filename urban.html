@@ -1,30 +1,20 @@
 <article id="um" data-width="18" data-layer="photo">
   <header class="um-head">
-    <div><p class="um-note">West Quay &nbsp; / &nbsp; Urban design study &nbsp; / &nbsp; 2026</p>
+    <div><p class="um-note">West Quay &nbsp; / &nbsp; Saint Petersburg &nbsp; / &nbsp; 2026</p>
     <h1>Urban Morphology</h1></div>
-    <div class="um-intro"><p>Geometry-controlled generation</p>
-      <p class="um-caption">ComfyUI · ControlNet · FLUX.2 · Python</p>
-      <a href="#files" class="um-shortcut">Workflows &amp; sources ↓</a>
+    <div class="um-intro"><p>A passage to the Neva</p>
+      <p class="um-caption">Independent study in ComfyUI</p>
+      <a href="#files" class="um-shortcut">Open the workflows ↓</a>
     </div>
   </header>
-  <section class="um-case" aria-label="Compare the two street widths" id="street">
+  <section class="um-case" aria-label="Compare passage widths from one viewpoint" id="street">
     <div class="um-picture">
       <div class="um-stage">
-        <figure data-width="18">
-          <img src="/images/urban.webp" width="1536" height="1024" fetchpriority="high" alt="The 18 m opening frames the river between a limestone facade on the left and a brick facade on the right.">
-          <img src="street-model-18.webp" class="um-model" width="1152" height="768" alt="Revised Blender view from S1." decoding="async">
-          [[trace18]]
-        </figure>
-        <figure data-width="12">
-          <img src="street-12.webp" width="1536" height="1024" alt="The brick wing cuts into the view of the river in the 12 m scheme." decoding="async">
-          <img src="street-model-12.webp" class="um-model" width="1152" height="768" alt="Original Blender view from S1." decoding="async">
-          [[trace12]]
-        </figure>
+        [[views]]
       </div>
       <div class="um-toggles">
         <div role="group" aria-label="Passage width" class="um-controls">
-          <button data-setting="12" aria-pressed="false">12 m</button>
-          <button data-setting="18" aria-pressed="true">18 m</button>
+          [[buttons]]
         </div>
         <div role="group" aria-label="Street image layers" class="um-controls">
           <button data-layer="photo" aria-pressed="true">View</button>
@@ -34,23 +24,24 @@
       </div>
     </div>
     <div class="um-brief">
-      <h2>Six metres west</h2>
-      <p>Shifting block B widens the route to the river from 12 to 18 metres. Switch between the two widths to see how the view changes from the crossing.</p>
-      <figure class="um-plan"><div data-width="18">[[plan18]]</div><div data-width="12">[[plan12]]</div></figure>
+      <h2>From the crossing</h2>
+      <p>How much of the river can you see from here? Move the brick block west, a metre at a time. Watch the gap between B and the west boundary on the plan.</p>
+      <figure class="um-plan">[[plans]]</figure>
       <div class="um-metrics" aria-live="polite" aria-atomic="true">
-        <div class="um-kpi"><span>Opening at the quay</span><strong id="um-dim">18 m</strong></div>
-        <div class="um-kpi"><span>View angle from S1</span><span data-width="12">[[angle12]]</span><span data-width="18">[[angle18]]</span></div>
-        <div class="um-kpi"><span>Estimated floor area</span><span>40,006 m²</span></div>
+        <div class="um-kpi"><span>Passage to the quay</span><strong id="um-dim">18 m</strong></div>
+        <div class="um-kpi"><span>View angle from S1</span>[[angles]]</div>
+        <div class="um-kpi"><span>West boundary clearance</span>[[margins]]</div>
       </div>
     </div>
   </section>
   <section class="site-view" id="plan">
     <div class="site-text">
-      <p class="um-note">01 &nbsp; / &nbsp; The waterfront</p>
-      <h2>Four courtyards, one landing</h2>
-      <p>Three courtyards face south towards the river. The brick block turns its courtyard inland and gives the promenade a continuous edge.</p>
-      <p>Widening the route to the landing leaves 12 metres along the west boundary, down from 18. Both schemes keep the same building footprints.</p>
-      <p class="um-minor">At S1 the camera sits 1.65 m above the model datum. Two lines to the waterfront corners of B and D define the horizontal angle on the plan.</p>
+      <p class="um-note">01 &nbsp; / &nbsp; Vasilyevsky Island</p>
+      <h2>A landing on the Neva</h2>
+      <p>I started with the granite steps on <a class="line-link" href="https://mostotrest-spb.krti.gov.spb.ru/embankments/naberezhnaya-lejtenanta-shmidta" target="_blank" rel="noopener">Lieutenant Schmidt Embankment</a>. I wanted the water to be visible from the far pavement, before you step off the kerb.</p>
+      <p>I drew a test site with four courtyards and a landing. Only block B moves. The footprints and storey counts stay the same, giving an estimated 40,006 m² of floor area.</p>
+      <p>I’d take the <a class="line-link" href="#street" id="um-middle">15 m version</a> forward. It opens the view from 12.9° to 16.1° and still leaves 15 m along the west boundary.</p>
+      <p class="um-minor">The 164 × 120 m site is hypothetical. The angle runs between the river corners of B and D, 53 m south of S1. Trees and street furniture are excluded.</p>
       <a href="#process" class="um-jump">Inspect the edit ↓</a>
     </div>
     <figure class="um-lens aerial">
@@ -73,19 +64,31 @@
       <figcaption><span>S2 &nbsp; / &nbsp; The quay at dusk</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
     </figure>
   <section class="um-section" id="process">
-    <div class="um-title"><div><p class="um-note">02 &nbsp; / &nbsp; Street view</p><h2>Keeping the camera fixed</h2></div>
-    <p>OpenAI generated two views from the Blender models. The ComfyUI graph aligns the brick facade in the 12 m study and inserts it into the 18 m view, along with its reflection on the paving.</p></div>
+    <div class="um-title"><div><p class="um-note">02 &nbsp; / &nbsp; The 15 m option</p><h2>Moving one facade</h2></div>
+    <p>In my first pair of views, even the paving changed. For this pass I kept the woman with the paper bag, the bicycle and the street on a single plate. A custom ComfyUI node reprojects the long wall and translates the front face separately.</p></div>
     <div class="um-diags passes">
-      <figure><img src="street-model-12.webp" width="1152" height="768" loading="lazy" alt="Blender massing from S1 before widening"><figcaption>01 &nbsp; Camera S1 · 27 mm</figcaption></figure>
-      <figure><img src="street-area.webp" width="900" height="600" loading="lazy" alt="White edit mask for the facade and its reflection"><figcaption>02 &nbsp; Editable region</figcaption></figure>
-      <figure><img src="street-delta.webp" width="900" height="600" loading="lazy" alt="The RGB difference is black everywhere outside the mask"><figcaption>03 &nbsp; Absolute RGB difference</figcaption></figure>
+      <figure><img src="street-model-15.webp" width="1152" height="768" loading="lazy" alt="Massing for the middle option"><figcaption>S1 &nbsp; / &nbsp; 27 mm lens, eye level 1.65 m</figcaption></figure>
+      <figure><img src="day-depth.webp" width="900" height="600" loading="lazy" alt="Inverse depth on the two planes of block B"><figcaption>Block B &nbsp; / &nbsp; Inverse depth</figcaption></figure>
+      <figure><img src="day-delta.webp" width="900" height="600" loading="lazy" alt="All differences lie within block B. The unchanged portion is black."><figcaption>Change from the source image</figcaption></figure>
     </div>
-    <div class="audit-row"><div><strong>[[changed_outside_mask_after]] / [[protected_pixels]]</strong><p>Protected pixels changed</p></div>
-    <div><p>In the raw pair, [[changed_outside_mask_before]] pixels outside the mask differed. After compositing, every protected pixel matched in the source PNGs. This test measures the edit boundary. The dimensions come from the 3D model.</p>
-    <a class="um-jump" href="West_Quay_Street.zip" download>Run the street comparison · ZIP ↓</a></div></div>
+    <div class="audit-row"><div><h3>One check at the corner</h3>
+      <p>At 15 m the model puts the far edge of B at x = 963.6 px. The depth image picks it up at x = 962 px. This checks one corner, measured on row 530 of the depth image.</p></div>
+      <div><p>Outside the edit mask, all [[protected]] pixels match the source PNG. The MCP tool and the Python script returned byte-for-byte identical files for this option.</p>
+      <a href="https://github.com/goykalov/goikalov-architecture/blob/main/studies/urban-morphology/tools/passage.py" class="um-jump">Read the check in Python ↗</a> &nbsp; <a href="passages.json" class="um-jump">Seven runs ↗</a></div></div>
   </section>
 
   <details class="experiments"><summary><span>ControlNet &amp; FLUX.2 tests</span><span aria-hidden="true"></span></summary>
+  <section class="um-section" id="material">
+    <div class="um-title"><h2>Where the windows drift</h2>
+      <p>I tried to swap brick for patinated copper. At 0.49 denoise, most of the brick stayed. At 0.72 the ground-floor doors disappeared and the mullions ran across several storeys. I kept the brick.</p></div>
+    <div class="um-diags test-window">
+      <figure><img src="material-base.webp" width="512" height="512" loading="lazy" alt="The original brick bays and doors on the ground floor"><figcaption>Block B &nbsp; / &nbsp; Source crop</figcaption></figure>
+      <figure><img src="material-test.webp" width="512" height="512" loading="lazy" alt="Brick retained with some changes to the glazing"><figcaption>Denoise 0.49</figcaption></figure>
+      <figure><img src="copper-test.webp" width="512" height="512" loading="lazy" alt="The rejected version with glass panels in place of the doors"><figcaption>Denoise 0.72 &nbsp; / &nbsp; Rejected</figcaption></figure>
+    </div>
+    <p class="um-credit">Graph 06 uses the same 512 px crop, prompt and seed for both runs. Depth ControlNet at 0.85 follows the two wall planes. There are no individual windows in that depth map.</p>
+  </section>
+
   <section class="um-section" id="compare">
     <div class="um-title"><h2>Depth and image guidance</h2><p>These 512 × 384 studies isolate the effect of depth guidance and local compositing. FLUX.2 uses a separate reference image workflow.</p></div>
     <div class="um-controls" role="group" aria-label="Inspect the same view at different stages"><button data-result="locked" aria-pressed="true">Local edit</button><button data-result="sd_revision" aria-pressed="false">Full pass</button><button data-result="sd_no_depth" aria-pressed="false">No depth</button><button data-result="flux_revision" aria-pressed="false">FLUX.2</button></div>
@@ -118,18 +121,18 @@
   </section>
   </details>
   <section class="um-section" id="files">
-    <div class="um-title"><div><p class="um-note">03 &nbsp; / &nbsp; Reproduce the study</p><h2>Inside ComfyUI</h2></div>
-      <p>The street graph runs on four supplied PNGs with no model downloads. The Python runner submits each graph to the ComfyUI API. I tested the same street edit via MCP and compared the outputs.</p></div>
+    <div class="um-title"><div><p class="um-note">03 &nbsp; / &nbsp; Source files</p><h2>Inside ComfyUI</h2></div>
+      <p>Install <a class="line-link" href="https://github.com/goykalov/goikalov-architecture/blob/main/studies/urban-morphology/custom_nodes/west_quay.py">WestQuayView</a> and open graph 05. Change the opening from 12 to 18 m. The two input images are included. This graph redraws the view without sampling again.</p></div>
     <div class="um-files">
-      <a href="West_Quay_Street.zip" download>Street workflow <span>ZIP ↓</span></a>
-      <a href="West_Quay_Workflows.zip" download>Aerial workflows <span>ZIP ↓</span></a>
-      <a href="West_Quay_Rhino.zip" download>Both Rhino models <span>3DM ↓</span></a>
+      <a href="West_Quay_Daylight.zip" download>Daylight study <span>ZIP ↓</span></a>
+      <a href="West_Quay_Rhino.zip" download>Seven Rhino models <span>ZIP ↓</span></a>
+      <a href="West_Quay_Workflows.zip" download>Aerial studies <span>ZIP ↓</span></a>
     </div>
-    <div class="um-controls" role="group" aria-label="Inspect the workflows"><button data-node="4" aria-pressed="true">Street edit</button><button data-node="0" aria-pressed="false">Depth control</button><button data-node="1" aria-pressed="false">Local edit</button><button data-node="2" aria-pressed="false">FLUX.2</button><button data-node="3" aria-pressed="false">Projection</button></div>
-    <div class="um-graph"><figure data-graph="4"><a href="graph-4.webp" target="_blank" rel="noopener"><img width="2974" height="1573" src="graph-4.webp" alt="ComfyUI street edit with two model masks, image registration and verification outputs" loading="lazy"><figcaption>Street edit   /   24 nodes   /   Open full graph ↗</figcaption></a></figure><figure data-graph="0"><a href="graph.webp" target="_blank" rel="noopener"><img src="graph.webp" alt="Depth control workflow in ComfyUI" loading="lazy"><figcaption>Depth control   /   15 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="1" hidden><a href="graph-1.webp" target="_blank" rel="noopener"><img src="graph-1.webp" alt="Local edit workflow in ComfyUI" loading="lazy"><figcaption>Local edit   /   21 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="2" hidden><a href="graph-2.webp" target="_blank" rel="noopener"><img src="graph-2.webp" alt="FLUX.2 workflow in ComfyUI" loading="lazy"><figcaption>FLUX.2   /   16 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="3" hidden><a href="graph-3.webp" target="_blank" rel="noopener"><img src="graph-3.webp" alt="Projection workflow in ComfyUI" loading="lazy"><figcaption>Projection   /   14 nodes   /   Open full graph</figcaption></a></figure></div>
-    <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/tree/main/studies/urban-morphology">Source files on GitHub</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay.pdf">Study PDF</a> &nbsp; / &nbsp; <a class="line-link" href="study.json">Run records</a></p>
-    <p class="um-credit">West Quay is an independent study on a fictional 19,680 m² site. Areas use footprints and storey counts. Rhino and Blender share the same dimensions. OpenAI generated the architectural views from Blender references. ComfyUI handled street compositing and the separate SD 1.5, ControlNet and FLUX.2 tests. Geometry and code were developed with AI assistance.</p>
+    <div class="um-controls" role="group" aria-label="Inspect the workflows"><button data-node="5" aria-pressed="true">Daylight</button><button data-node="4" aria-pressed="false">Wet paving</button><button data-node="0" aria-pressed="false">Depth control</button><button data-node="1" aria-pressed="false">Local edit</button><button data-node="2" aria-pressed="false">FLUX.2</button><button data-node="3" aria-pressed="false">Projection</button></div>
+    <div class="um-graph"><figure data-graph="5"><a href="graph-5.webp" target="_blank" rel="noopener"><img src="graph-5.webp" width="1690" height="1006" alt="ComfyUI graph with two input views and a width control connected to four outputs" loading="lazy"><figcaption>WestQuayView &nbsp; / &nbsp; 15 m &nbsp; / &nbsp; Open full graph ↗</figcaption></a></figure><figure data-graph="4" hidden><a href="graph-4.webp" target="_blank" rel="noopener"><img width="2974" height="1573" src="graph-4.webp" alt="ComfyUI street edit with two model masks, image registration and verification outputs" loading="lazy"><figcaption>Earlier test with reflections &nbsp; / &nbsp; Open full graph ↗</figcaption></a></figure><figure data-graph="0"><a href="graph.webp" target="_blank" rel="noopener"><img src="graph.webp" alt="Depth control workflow in ComfyUI" loading="lazy"><figcaption>Depth control   /   15 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="1" hidden><a href="graph-1.webp" target="_blank" rel="noopener"><img src="graph-1.webp" alt="Local edit workflow in ComfyUI" loading="lazy"><figcaption>Local edit   /   21 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="2" hidden><a href="graph-2.webp" target="_blank" rel="noopener"><img src="graph-2.webp" alt="FLUX.2 workflow in ComfyUI" loading="lazy"><figcaption>FLUX.2   /   16 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="3" hidden><a href="graph-3.webp" target="_blank" rel="noopener"><img src="graph-3.webp" alt="Projection workflow in ComfyUI" loading="lazy"><figcaption>Projection   /   14 nodes   /   Open full graph</figcaption></a></figure></div>
+    <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/tree/main/studies/urban-morphology">Source files on GitHub</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay.pdf">Study PDF</a> &nbsp; / &nbsp; <a class="line-link" href="study.json">Run records</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay_Street.zip" download>Wet paving study</a></p>
+    <p class="um-credit">Independent study by Grigorii Goikalov. The dimensions come from the model. OpenAI generated the source views from Blender references. ComfyUI produced the seven street comparisons and the separate SD 1.5, ControlNet and FLUX.2 tests. Geometry and code were developed with AI assistance.</p>
   </section>
   <nav class="next" aria-label="Project navigation"><a href="/work/">All projects</a><a class="next-link" href="/work/nalichnik/"><span>Next project</span>Nalichnik</a></nav>
 </article>
-<script defer src="urban.js?v=5"></script>
+<script defer src="urban.js?v=6"></script>

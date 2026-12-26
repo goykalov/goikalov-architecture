@@ -75,14 +75,30 @@ def overlay(data):
 def project_page(base):
     src=(base/'urban.html').read_text(encoding='utf-8')
     path=base/'studies'/'urban-morphology'
-    plans=json.loads((path/'geometry/metrics.json').read_text())
-    audit=json.loads((path/'records/street_audit.json').read_text())
-    for i,pl in enumerate(plans):
+    plans=json.loads((path/'geometry/passages.json').read_text())
+    records=json.loads((path/'records/daylight.json').read_text())
+    frames, buttons, maps, angles, margins = [], [], [], [], []
+    for i, (pl,run) in enumerate(zip(plans,records,strict=True)):
         w=pl['passage_at_quay_m']
-        src=src.replace('[[plan'+str(w)+']]',plan(pl,i)).replace('[[trace'+str(w)+']]',overlay(pl))
-        src=src.replace('[[angle'+str(w)+']]',f"{audit['plans'][i]['angle_degrees']:.1f}°")
-    for key in ['protected_pixels','changed_outside_mask_before','changed_outside_mask_after']:
-        src=src.replace('[['+key+']]', format(audit[key],','))
+        rec=run['measurements']
+        assert rec['opening_m']==w and rec['changed_outside']==0
+        assert rec['floor_area_proxy_m2']==pl['indicative_floor_area_m2']==40006
+        active=w==18
+        attr=f'data-width="{w}"' + ('' if active else ' hidden')
+        file='/images/urban.webp' if active else f'street-{w}.webp'
+        priority='high' if active else 'low'
+        frames.append(f'''<figure {attr}>
+          <img src="{file}" width="1536" height="1024" fetchpriority="{priority}" alt="A {w} m passage between the stone and brick facades, looking south to the river.">
+          <img src="street-model-{w}.webp" class="um-model" width="1152" height="768" alt="Blender massing at {w} m, seen from S1." fetchpriority="low" loading="lazy">
+          {overlay(pl)}
+        </figure>''')
+        buttons.append(f'<button type="button" data-setting="{w}" aria-label="{w} metres" aria-pressed="{str(active).lower()}">{w}<span> m</span></button>')
+        maps.append(f'<div {attr}>{plan(pl,i)}</div>')
+        angles.append(f'<span {attr}>{rec["horizontal_angle_deg"]:.1f}°</span>')
+        margins.append(f'<span {attr}>{rec["west_margin_m"]} m</span>')
+    assert len(frames)==7
+    for tag,items in [('views',frames),('buttons',buttons),('plans',maps),('angles',angles),('margins',margins)]:
+        src=src.replace('[['+tag+']]',''.join(items))
+    src=src.replace('[[protected]]',format(records[3]['measurements']['protected'],','))
     assert '[[' not in src
     return src
-

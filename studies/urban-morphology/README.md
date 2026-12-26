@@ -6,15 +6,26 @@ West Quay is a fictional four-block neighbourhood. Its waterfront opening widens
 
 This independent portfolio study was developed with AI assistance using Codex, Blender, rhino3dm and ComfyUI. It is uncommissioned. The full source directory here includes Blender scenes, original outputs and records. The smaller website kits are subsets.
 
-## Street comparison · 1536 × 1024
+## Daylight comparison · 12 to 18 m
+
+The granite steps at Lieutenant Schmidt Embankment in Saint Petersburg were the starting point. My preferred option puts 15 m on each side of B. The current interactive page uses a width-controlled two-plane reprojection calibrated to camera S1.
+
+- [Install the node and repeat the study](DAYLIGHT.md) · [Download the kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Daylight.zip)
+- [WestQuayView](custom_nodes/west_quay.py) · [UI graph](workflow/05_daylight.json) · [API graph](api/05_daylight.json)
+- [Seven API runs](records/daylight.json) · [MCP replay](records/passage_mcp.jsonl) · [Geometry parameters](geometry/passages.json)
+- [Facade crop test](workflow/06_material.json) · [0.49 denoise](records/material.json) · [0.72 denoise](records/copper.json)
+
+The seven Rhino models use base, w13, w14, middle, w16, w17 and revision in ascending order. The same names work in the Blender street generator. For instance, run `blender -b -P geometry/build.py -- middle street`. In Grasshopper, use passages.json and set Shift from 0 to 6. The two older endpoints are still in metrics.json.
+
+## Earlier street comparison · Wet paving
 
 [Download the street kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Street.zip) · [Instructions](STREET.md) · [Run record](records/street.json) · [Pixel audit](records/street_audit.json) · [MCP session](records/street_mcp.jsonl)
 
-The site uses two OpenAI image generations based on the 12 m and 18 m Blender views. ComfyUI registers the narrow version, combines the two projected silhouettes, includes the reflection zone and locks the rest of the 18 m image. Run the 24-node graph with `python tools/run.py street` or use the included UI graph. No model downloads are required for this stage. The command `python tools/test_mcp.py street` runs it via MCP. The four original aerial tests below remain separate.
+The wet-paving test uses two OpenAI image generations based on the 12 m and 18 m Blender views. ComfyUI registers the narrow version, combines the two projected silhouettes, includes the reflection zone and locks the rest of the 18 m image. Run the 24-node graph with `python tools/run.py street` or use the included UI graph. No model downloads are required for this stage. The command `python tools/test_mcp.py street` runs it via MCP. The four original aerial tests below remain separate.
 
 ## Aerial studies in ComfyUI
 
-1. Start a local ComfyUI server. The tested version was 0.50.0. Only built-in nodes are used.
+1. Start a local ComfyUI server. The tested version was 0.50.0. The aerial workflows use only built-in nodes.
 2. Copy the supplied PNGs from `input` into ComfyUI's input directory, keeping their names. Optionally run `python tools/stage_inputs.py "PATH/TO/ComfyUI/input"`. The helper skips identical files and stops at a filename conflict.
 3. Drop `workflow/02_local_revision.json` onto the ComfyUI canvas and click Run. The two SD passes are included. The graph merges the projected silhouettes, expands the mask, softens the boundary and composites just that area. Outputs include the final image, saved mask and difference. No model files are needed.
 4. Open `workflow/00_projection.json` for the depth-edge overlays on both views. This also needs no weights.
@@ -67,7 +78,7 @@ Install the MCP Python SDK in a dedicated environment with `python -m pip instal
 }
 ```
 
-Run `python tools/test_mcp.py` for compare_blocks and check_workflows. Add `plates` to call run_study and save a pair of depth overlays. The records folder includes the actual stdio client session.
+Run `python tools/test_mcp.py passage 15` to queue a measured street edit. Run `python tools/test_mcp.py` for compare_blocks and check_workflows. Add `plates` to call run_study and save a pair of depth overlays. The records folder includes the actual stdio client session.
 
 ## What was checked
 

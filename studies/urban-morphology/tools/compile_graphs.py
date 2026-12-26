@@ -168,3 +168,50 @@ g.save(23,'Pixel difference',2514,581,delta,'street_delta',370)
 g.save(24,'12 m   /   Matched view',2514,1059,out,'street_matched',370)
 g.done('04_street')
 
+
+DB['WestQuayView']={
+    'input_order':{'required':['reference','return_plate','opening']},
+    'input':{'required':{'reference':['IMAGE'],'return_plate':['IMAGE'],
+                         'opening':['INT',{'default':15,'min':12,'max':18,'step':1}]}},
+    'output':['IMAGE','MASK','IMAGE'],'output_name':['View','Edit support','B depth']}
+
+def daylight(g,opening):
+    g.zone(0,10,380,960,'01   /   S1 source plates')
+    src=g.load(1,'18 m   /   Long face',35,100,'daylight',362)
+    tex=g.load(2,'12 m   /   Return',35,555,'return',362)
+    g.zone(410,10,385,960,'02   /   Translate B','#714637')
+    wall=g.n(3,'WestQuayView','Passage width in metres',445,192,310,145,reference=src,return_plate=tex,opening=opening)
+    g.nodes[-1]['properties'].pop('cnr_id')
+    return src,wall
+
+g=Graph();n=g.n
+src,wall=daylight(g,15)
+vis=n(7,'MaskToImage','Support as RGB',445,512,310,85,mask=ref(3,1))
+delta=n(9,'ImageBlend','Difference from source',445,735,310,139,image1=src,image2=wall,blend_factor=1.,blend_mode='difference')
+g.zone(825,10,820,960,'03   /   Check the two planes','#466454')
+g.save(4,'Street view',864,100,wall,'daylight_view',362)
+g.save(5,'Edit support',1260,100,vis,'daylight_area',362)
+g.save(6,'Inverse depth   /   B only',864,555,ref(3,2),'daylight_depth',362)
+g.save(8,'RGB delta',1260,555,delta,'daylight_delta',362)
+g.done('05_daylight')
+
+g=Graph();n=g.n
+src,wall=daylight(g,18)
+crop=dict(x=1024,y=280,width=512,height=512)
+image=n(4,'ImageCrop','Window study',450,440,302,160,image=wall,**crop)
+depth=n(16,'ImageCrop','Depth crop',450,700,302,160,image=ref(3,2),**crop)
+g.zone(825,10,770,960,'03   /   Test the cladding','#406359')
+ckpt=n(5,'CheckpointLoaderSimple','SD 1.5',852,115,326,100,ckpt_name='v1-5-pruned-emaonly.safetensors')
+lat=n(6,'VAEEncode','Window study',852,410,315,82,pixels=image,vae=ref(5,2))
+txt=n(7,'CLIPTextEncode','Material',1196,112,362,226,clip=ref(5,1),text='architectural photograph, oblique street view of a contemporary residential building clad with dark weathered bronze metal window frames, dark green patinated copper rainscreen cladding, vertical standing seams, deep reveals, glass reflections, stone paving, soft overcast northern daylight, muted, detailed')
+neg=n(8,'CLIPTextEncode','Exclusions',1196,430,362,156,clip=ref(5,1),text='text, watermark, render, red brick, terracotta, fantasy, car, figure, oversaturated, noise')
+control=n(9,'ControlNetLoader','Depth v1.1',852,743,322,100,control_net_name='control_v11f1p_sd15_depth_fp16.safetensors')
+c=n(10,'ControlNetApplyAdvanced','Inverse depth of B',1196,652,362,242,positive=txt,negative=neg,control_net=control,image=depth,strength=.85,start_percent=0.,end_percent=.90,vae=ref(5,2))
+g.zone(1630,10,380,960,'04   /   Sample')
+sam=n(11,'KSampler','Fixed seed   /   2407',1665,158,310,340,model=ckpt,positive=c,negative=ref(10,1),latent_image=lat,seed=2407,steps=10,cfg=5.5,sampler_name='dpmpp_2m',scheduler='karras',denoise=.49)
+result=n(12,'VAEDecode','Raw generation',1665,655,310,90,samples=sam,vae=ref(5,2))
+g.zone(2040,10,1160,960,'05   /   Inspect the crop','#755541')
+for i,x,title,pixels,stem in [(14,2070,'01    /   Input',image,'base'),(15,2450,'02    /   Depth',depth,'depth'),(13,2828,'03    /   Sample',result,'test')]:
+    g.save(i,title,x,220,pixels,'material_'+stem,476)
+g.done('06_material')
+

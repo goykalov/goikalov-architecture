@@ -108,8 +108,8 @@ captions = {
  'study-10':'Study of a bearded head in graphite',
  'study-11':'The drawing held up to the original interior'
 }
-bio = 'I build parametric models and use them to guide image generation in ComfyUI. My studies range from a 3D-printed window surround to a four-block waterfront plan. I study architecture at the Ioganson Art Lyceum of the Russian Academy of Arts.'
-tools = 'Rhino · Grasshopper · Blender · ComfyUI · ControlNet · FLUX.2 · Python · ComfyUI API · MCP · Metashape · Revit · 3ds Max'
+bio = 'I study architecture at the Ioganson Art Lyceum in Saint Petersburg. I use ComfyUI and Rhino to study architecture at different scales, from the profile of a carved window frame to the width of a street.'
+tools = 'Rhino · Grasshopper · Python · Blender · ComfyUI · ControlNet · FLUX.2'
 awardrows=[
  ('Dec 2026','Zodchestvo','Diploma of the Union of Architects of Russia, Moscow.',[('zod','Festival')]),
  ('Nov 2026','Design Perspective','First prize in the <a href="https://www.lamarty.ru/lamarty/news/news-1233.html" target="_blank" rel="noopener noreferrer">Lamarty category</a> for <a href="/work/garnet/">Garnet Bracelet</a>, with Kirill Zakhlebaev.',[('tatlin','TATLIN'),('archi','Archi.ru')]),
@@ -176,7 +176,7 @@ LANGUAGES = {'en':'/', 'ru':'/ru/', 'x-default':'/'}
 def urban_link(ru=False):
     action = 'Смотреть' if ru else 'View study'
     language = ' hreflang="en"' if ru else ''
-    return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban.webp" width="1536" height="1024" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">ComfyUI · ControlNet · FLUX.2</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
+    return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban.webp" width="1536" height="1024" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
 
 def person(ru):
     name = RU_NAME if ru else NAME
@@ -268,7 +268,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<meta property="og:locale:alternate" content="'+('en_US' if ru else 'ru_RU')+'">'
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
-    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=5">' if path=='/work/urban-morphology/' else ''
+    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=6">' if path=='/work/urban-morphology/' else ''
     if home or ru or path=='/work/':
         urban_assets='<link rel="stylesheet" href="/urban-link.css">'
     schema=metadata(path,title,description,cover,extra,lang)
@@ -369,7 +369,7 @@ def tile_size(p):
 def index():
     cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
-    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the river framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>Urban design · Controlled generation</p></a>'+cards
+    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the river framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>West Quay · Street views in ComfyUI</p></a>'+cards
     make('/work/','Selected projects — '+NAME,'Six architecture, interior and computational design projects by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
@@ -507,8 +507,8 @@ if __name__=='__main__':
     index()
     for i,p in enumerate(items): detail(p,i)
     drawings()
-    make('/work/urban-morphology/','Urban Morphology — ComfyUI study — '+NAME,
-         'Compare 12 m and 18 m routes to the river from one camera. Explore the Rhino models, ComfyUI masks, ControlNet studies and FLUX.2 tests.',
+    make('/work/urban-morphology/','Urban Morphology — West Quay — '+NAME,
+         'A street study inspired by the Neva in Saint Petersburg. Compare seven passage widths in a custom ComfyUI graph and download the Rhino models.',
          project_page(BASE),'urban.webp',
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')

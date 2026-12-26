@@ -1,0 +1,119 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_daylight.png"
+    },
+    "_meta": {
+      "title": "18 m   /   Long face"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "um_return.png"
+    },
+    "_meta": {
+      "title": "12 m   /   Return"
+    }
+  },
+  "3": {
+    "class_type": "WestQuayView",
+    "inputs": {
+      "reference": [
+        "1",
+        0
+      ],
+      "return_plate": [
+        "2",
+        0
+      ],
+      "opening": 15
+    },
+    "_meta": {
+      "title": "Passage width in metres"
+    }
+  },
+  "7": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "3",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Support as RGB"
+    }
+  },
+  "9": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "1",
+        0
+      ],
+      "image2": [
+        "3",
+        0
+      ],
+      "blend_factor": 1.0,
+      "blend_mode": "difference"
+    },
+    "_meta": {
+      "title": "Difference from source"
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "3",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/daylight_view"
+    },
+    "_meta": {
+      "title": "Street view"
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "7",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/daylight_area"
+    },
+    "_meta": {
+      "title": "Edit support"
+    }
+  },
+  "6": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "3",
+        2
+      ],
+      "filename_prefix": "UrbanMorphology/daylight_depth"
+    },
+    "_meta": {
+      "title": "Inverse depth   /   B only"
+    }
+  },
+  "8": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "9",
+        0
+      ],
+      "filename_prefix": "UrbanMorphology/daylight_delta"
+    },
+    "_meta": {
+      "title": "RGB delta"
+    }
+  }
+}

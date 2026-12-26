@@ -1,11 +1,11 @@
 """Rhino 8 / Grasshopper Python 3 component. Use a metre-based document.
-Inputs: File (string, absolute path to metrics.json), Shift (integer, 0 or 6).
+Inputs: File (string, absolute path to passages.json), Shift (integer, 0 to 6).
 Outputs: Masses, Parcel, Names, Frontage, Area.
 """
 import json
 import Rhino.Geometry as rg
 with open(str(File),encoding='utf-8') as fp: options=json.load(fp)
-if float(Shift) not in (0.,6.):raise ValueError('Select 0 or 6 m')
+if float(Shift) not in {v['shift_west_m'] for v in options}:raise ValueError('Use passages.json and select a whole number from 0 to 6 m')
 data=next(v for v in options if v['shift_west_m']==float(Shift))
 Masses=[];Names=[]
 for name,parts in data['wings'].items():

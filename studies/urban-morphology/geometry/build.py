@@ -6,8 +6,8 @@ here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here))
 from blocks import *
 name,mode=sys.argv[sys.argv.index('--')+1:][:2]
-assert name in ('base','revision') and mode in ('passes','final','preview','street','river')
-shift={'base':0,'revision':6}[name]
+assert name in ('base','w13','w14','middle','w16','w17','revision') and mode in ('passes','final','preview','street','river')
+shift={'base':0,'w13':1,'w14':2,'middle':3,'w16':4,'w17':5,'revision':6}[name]
 inp=here.parent/'input'
 inp.mkdir(exist_ok=True)
 sc=bpy.context.scene

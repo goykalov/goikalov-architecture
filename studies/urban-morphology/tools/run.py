@@ -5,6 +5,9 @@ from http.client import HTTPConnection
 from urllib.parse import urlencode
 ROOT=Path(__file__).resolve().parents[1]
 JOBS={
+'daylight':('05_daylight',{'4':'daylight_view','5':'daylight_area','6':'daylight_depth','8':'daylight_delta'}),
+'copper':('06_material',{'13':'copper_test','14':'copper_base','15':'copper_depth'}),
+'material':('06_material',{'13':'material_test','14':'material_base','15':'material_depth'}),
 'street':('04_street',{'22':'street_area','23':'street_delta','24':'street_matched'}),
 'plates':('00_projection',{'7':'plate_base','17':'plate_revision'}),
 'base':('01_depth_study',{'13':'sd_base','15':'edges_base'}),
@@ -64,6 +67,7 @@ def graph(job,seed,folder):
             inputs[i]={'name':src.name,'sha256':digest(src.read_bytes())}
         if t=='ControlNetApplyAdvanced' and job=='no_depth':p['strength']=widgets[0]=0.
         if t=='KSampler':p['seed']=widgets[0]=seed
+        if job=='copper' and t=='KSampler':p['denoise']=widgets[-1]=.72
         if t=='RandomNoise':p['noise_seed']=widgets[0]=seed
         if i in outs:p['filename_prefix']=widgets[0]='UrbanMorphology/'+outs[i]
     return api,ui,inputs
@@ -85,20 +89,25 @@ def png(entry):
     data=request('view?'+urlencode({k:image[k] for k in ('filename','subfolder','type')}),image=True)
     assert data.startswith(b'\x89PNG')
     return data
-def execute(job,folder,seed=2407):
+def execute(job,folder,seed=2407,opening=None):
     if not 0<=seed<=2**53-1:raise ValueError('Seed must be a nonnegative integer below 2^53')
     fn,outs=JOBS[job];folder.mkdir(parents=True,exist_ok=True)
     meta=health()
     api,ui,inputs=graph(job,seed,folder)
+    if opening is not None:
+        if job!='daylight' or opening not in range(12,19):raise ValueError(opening)
+        api['3']['inputs']['opening']=opening
+        next(n for n in ui['nodes'] if n['id']==3)['widgets_values'][0]=opening
     key,sec,out=submit(job,api,ui)
-    r={'job':job,'graph':fn,'seed':seed if job not in ('local','plates','street') else None,'engine':meta,'prompt_id':key,'queue_to_completion_seconds':sec,'inputs':inputs,'artifacts':{}}
+    r={'job':job,'graph':fn,'seed':seed if job not in ('local','plates','street','daylight') else None,'engine':meta,'prompt_id':key,'queue_to_completion_seconds':sec,'inputs':inputs,'artifacts':{}}
+    if job=='daylight':r['width_m']=api['3']['inputs']['opening']
     for i,stem in outs.items():
         b=png(out[i]);name=stem+'.png';(folder/name).write_bytes(b);r['artifacts'][name]=digest(b)
     write(folder/(job+'.json'),r)
     return r
 def run(stage,seed=2407):
     if stage=='check':return check()
-    jobs={'pair':['base','revision','local'],'all':['plates','base','revision','local','no_depth','flux','street']}.get(stage,[stage])
+    jobs={'pair':['base','revision','local'],'all':['plates','base','revision','local','no_depth','flux','street','daylight','material']}.get(stage,[stage])
     if any(job not in JOBS for job in jobs):raise ValueError(stage)
     path=ROOT/'runs'/(time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
     outputs=[execute(job,path,seed) for job in jobs]

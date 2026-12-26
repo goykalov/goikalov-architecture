@@ -1,0 +1,39 @@
+{
+  "view": "S1",
+  "units": "metres",
+  "camera_xyz": [
+    0,
+    5,
+    1.65
+  ],
+  "lens_mm": 27,
+  "sensor_width_mm": 36,
+  "calculation": "Horizontal angle between the nominal quay corners of blocks B and D. No planting, trim or street furniture.",
+  "plans": [
+    {
+      "width_m": 12,
+      "angle_degrees": 12.918,
+      "distance_m": 53,
+      "west_clearance_to_plot_m": 18,
+      "indicative_floor_area_m2": 40006
+    },
+    {
+      "width_m": 18,
+      "angle_degrees": 19.216,
+      "distance_m": 53,
+      "west_clearance_to_plot_m": 12,
+      "indicative_floor_area_m2": 40006
+    }
+  ],
+  "resolution": [
+    1536,
+    1024
+  ],
+  "total_pixels": 1572864,
+  "protected_pixels": 924865,
+  "protected_percent": 58.8,
+  "changed_outside_mask_before": 923182,
+  "changed_outside_mask_after": 0,
+  "changed_inside_mask": 642579,
+  "test": "Any unequal 8-bit RGB channel in the source PNGs. Web previews are compressed separately."
+}

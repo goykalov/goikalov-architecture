@@ -1,0 +1,34 @@
+{
+  "job": "street",
+  "graph": "04_street",
+  "seed": null,
+  "engine": {
+    "version": "0.50.0",
+    "device": "cpu"
+  },
+  "prompt_id": "b8f369bf-6026-4915-a93c-c6b3138185c5",
+  "queue_to_completion_seconds": 10.09,
+  "inputs": {
+    "1": {
+      "name": "um_base_street_mask.png",
+      "sha256": "774a31f85d8ec9026053bafbc6e73be8e4effc29dfe378c1ccfa5fe2eeff59c6"
+    },
+    "3": {
+      "name": "um_revision_street_mask.png",
+      "sha256": "43e765b7cef44b7862139dc8ec14e1872fc6f7a7b16e72692bf83368c86234b2"
+    },
+    "15": {
+      "name": "um_street_narrow.png",
+      "sha256": "a2d6a074320846be536266a4df7cc7343a8b4c363a97ecb1a297cb8eeb2fe4f4"
+    },
+    "19": {
+      "name": "um_street_open.png",
+      "sha256": "7fc49b65a1224c1bb4e44bee3d8f0096fa54a0fcec95ade109191080c41ab898"
+    }
+  },
+  "artifacts": {
+    "street_area.png": "132abf833c18e4ccaf067a84d740d1f7b2c15f02d548c32607242c723b76d454",
+    "street_delta.png": "9c1fb6212cb81bdc9dcc9e1f0f196c4d5bffffeee3cc9e618bbf35ea1b72750c",
+    "street_matched.png": "27e05c95d33687b008107e9e950f35a4df3052949303bec92803f3650d1efdb1"
+  }
+}

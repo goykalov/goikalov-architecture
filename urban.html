@@ -1,29 +1,93 @@
-<article id="um" data-phase="1">
+<article id="um" data-width="18" data-layer="photo">
   <header class="um-head">
     <div><p class="um-note">West Quay &nbsp; / &nbsp; Urban design study &nbsp; / &nbsp; 2026</p>
     <h1>Urban Morphology</h1></div>
-    <div class="um-intro"><p>Geometry-controlled urban generation</p><p class="um-caption">ComfyUI · ControlNet · FLUX.2 · Python</p></div>
+    <div class="um-intro"><p>Geometry-controlled generation</p>
+      <p class="um-caption">ComfyUI · ControlNet · FLUX.2 · Python</p>
+      <a href="#files" class="um-shortcut">Workflows &amp; sources ↓</a>
+    </div>
   </header>
-  <div class="um-case">
+  <section class="um-case" aria-label="Compare the two street widths" id="street">
     <div class="um-picture">
-      <figure class="um-wide um-show" data-phase="1"><img src="model-revision.webp" alt="Revised massing. The terracotta block stands six metres farther west beside the landing." width="1792" height="1344" fetchpriority="high"></figure>
-      <figure class="um-wide" data-phase="0" aria-hidden="true"><img src="model-base.webp" width="1792" height="1344" alt="Initial model showing the narrower opening on the quay." decoding="async"></figure>
-      <figure class="um-wide" data-phase="2" aria-hidden="true"><img src="flux_revision.webp" width="512" height="384" alt="FLUX.2 reference edit with autumn light, red brick and a darker river." decoding="async"></figure>
-      <div class="um-view" role="group" aria-label="Compare two models and a FLUX.2 interpretation">
-        <button data-setting="0" aria-pressed="false">Original</button><button data-setting="1" aria-pressed="true">Revision</button><button data-setting="2" aria-pressed="false">FLUX.2</button>
+      <div class="um-stage">
+        <figure data-width="18">
+          <img src="/images/urban.webp" width="1536" height="1024" fetchpriority="high" alt="The 18 m opening frames the river between a limestone facade on the left and a brick facade on the right.">
+          <img src="street-model-18.webp" class="um-model" width="1152" height="768" alt="Revised Blender view from S1." decoding="async">
+          [[trace18]]
+        </figure>
+        <figure data-width="12">
+          <img src="street-12.webp" width="1536" height="1024" alt="The brick wing cuts into the view of the river in the 12 m scheme." decoding="async">
+          <img src="street-model-12.webp" class="um-model" width="1152" height="768" alt="Original Blender view from S1." decoding="async">
+          [[trace12]]
+        </figure>
+      </div>
+      <div class="um-toggles">
+        <div role="group" aria-label="Passage width" class="um-controls">
+          <button data-setting="12" aria-pressed="false">12 m</button>
+          <button data-setting="18" aria-pressed="true">18 m</button>
+        </div>
+        <div role="group" aria-label="Street image layers" class="um-controls">
+          <button data-layer="photo" aria-pressed="true">View</button>
+          <button data-layer="model" aria-pressed="false">Model</button>
+          <button data-layer="trace" aria-pressed="false">Overlay</button>
+        </div>
       </div>
     </div>
     <div class="um-brief">
-      <h2>A wider route to the river</h2>
-      <p>Can the route to the river widen without losing floor area? Shifting block B six metres west opens an 18 m passage in place of the original 12 m.</p>
-      <figure class="um-plan"><svg viewBox="-110 -64 220 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proposed plan. Block B is highlighted."><defs><pattern id="waves" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#4c777e" stroke-width=".6"/></pattern></defs><path d="M-108 66H108V80H-108Z" fill="url(#waves)"/><path d="M-108 66H108" stroke="#84aeae" stroke-width=".75"/><rect x="-82" y="-60" width="164" height="120" stroke="#70706b" fill="none" stroke-width=".55" stroke-dasharray="1.5 2"/><path d="M-109 -4H109 M-109 4H109M-85 -63V61 M85 -63V61 M-94 -63V61 M94 -63V61" stroke="#635f57" stroke-width=".6" fill="none"/><path fill="#292a29" d="M-108 -54h10v45h-10zM-108 9h10v39h-10zM98 -54h10v45h-10zM98 9h10v39h-10z"/><path d="M-3 -60V66" stroke="#f6efe3" fill="none" stroke-width=".64" stroke-dasharray="2 2"/><g fill="#697359"><circle cx="-53.0" cy="-16.0" r="1.48"/><circle cx="-53.0" cy="-24.5" r="1.48"/><circle cx="-53.0" cy="-33.0" r="1.48"/><circle cx="-43.0" cy="-16.0" r="1.48"/><circle cx="-43.0" cy="-24.5" r="1.48"/><circle cx="-43.0" cy="-33.0" r="1.48"/><circle cx="-33.0" cy="-16.0" r="1.48"/><circle cx="-33.0" cy="-24.5" r="1.48"/><circle cx="-33.0" cy="-33.0" r="1.48"/><circle cx="-45.0" cy="27.0" r="1.48"/><circle cx="-45.0" cy="21.0" r="1.48"/><circle cx="-45.0" cy="15.0" r="1.48"/><circle cx="-38.5" cy="27.0" r="1.48"/><circle cx="-38.5" cy="21.0" r="1.48"/><circle cx="-38.5" cy="15.0" r="1.48"/><circle cx="-32.0" cy="27.0" r="1.48"/><circle cx="-32.0" cy="21.0" r="1.48"/><circle cx="-32.0" cy="15.0" r="1.48"/><circle cx="33.0" cy="-17.0" r="1.48"/><circle cx="33.0" cy="-25.0" r="1.48"/><circle cx="33.0" cy="-33.0" r="1.48"/><circle cx="42.5" cy="-17.0" r="1.48"/><circle cx="42.5" cy="-25.0" r="1.48"/><circle cx="42.5" cy="-33.0" r="1.48"/><circle cx="52.0" cy="-17.0" r="1.48"/><circle cx="52.0" cy="-25.0" r="1.48"/><circle cx="52.0" cy="-33.0" r="1.48"/><circle cx="28.0" cy="42.0" r="1.48"/><circle cx="28.0" cy="35.0" r="1.48"/><circle cx="28.0" cy="28.0" r="1.48"/><circle cx="39.0" cy="42.0" r="1.48"/><circle cx="39.0" cy="35.0" r="1.48"/><circle cx="39.0" cy="28.0" r="1.48"/><circle cx="50.0" cy="42.0" r="1.48"/><circle cx="50.0" cy="35.0" r="1.48"/><circle cx="50.0" cy="28.0" r="1.48"/><circle cx="-72" cy="55" r="1.45"/><circle cx="-66" cy="55" r="1.45"/><circle cx="-60" cy="55" r="1.45"/><circle cx="-54" cy="55" r="1.45"/><circle cx="-48" cy="55" r="1.45"/><circle cx="-42" cy="55" r="1.45"/><circle cx="-36" cy="55" r="1.45"/><circle cx="-30" cy="55" r="1.45"/><circle cx="-24" cy="55" r="1.45"/><circle cx="-18" cy="55" r="1.45"/><circle cx="18" cy="55" r="1.45"/><circle cx="24" cy="55" r="1.45"/><circle cx="30" cy="55" r="1.45"/><circle cx="36" cy="55" r="1.45"/><circle cx="42" cy="55" r="1.45"/><circle cx="48" cy="55" r="1.45"/><circle cx="54" cy="55" r="1.45"/><circle cx="60" cy="55" r="1.45"/><circle cx="66" cy="55" r="1.45"/><circle cx="72" cy="55" r="1.45"/></g><path fill="none" stroke="#ea9871" stroke-width=".8" stroke-dasharray="1.5 1.6" class="rev" d="M-64 48H-6V17H-20V34H-50V7H-64Z"/><g class="fixed"><rect x="-74" y="-54" width="62" height="14" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><rect x="-74" y="-40" width="14" height="33" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><rect x="-26" y="-40" width="14" height="26" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><text x="-45" y="-44" font-family="Arial,sans-serif" text-anchor="middle" fill="#141414" font-size="8.1">A</text></g><g class="move"><rect x="-70" y="34" width="58" height="14" fill="#dc7952" stroke="#dc7952" stroke-width=".1"/><rect x="-70" y="7" width="14" height="27" fill="#dc7952" stroke="#dc7952" stroke-width=".1"/><rect x="-26" y="17" width="14" height="17" fill="#dc7952" stroke="#dc7952" stroke-width=".1"/><text x="-41" y="44" font-family="Arial,sans-serif" text-anchor="middle" fill="#141414" font-size="8.1">B</text></g><g class="fixed"><rect x="12" y="-54" width="62" height="14" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><rect x="12" y="-40" width="14" height="33" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><rect x="59" y="-40" width="15" height="19" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><text x="43" y="-44" font-family="Arial,sans-serif" text-anchor="middle" fill="#141414" font-size="8.1">C</text></g><g class="fixed"><rect x="6" y="7" width="14" height="41" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><rect x="20" y="7" width="52" height="14" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><rect x="58" y="21" width="14" height="27" fill="#d3d0c8" stroke="#d3d0c8" stroke-width=".1"/><text x="45" y="17" font-family="Arial,sans-serif" text-anchor="middle" fill="#141414" font-size="8.1">D</text></g><path class="rev" d="M-12 51V61 M6 51V61 M-12 56H6" fill="none" stroke="#ffd19f" stroke-width="1.1"/><path class="base" d="M-6 51V61 M6 51V61 M-6 56H6" fill="none" stroke="#ffd19f" stroke-width="1.1"/></svg></figure>
-      <div class="um-kpi" aria-live="polite"><span>Opening at the quay</span><strong id="um-dim">18 m</strong></div>
-      <div class="um-kpi"><span>Indicative floor area</span><span>40,006 m²</span></div>
-      <a class="um-jump" href="#compare">Compare the generations <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" aria-hidden="true"><path d="M12 2V21M3 12L12 21L21 12"/></svg></a>
+      <h2>Six metres west</h2>
+      <p>Shifting block B widens the route to the river from 12 to 18 metres. Switch between the two widths to see how the view changes from the crossing.</p>
+      <figure class="um-plan"><div data-width="18">[[plan18]]</div><div data-width="12">[[plan12]]</div></figure>
+      <div class="um-metrics" aria-live="polite" aria-atomic="true">
+        <div class="um-kpi"><span>Opening at the quay</span><strong id="um-dim">18 m</strong></div>
+        <div class="um-kpi"><span>View angle from S1</span><span data-width="12">[[angle12]]</span><span data-width="18">[[angle18]]</span></div>
+        <div class="um-kpi"><span>Estimated floor area</span><span>40,006 m²</span></div>
+      </div>
     </div>
-  </div>
+  </section>
+  <section class="site-view" id="plan">
+    <div class="site-text">
+      <p class="um-note">01 &nbsp; / &nbsp; The waterfront</p>
+      <h2>Four courtyards, one landing</h2>
+      <p>Three courtyards face south towards the river. The brick block turns its courtyard inland and gives the promenade a continuous edge.</p>
+      <p>Widening the route to the landing leaves 12 metres along the west boundary, down from 18. Both schemes keep the same building footprints.</p>
+      <p class="um-minor">At S1 the camera sits 1.65 m above the model datum. Two lines to the waterfront corners of B and D define the horizontal angle on the plan.</p>
+      <a href="#process" class="um-jump">Inspect the edit ↓</a>
+    </div>
+    <figure class="um-lens aerial">
+      <div class="lens-stack">
+        <img src="aerial.webp" width="1448" height="1086" loading="lazy" alt="Aerial interpretation of the four blocks and two piers, with the pedestrian route down to the quay.">
+        <img class="under" src="model-revision.webp" width="1448" height="1086" loading="lazy" alt="Blender view of the same four blocks.">
+        <span class="divider" aria-hidden="true"><span>↔</span></span>
+        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the aerial view">
+      </div>
+      <figcaption><span>Aerial study · 18 m scheme</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
+    </figure>
+  </section>
+  <figure class="um-lens river">
+      <div class="lens-stack">
+        <img src="river.webp" width="1881" height="836" loading="lazy" alt="The brick frontage and pale stone courtyard reflect in the river at dusk.">
+        <img class="under" src="river-model.webp" width="1881" height="836" loading="lazy" alt="Massing seen looking north from the river.">
+        <span class="divider" aria-hidden="true"><span>↔</span></span>
+        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the river view">
+      </div>
+      <figcaption><span>S2 &nbsp; / &nbsp; The quay at dusk</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
+    </figure>
+  <section class="um-section" id="process">
+    <div class="um-title"><div><p class="um-note">02 &nbsp; / &nbsp; Street view</p><h2>Keeping the camera fixed</h2></div>
+    <p>OpenAI generated two views from the Blender models. The ComfyUI graph aligns the brick facade in the 12 m study and inserts it into the 18 m view, along with its reflection on the paving.</p></div>
+    <div class="um-diags passes">
+      <figure><img src="street-model-12.webp" width="1152" height="768" loading="lazy" alt="Blender massing from S1 before widening"><figcaption>01 &nbsp; Camera S1 · 27 mm</figcaption></figure>
+      <figure><img src="street-area.webp" width="900" height="600" loading="lazy" alt="White edit mask for the facade and its reflection"><figcaption>02 &nbsp; Editable region</figcaption></figure>
+      <figure><img src="street-delta.webp" width="900" height="600" loading="lazy" alt="The RGB difference is black everywhere outside the mask"><figcaption>03 &nbsp; Absolute RGB difference</figcaption></figure>
+    </div>
+    <div class="audit-row"><div><strong>[[changed_outside_mask_after]] / [[protected_pixels]]</strong><p>Protected pixels changed</p></div>
+    <div><p>In the raw pair, [[changed_outside_mask_before]] pixels outside the mask differed. After compositing, every protected pixel matched in the source PNGs. This test measures the edit boundary. The dimensions come from the 3D model.</p>
+    <a class="um-jump" href="West_Quay_Street.zip" download>Run the street comparison · ZIP ↓</a></div></div>
+  </section>
+
+  <details class="experiments"><summary><span>ControlNet &amp; FLUX.2 tests</span><span aria-hidden="true"></span></summary>
   <section class="um-section" id="compare">
-    <div class="um-title"><h2>What changed?</h2><p>A second pass can redraw unrelated buildings. The local revision keeps the first image everywhere outside a mask around both positions of block B.</p></div>
+    <div class="um-title"><h2>Depth and image guidance</h2><p>These 512 × 384 studies isolate the effect of depth guidance and local compositing. FLUX.2 uses a separate reference image workflow.</p></div>
     <div class="um-controls" role="group" aria-label="Inspect the same view at different stages"><button data-result="locked" aria-pressed="true">Local edit</button><button data-result="sd_revision" aria-pressed="false">Full pass</button><button data-result="sd_no_depth" aria-pressed="false">No depth</button><button data-result="flux_revision" aria-pressed="false">FLUX.2</button></div>
     <figure class="um-swipe" hidden>
       <div class="um-wipe">
@@ -41,7 +105,7 @@
     <div class="um-readout"><p id="um-analysis" aria-live="polite">Only the masked region comes from the revised image. Watch the buildings on the right as you switch to the full pass.</p><p>SD 1.5 · Seed 2407 · 8 steps · CFG 5.5 · 512 × 384</p></div>
   </section>
   <section class="um-section" id="method">
-    <div class="um-title"><h2>Where control ends</h2><p>Widths and areas come from the model. Depth guides the image, while a mask sets a hard limit on where pixels can change.</p></div>
+    <div class="um-title"><h2>Aerial edit mask</h2><p>Widths and areas come from the model. Depth guides the image, while a mask sets a hard limit on where pixels can change.</p></div>
     <div class="um-diags">
       <figure><img src="depth.webp" width="1024" height="768" alt="Monochrome orthographic camera depth" loading="lazy"><figcaption>01 &nbsp; Camera depth</figcaption></figure>
       <figure><img src="area.webp" width="512" height="384" alt="White region where the revision can replace the original" loading="lazy"><figcaption>02 &nbsp; Combined edit mask</figcaption></figure>
@@ -52,18 +116,20 @@
       <p>The full pass changed 136,221 of 176,155 protected pixels. The composite preserved all of them. The mask combines both silhouettes, with 12 px of expansion and a 7 px blur radius. Alpha below 1% is clipped. The test compares the original PNG files.</p>
     </div>
   </section>
+  </details>
   <section class="um-section" id="files">
-    <div class="um-title"><h2>Inside ComfyUI</h2><p>The Python runner submits both views to the ComfyUI API, retrieves the images and logs each run. Three MCP tools compare dimensions, check dependencies and queue the graphs. The local edit runs on the included images without model weights.</p></div>
-    <div class="um-controls" role="group" aria-label="Inspect the workflows"><button data-node="0" aria-pressed="true">Depth control</button><button data-node="1" aria-pressed="false">Local edit</button><button data-node="2" aria-pressed="false">FLUX.2</button><button data-node="3" aria-pressed="false">Projection</button></div>
-    <div class="um-graph"><figure data-graph="0"><a href="graph.webp" target="_blank" rel="noopener"><img src="graph.webp" alt="Depth control workflow in ComfyUI" loading="lazy"><figcaption>Depth control   /   15 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="1" hidden><a href="graph-1.webp" target="_blank" rel="noopener"><img src="graph-1.webp" alt="Local edit workflow in ComfyUI" loading="lazy"><figcaption>Local edit   /   21 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="2" hidden><a href="graph-2.webp" target="_blank" rel="noopener"><img src="graph-2.webp" alt="FLUX.2 workflow in ComfyUI" loading="lazy"><figcaption>FLUX.2   /   16 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="3" hidden><a href="graph-3.webp" target="_blank" rel="noopener"><img src="graph-3.webp" alt="Projection workflow in ComfyUI" loading="lazy"><figcaption>Projection   /   14 nodes   /   Open full graph</figcaption></a></figure></div>
+    <div class="um-title"><div><p class="um-note">03 &nbsp; / &nbsp; Reproduce the study</p><h2>Inside ComfyUI</h2></div>
+      <p>The street graph runs on four supplied PNGs with no model downloads. The Python runner submits each graph to the ComfyUI API. I tested the same street edit via MCP and compared the outputs.</p></div>
     <div class="um-files">
-      <a href="West_Quay_Workflows.zip" download>ComfyUI files <span>ZIP</span></a>
-      <a href="West_Quay_Rhino.zip" download>Both Rhino models <span>3DM</span></a>
-      <a href="study.json" download>Run records <span>JSON</span></a>
+      <a href="West_Quay_Street.zip" download>Street workflow <span>ZIP ↓</span></a>
+      <a href="West_Quay_Workflows.zip" download>Aerial workflows <span>ZIP ↓</span></a>
+      <a href="West_Quay_Rhino.zip" download>Both Rhino models <span>3DM ↓</span></a>
     </div>
-    <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/tree/main/studies/urban-morphology">All source files on GitHub</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay.pdf">Study PDF</a></p>
-    <p class="um-credit">West Quay is a masterplan study for a fictional 19,680 m² site. Floor area is estimated from footprints and storeys. The editable Rhino models and Blender views share the same dimensions. Geometry, code and workflows were developed with AI assistance. All inference runs used ComfyUI.</p>
+    <div class="um-controls" role="group" aria-label="Inspect the workflows"><button data-node="4" aria-pressed="true">Street edit</button><button data-node="0" aria-pressed="false">Depth control</button><button data-node="1" aria-pressed="false">Local edit</button><button data-node="2" aria-pressed="false">FLUX.2</button><button data-node="3" aria-pressed="false">Projection</button></div>
+    <div class="um-graph"><figure data-graph="4"><a href="graph-4.webp" target="_blank" rel="noopener"><img width="2974" height="1573" src="graph-4.webp" alt="ComfyUI street edit with two model masks, image registration and verification outputs" loading="lazy"><figcaption>Street edit   /   24 nodes   /   Open full graph ↗</figcaption></a></figure><figure data-graph="0"><a href="graph.webp" target="_blank" rel="noopener"><img src="graph.webp" alt="Depth control workflow in ComfyUI" loading="lazy"><figcaption>Depth control   /   15 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="1" hidden><a href="graph-1.webp" target="_blank" rel="noopener"><img src="graph-1.webp" alt="Local edit workflow in ComfyUI" loading="lazy"><figcaption>Local edit   /   21 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="2" hidden><a href="graph-2.webp" target="_blank" rel="noopener"><img src="graph-2.webp" alt="FLUX.2 workflow in ComfyUI" loading="lazy"><figcaption>FLUX.2   /   16 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="3" hidden><a href="graph-3.webp" target="_blank" rel="noopener"><img src="graph-3.webp" alt="Projection workflow in ComfyUI" loading="lazy"><figcaption>Projection   /   14 nodes   /   Open full graph</figcaption></a></figure></div>
+    <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/tree/main/studies/urban-morphology">Source files on GitHub</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay.pdf">Study PDF</a> &nbsp; / &nbsp; <a class="line-link" href="study.json">Run records</a></p>
+    <p class="um-credit">West Quay is an independent study on a fictional 19,680 m² site. Areas use footprints and storey counts. Rhino and Blender share the same dimensions. OpenAI generated the architectural views from Blender references. ComfyUI handled street compositing and the separate SD 1.5, ControlNet and FLUX.2 tests. Geometry and code were developed with AI assistance.</p>
   </section>
   <nav class="next" aria-label="Project navigation"><a href="/work/">All projects</a><a class="next-link" href="/work/nalichnik/"><span>Next project</span>Nalichnik</a></nav>
 </article>
-<script defer src="urban.js"></script>
+<script defer src="urban.js?v=5"></script>

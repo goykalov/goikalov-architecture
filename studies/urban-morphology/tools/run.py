@@ -5,6 +5,7 @@ from http.client import HTTPConnection
 from urllib.parse import urlencode
 ROOT=Path(__file__).resolve().parents[1]
 JOBS={
+'street':('04_street',{'22':'street_area','23':'street_delta','24':'street_matched'}),
 'plates':('00_projection',{'7':'plate_base','17':'plate_revision'}),
 'base':('01_depth_study',{'13':'sd_base','15':'edges_base'}),
 'revision':('01_depth_study',{'13':'sd_revision','15':'edges_revision'}),
@@ -90,14 +91,14 @@ def execute(job,folder,seed=2407):
     meta=health()
     api,ui,inputs=graph(job,seed,folder)
     key,sec,out=submit(job,api,ui)
-    r={'job':job,'graph':fn,'seed':seed if job not in ('local','plates') else None,'engine':meta,'prompt_id':key,'queue_to_completion_seconds':sec,'inputs':inputs,'artifacts':{}}
+    r={'job':job,'graph':fn,'seed':seed if job not in ('local','plates','street') else None,'engine':meta,'prompt_id':key,'queue_to_completion_seconds':sec,'inputs':inputs,'artifacts':{}}
     for i,stem in outs.items():
         b=png(out[i]);name=stem+'.png';(folder/name).write_bytes(b);r['artifacts'][name]=digest(b)
     write(folder/(job+'.json'),r)
     return r
 def run(stage,seed=2407):
     if stage=='check':return check()
-    jobs={'pair':['base','revision','local'],'all':['plates','base','revision','local','no_depth','flux']}.get(stage,[stage])
+    jobs={'pair':['base','revision','local'],'all':['plates','base','revision','local','no_depth','flux','street']}.get(stage,[stage])
     if any(job not in JOBS for job in jobs):raise ValueError(stage)
     path=ROOT/'runs'/(time.strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6])
     outputs=[execute(job,path,seed) for job in jobs]

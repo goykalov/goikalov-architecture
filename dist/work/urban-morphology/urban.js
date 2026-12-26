@@ -12,20 +12,37 @@
     buttons.forEach(b => b.addEventListener('click', () => choose(b.dataset[attr])));
     choose(buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset[attr]);
   }
-  const brief=one('.um-brief > p');
-  const question=brief.textContent;
-  group('setting', key => {
-    brief.textContent=key==='2'?'FLUX.2 Klein 4B used the revised model as an image reference. The piers remain visible, but the trees and facades change. Dimensions below refer to the model.':question;
-    page.dataset.phase=key;
-    many('figure[data-phase]').forEach(f=>{
-      f.classList.toggle('um-show',f.dataset.phase===key);
-      f.setAttribute('aria-hidden',String(f.dataset.phase!==key));
+  group('setting', width => {
+    page.dataset.width=width;
+    one('#um-dim').textContent=width+' m';
+    many('.um-stage figure, .um-plan [data-width]').forEach(el => {
+      el.setAttribute('aria-hidden',String(el.dataset.width!==width));
     });
-    one('#um-dim').textContent=key!=='0'?'18 m':'12 m';
-    one('.um-plan svg').setAttribute('aria-label',key!=='0'?
-      'Revision. Block B shifts west, leaving 18 metres at the quay.':
-      'Original plan with 12 metres between blocks B and D.');
   });
+  group('layer', mode => page.dataset.layer=mode);
+  many('.um-lens').forEach(box => {
+    const slider=box.querySelector('input');
+    const buttons=box.querySelectorAll('[data-split]');
+    function sync(){
+      const value=Number(slider.value);
+      box.style.setProperty('--split',value+'%');
+      box.dataset.edge=value===0?'left':value===100?'right':'inside';
+      slider.setAttribute('aria-valuetext',value+'% model, '+(100-value)+'% visualisation');
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.split)===value)));
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.split;sync()}));
+    slider.addEventListener('input',sync);
+    sync();
+  });
+  function revealTest() {
+    if (['#compare','#method'].includes(location.hash)){
+      one('.experiments').open=true;
+      one(location.hash).scrollIntoView();
+    }
+  }
+  revealTest();
+  window.addEventListener('hashchange',revealTest);
+
   const pic=one('.um-fixed img');
   const label=one('.um-fixed figcaption');
   const params=one('.um-readout p:last-child');
@@ -40,7 +57,7 @@
   move();
   group('result', key=>{
     const flux=key==='flux_revision', noDepth=key==='sd_no_depth';
-    const source=flux?one('figure[data-phase="1"] img'):noDepth?one('[data-panel="sd_revision"] img'):null;
+    const source=flux?one('.aerial .under'):noDepth?one('[data-panel="sd_revision"] img'):null;
     pic.src=source?source.getAttribute('src'):base.src;
     pic.alt=flux?'Revised model supplied to FLUX.2':noDepth?'Revised view at depth strength 0.92':base.alt;
     label.textContent=flux?'Revision   /   Model input':noDepth?'18 m   /   Depth strength 0.92':base.label;

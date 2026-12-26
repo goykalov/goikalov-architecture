@@ -6,7 +6,7 @@ here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here))
 from blocks import *
 name,mode=sys.argv[sys.argv.index('--')+1:][:2]
-assert name in ('base','revision') and mode in ('passes','final','preview')
+assert name in ('base','revision') and mode in ('passes','final','preview','street','river')
 shift={'base':0,'revision':6}[name]
 inp=here.parent/'input'
 inp.mkdir(exist_ok=True)
@@ -194,6 +194,54 @@ for x,y in [(-61,2),(-27,2),(17,-2),(50,2),(28,63),(-23,60)]:
     box('glass',x-1.2,y-.8,x+1.26,y+.8,.91,1.4)
     box('light',x-1.2,y-.8,x+1.26,y+.8,1.4,1.49)
 flush()
+if mode=='river':
+    # Survey station S2 on the water. Keep the verticals parallel.
+    cam.name='S2 / river frontage'
+    cam.data.type='PERSP'
+    cam.data.lens=30
+    cam.data.sensor_width=36
+    cam.data.shift_y=.047
+    cam.location=Vector((-25,-198,3.15))
+    cam.rotation_euler=Vector((22,150,0)).to_track_quat('-Z','Y').to_euler()
+    sc.render.resolution_x=1944
+    sc.render.resolution_y=864
+    sc.cycles.samples=6
+    sc.render.filepath=str(inp/('um_'+name+'_river.png'))
+    bpy.ops.render.render(write_still=True)
+    raise SystemExit(0)
+if mode=='street':
+    # Survey station S1 on the north pavement, looking due south.
+    cam.name='S1 / crossing to the river'
+    cam.data.type='PERSP'
+    cam.data.lens=27
+    cam.data.sensor_width=36
+    cam.data.shift_y=.102
+    cam.location=Vector((0,5,1.65))
+    cam.rotation_euler=Vector((0,-1,0)).to_track_quat('-Z','Y').to_euler()
+    sc.render.resolution_x=1536
+    sc.render.resolution_y=1024
+    sc.cycles.samples=6
+    sc.render.filepath=str(inp/('um_'+name+'_street.png'))
+    bpy.ops.render.render(write_still=True)
+    # Project actual, visible facade silhouettes including reveals and parapets.
+    sc.view_settings.view_transform='Standard'
+    sc.view_settings.look='None'
+    sc.world.node_tree.nodes.get('Background').inputs[1].default_value=0.
+    sc.cycles.samples=2
+    for ob in list(sc.objects):
+        if ob.type=='LIGHT':ob.hide_render=True
+    for white in [False,True]:
+        mat=bpy.data.materials.new('Street matte '+str(int(white)))
+        mat.use_nodes=True
+        nodes=mat.node_tree
+        em=nodes.nodes.new('ShaderNodeEmission')
+        em.inputs[0].default_value=(float(white),)*3+(1.,)
+        nodes.links.new(em.outputs[0],nodes.nodes.get('Material Output').inputs[0])
+        for ob in sc.objects:
+            if ob.type=='MESH' and ob.name.startswith('B /')==white:ob.data.materials[0]=mat
+    sc.render.filepath=str(inp/('um_'+name+'_street_mask.png'))
+    bpy.ops.render.render(write_still=True)
+    raise SystemExit(0)
 if mode=='final':
     sc.render.filepath='//../input/um_'+name+'_model.png'
     bpy.ops.wm.save_as_mainfile(filepath=str(here/(name+'.blend')),compress=True)

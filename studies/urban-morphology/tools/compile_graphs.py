@@ -132,3 +132,39 @@ pred=n(14,'SamplerCustomAdvanced','Sample',1528,276,277,172,noise=noise,guider=g
 result=n(15,'VAEDecode','Decode edit',1851,386,270,87,samples=pred,vae=vae)
 g.save(16,'Reference study',2220,278,result,'flux_revision')
 g.done('03_flux_reference')
+
+# The 18 m image provides the common context. Project both footprints from S1
+# and substitute the narrower alternative only inside their feathered union.
+g=Graph();n=g.n
+g.zone(0,0,660,924,'01    /    Projected block B')
+g.zone(692,0,682,924,'02    /    Footprint and reflections','#79543a')
+g.zone(1406,0,706,924,'03    /    Limit the transition')
+g.zone(0,957,1380,540,'04    /    Register the 12 m facade','#79543a')
+g.zone(1406,957,706,540,'05    /    Fixed 18 m plate')
+g.zone(2144,0,757,1497,'06    /    Review the substitution','#805337')
+m=[]
+for i,state,title,y in [(1,'base','12 m',97),(3,'revision','18 m',528)]:
+    matte=g.load(i,title+'   /   B matte',26,y,state+'_street_mask',321)
+    m.append(n(i+1,'ImageToMask',title+'   /   Coverage',372,y+84,248,90,image=matte,channel='red'))
+union=n(5,'MaskComposite','B in either position',737,164,276,160,destination=m[0],source=m[1],x=0,y=0,operation='add')
+apron=n(6,'SolidMask','Wet pavement   /   648 × 304',737,569,274,127,value=1.,width=648,height=304)
+region=n(7,'MaskComposite','Include reflection zone',1060,179,282,172,destination=union,source=apron,x=888,y=720,operation='add')
+grow=n(8,'GrowMask','12 px edge allowance',1060,470,280,112,mask=region,expand=12,tapered_corners=True)
+vis=n(9,'MaskToImage','Show transition',1060,733,280,70,mask=grow)
+blur=n(10,'ImageBlur','Soften the perimeter',1444,734,283,121,image=vis,blur_radius=10,sigma=4.)
+soft=n(11,'ImageToMask','Alpha channel',1444,465,276,93,image=blur,channel='red')
+cut=n(12,'ThresholdMask','Exclude values below 1%',1444,138,276,111,mask=soft,value=.01)
+alpha=n(13,'MaskComposite','Protected background',1787,276,283,166,destination=soft,source=cut,x=0,y=0,operation='multiply')
+vis=n(14,'MaskToImage','Inspect edit zone',1787,110,282,65,mask=alpha)
+raw=g.load(15,'12 m   /   Image draft',29,1055,'street_narrow',389)
+strip=n(16,'ImageCrop','Right side   /   x = 840',385,1098,265,153,image=raw,width=696,height=1024,x=840,y=0)
+reg=n(17,'ImageScale','Fit to model   /   672 px',710,1098,267,156,image=strip,upscale_method='lanczos',width=672,height=1024,crop='disabled')
+aligned=n(18,'ImageCompositeMasked','Anchor right at x = 864',1034,1098,312,169,destination=raw,source=reg,x=864,y=0,resize_source=False)
+plate=g.load(19,'18 m   /   Fixed context',1440,1055,'street_open',389)
+out=n(20,'ImageCompositeMasked','Insert 12 m alternative',1787,1098,293,168,destination=plate,source=aligned,mask=alpha,x=0,y=0,resize_source=False)
+delta=n(21,'ImageBlend','Absolute RGB difference',2179,719,285,122,image1=plate,image2=out,blend_factor=1.,blend_mode='difference')
+g.save(22,'Edit mask',2514,100,vis,'street_area',370)
+g.save(23,'Pixel difference',2514,581,delta,'street_delta',370)
+g.save(24,'12 m   /   Matched view',2514,1059,out,'street_matched',370)
+g.done('04_street')
+

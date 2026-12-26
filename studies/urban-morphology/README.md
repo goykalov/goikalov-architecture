@@ -6,16 +6,22 @@ West Quay is a fictional four-block neighbourhood. Its waterfront opening widens
 
 This independent portfolio study was developed with AI assistance using Codex, Blender, rhino3dm and ComfyUI. It is uncommissioned. The full source directory here includes Blender scenes, original outputs and records. The smaller website kits are subsets.
 
-## Quick demonstration in ComfyUI
+## Street comparison · 1536 × 1024
+
+[Download the street kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Street.zip) · [Instructions](STREET.md) · [Run record](records/street.json) · [Pixel audit](records/street_audit.json) · [MCP session](records/street_mcp.jsonl)
+
+The site uses two OpenAI image generations based on the 12 m and 18 m Blender views. ComfyUI registers the narrow version, combines the two projected silhouettes, includes the reflection zone and locks the rest of the 18 m image. Run the 24-node graph with `python tools/run.py street` or use the included UI graph. No model downloads are required for this stage. The command `python tools/test_mcp.py street` runs it via MCP. The four original aerial tests below remain separate.
+
+## Aerial studies in ComfyUI
 
 1. Start a local ComfyUI server. The tested version was 0.50.0. Only built-in nodes are used.
-2. Copy the eight supplied PNGs from `input` into ComfyUI's input directory, keeping their names. Optionally run `python tools/stage_inputs.py "PATH/TO/ComfyUI/input"`. The helper skips identical files and stops at a filename conflict.
+2. Copy the supplied PNGs from `input` into ComfyUI's input directory, keeping their names. Optionally run `python tools/stage_inputs.py "PATH/TO/ComfyUI/input"`. The helper skips identical files and stops at a filename conflict.
 3. Drop `workflow/02_local_revision.json` onto the ComfyUI canvas and click Run. The two SD passes are included. The graph merges the projected silhouettes, expands the mask, softens the boundary and composites just that area. Outputs include the final image, saved mask and difference. No model files are needed.
 4. Open `workflow/00_projection.json` for the depth-edge overlays on both views. This also needs no weights.
 5. With the first two model files installed, use `workflow/01_depth_study.json` for a diffusion pass. Select the matching model and depth images together. To test the effect of ControlNet alone, use the revision inputs both times. Change strength from 0.92 to 0 while keeping the image latent. The comparison is image-to-image in both cases.
 6. The fourth graph `03_flux_reference.json` separately tests materials and light using FLUX.2 Klein 4B. This graph uses the three other weights and its own image-reference path.
 
-The workflow folder contains visual graphs, and api contains native request payloads. To recompile them, use `python tools/compile_graphs.py` in a copy of the kit. The script overwrites the eight JSON files using the included minimal node type definitions. For manual loading, start with the workflow JSONs. Embedded PNG metadata may refer to hashed upload names generated during an automated run.
+The workflow folder contains visual graphs, and api contains native request payloads. To recompile them, use `python tools/compile_graphs.py` in a copy of the kit. The script overwrites the ten JSON files using the included minimal node type definitions. For manual loading, start with the workflow JSONs. Embedded PNG metadata may refer to hashed upload names generated during an automated run.
 
 ## Automation
 

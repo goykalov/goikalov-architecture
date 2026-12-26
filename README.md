@@ -1,4 +1,4 @@
-# Grigorii Goikalov · Computational Architecture
+# Grigorii Goykalov · Computational Architecture
 
 [Portfolio on GitHub Pages](https://goykalov.github.io/goikalov-architecture/) · [Григорий Гойкалов — проекты и контакты](https://goykalov.github.io/goikalov-architecture/ru/) · [Portfolio PDF](https://goykalov.github.io/goikalov-architecture/portfolio.pdf)
 

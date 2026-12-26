@@ -8,7 +8,7 @@ from west_quay import project_page
 BASE = Path(__file__).parent
 OUT = BASE/'dist'
 ROOT = 'https://goykalov.github.io/goikalov-architecture'
-NAME = 'Grigorii Goikalov'
+NAME = 'Grigorii Goykalov'
 EMAIL = 'grisha.goykalov@mail.ru'
 CHANNEL = 'https://t.me/grisha_goy'
 TELEGRAM = 'https://t.me/GoykalovGrigoriy'
@@ -95,7 +95,7 @@ captions = {
  'plan':'The surveyed walls in plan',
  'tower':'A mesh outline marking the lost section of wall',
  'wall':'Aerial view of the proposed intervention at the tower',
- 'grigorii':'Portrait of Grigorii Goikalov',
+ 'grigorii':'Portrait of Grigorii Goykalov',
  'study-1':'Saint Basil’s Cathedral, red ink',
  'study-2':'Constructing the head, work in progress',
  'study-3':'Vaulted interior, graphite study',
@@ -154,7 +154,7 @@ def header(path):
     art_current=' aria-current="page"' if path=='/drawings/' else ''
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-<a href="/" class="signature" aria-label="Grigorii Goikalov, home">{mark}{'' if home else '<span>Grigorii Goikalov</span>'}</a>
+<a href="/" class="signature" aria-label="Grigorii Goykalov, home">{mark}{'' if home else '<span>Grigorii Goykalov</span>'}</a>
 <nav id="menu" aria-label="Main"><a href="/work/"{work_current}>{grid} Projects</a><a href="/drawings/"{art_current}>Artworks</a><a href="/#recognition">Recognition</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
 <a href="/portfolio.pdf" target="_blank" rel="noopener" class="pdf" aria-label="Open English portfolio PDF">{paper}<span>Portfolio </span>PDF</a>
 <button id="menu-switch" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true"></span></button>
@@ -164,12 +164,12 @@ def footer(home):
     return f"""<footer class="wrap" id="contact">
 <div class="contacts"><h2>Contact</h2><a class="address" href="mailto:{EMAIL}">{EMAIL}</a>
 <div class="social"><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">Telegram</a><a href="{CHANNEL}" target="_blank" rel="noopener noreferrer">Journal</a><a href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
-<div class="fine"><span>© 2026 Grigorii Goikalov</span><a href="#top">Back to top</a></div></footer>"""
+<div class="fine"><span>© 2026 Grigorii Goykalov</span><a href="#top">Back to top</a></div></footer>"""
 
 RU_LISTING = 'Гойкалов Григорий'
 RU_NAME = 'Григорий Гойкалов'
 GITHUB = 'https://github.com/goykalov'
-PERSON_ID = ROOT+'/#grigorii-goikalov'
+PERSON_ID = ROOT+'/#grigorii-goykalov'
 SITE_ID = ROOT+'/#website'
 LANGUAGES = {'en':'/', 'ru':'/ru/', 'x-default':'/'}
 
@@ -183,8 +183,8 @@ def person(ru):
     return {
         '@type':'Person', '@id':PERSON_ID, 'name':name,
         'givenName':'Григорий' if ru else 'Grigorii',
-        'familyName':'Гойкалов' if ru else 'Goikalov',
-        'alternateName':[NAME if ru else RU_NAME, RU_LISTING, 'Grigory Goikalov', 'Grigoriy Goykalov'],
+        'familyName':'Гойкалов' if ru else 'Goykalov',
+        'alternateName':[NAME if ru else RU_NAME, RU_LISTING, 'Grigory Goykalov', 'Grigoriy Goykalov'],
         'url':ROOT+'/', 'image':ROOT+'/images/grigorii.webp',
         'sameAs':[CHANNEL, INSTAGRAM, GITHUB],
         'knowsAbout':['Вычислительная архитектура' if ru else 'Computational architecture',
@@ -227,7 +227,7 @@ def metadata(path, title, description, cover, extra, lang):
 def ru_header():
     return f"""<a class="skip" href="#main">К содержанию</a>
 <header class="top wrap">
-<a href="/" class="signature" hreflang="en" aria-label="Grigorii Goikalov, English portfolio">{mark}</a>
+<a href="/" class="signature" hreflang="en" aria-label="Grigorii Goykalov, English portfolio">{mark}</a>
 <nav id="menu" aria-label="Навигация"><a href="#work">{grid} Проекты</a><a href="/drawings/" hreflang="en">Искусство</a><a href="#recognition">Награды</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
 <a href="/" lang="en" hreflang="en" class="pdf">English</a>
 <button id="menu-switch" type="button" aria-expanded="false" aria-controls="menu" hidden>Меню <span aria-hidden="true"></span></button>
@@ -359,7 +359,7 @@ def home():
 <div class="toolbox"><h3>Tools</h3><p>{tools}</p>
 <h3>Training</h3><p>Revit for Architects, ITMO University, 2026.</p></div>
 </section>"""
-    make('/',NAME+' — Computational Architecture','Grigorii Goikalov studies computational architecture in Saint Petersburg. Explore controlled image generation, parametric models and architectural drawings.',body)
+    make('/',NAME+' — Computational Architecture','Grigorii Goykalov studies computational architecture in Saint Petersburg. Explore controlled image generation, parametric models and architectural drawings.',body)
 
 def tile_size(p):
     if p['id']=='koporye':
@@ -370,7 +370,7 @@ def index():
     cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
     cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the river framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>West Quay · Street views in ComfyUI</p></a>'+cards
-    make('/work/','Selected projects — '+NAME,'Six architecture, interior and computational design projects by Grigorii Goikalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
+    make('/work/','Selected projects — '+NAME,'Six architecture, interior and computational design projects by Grigorii Goykalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
 def figure(key,sc='46vw',eager=False,small='94vw'):
@@ -455,7 +455,7 @@ def detail(p,i):
 def drawings():
     row=''.join(figure('study-'+str(n),'(max-width: 1050px) 45vw, 30vw',i==0,small='44vw') for i,n in enumerate([1,7,3,4,2,10,11,6,8,5,9]))
     row+=movie("drawing-process","Drawing an architectural capriccio","drawing-420",720,1280)
-    make('/drawings/','Artworks — '+NAME,'Architectural drawings, watercolours, studies of plaster casts and sketches from life by Grigorii Goikalov.',f"""<div class="page-title"><h1>Artworks</h1><a class="line-link" href="/work/">All projects</a></div>
+    make('/drawings/','Artworks — '+NAME,'Architectural drawings, watercolours, studies of plaster casts and sketches from life by Grigorii Goykalov.',f"""<div class="page-title"><h1>Artworks</h1><a class="line-link" href="/work/">All projects</a></div>
 <div class="drawings">{row}</div>""",'study-7.webp')
 
 def russian_profile():

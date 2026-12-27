@@ -176,7 +176,7 @@ LANGUAGES = {'en':'/', 'ru':'/ru/', 'x-default':'/'}
 def urban_link(ru=False):
     action = 'Смотреть' if ru else 'View study'
     language = ' hreflang="en"' if ru else ''
-    return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-sketch.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
+    return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
 
 def person(ru):
     name = RU_NAME if ru else NAME

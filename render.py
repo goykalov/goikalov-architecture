@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from html import escape as esc
 from west_quay import project_page
+from baroque_atelier import atelier_page, ATELIER, VIEW_CAPTIONS
 
 BASE = Path(__file__).parent
 OUT = BASE/'dist'
@@ -54,6 +55,7 @@ items = [
    topic="Ternary branching",
    body="I used the same three-way division at the scale of the plan and the support. The rooms gather around a central void. Below, the branches fan out towards the floor plate, leaving the ground open to seasonal flooding.",
    plates=[["sketches","recursion"],["floor","elevation"],["chamya"]]),
+ ATELIER,
  dict(id="koporye",name="Koporye Fortress",type="Heritage survey",year=2026,cover="survey",hero="fortress",pair="fortress",
    subtitle="Multi-scale photogrammetry and mesh reconstruction",
    text="I used around 3,000 photographs to reconstruct Koporye Fortress at two scales. A site model records the perimeter walls and gate towers. A denser model isolates the northern curtain wall.",
@@ -109,7 +111,8 @@ captions = {
  'study-11':'The drawing held up to the original interior'
 }
 bio = 'I study architecture at the Ioganson Art Lyceum in Saint Petersburg. I use ComfyUI and Rhino to study architecture at different scales, from the profile of a carved window frame to the width of a street.'
-tools = 'Rhino · Grasshopper · Python · Blender · ComfyUI · ControlNet · FLUX.2'
+tools = 'Rhino · Grasshopper · Python · Blender · D5 Render · Unreal Engine · ComfyUI · ControlNet · FLUX.2'
+captions.update(VIEW_CAPTIONS)
 awardrows=[
  ('Dec 2026','Zodchestvo','Diploma of the Union of Architects of Russia, Moscow.',[('zod','Festival')]),
  ('Nov 2026','Design Perspective','First prize in the <a href="https://www.lamarty.ru/lamarty/news/news-1233.html" target="_blank" rel="noopener noreferrer">Lamarty category</a> for <a href="/work/garnet/">Garnet Bracelet</a>, with Kirill Zakhlebaev.',[('tatlin','TATLIN'),('archi','Archi.ru')]),
@@ -136,9 +139,10 @@ def photo(key, size='46vw', alt=None, first=False, klass='', thumb=False):
     else:
         variants=[(w,n) for n,(w,h) in DIMS.items() if n.startswith(key+'-') and w>160]+[(width,key)]
     variants.sort()
-    candidates = ', '.join(f'/images/{n}.webp {w}w' for w,n in variants)
+    ext = 'jpg' if key in VIEW_CAPTIONS else 'webp'
+    candidates = ', '.join(f'/images/{n}.{"jpg" if n in VIEW_CAPTIONS else "webp"} {w}w' for w,n in variants)
     responsive=f' srcset="{candidates}" sizes="{size}"' if len(variants)>1 else ''
-    return f'<img class="{klass}" src="/images/{key}.webp"{responsive} width="{width}" height="{height}" alt="{esc(alt)}" {props}>'
+    return f'<img class="{klass}" src="/images/{key}.{ext}"{responsive} width="{width}" height="{height}" alt="{esc(alt)}" {props}>'
 
 def link(key,txt):
     return f'<a href="{LINKS[key]}" target="_blank" rel="noopener noreferrer">{txt}</a>'
@@ -204,6 +208,7 @@ def metadata(path, title, description, cover, extra, lang):
     }
     if profile:
         schema['mainEntity']=person(ru)
+        schema['mainEntity']['knowsAbout'].extend(['D5 Render','Unreal Engine'])
         schema['mainEntity']['award'] = (
             ['Небоскрёбы 2025 — Лучший любительский проект, Drill Tower',
              'Дизайн-перспектива 2026 — первое место в номинации Lamarty, Гранатовый браслет']
@@ -214,7 +219,8 @@ def metadata(path, title, description, cover, extra, lang):
     else:
         schema['author']=person(False)
     if extra:
-        collaborators={'nalichnik':['V. Pivaev'], 'garnet':['Kirill Zakhlebaev']}
+        collaborators={'nalichnik':['V. Pivaev'], 'garnet':['Kirill Zakhlebaev'],
+                       ATELIER['id']:['Vitality-ytilatiV','vadimzeibel']}
         credits=[{'@type':'Person','@id':PERSON_ID,'name':NAME}]
         credits.extend({'@type':'Person','name':n} for n in collaborators.get(extra['id'],[]))
         schema['mainEntity']={
@@ -258,6 +264,9 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
     if card_key=='modelcover':
         card='nalichnik-brick.jpg'
         card_width,card_height=960,1080
+    elif card_key in VIEW_CAPTIONS:
+        card=cover
+        card_width,card_height=DIMS[card_key]
     else:
         card=f'link-{card_key}.jpg'
         card_width,card_height=(1536,1024) if card_key=='urban' else (1200,630)
@@ -270,7 +279,9 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
     urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=6">' if path=='/work/urban-morphology/' else ''
     if home or ru or path=='/work/':
-        urban_assets='<link rel="stylesheet" href="/urban-link.css">'
+        urban_assets='<link rel="stylesheet" href="/urban-link.css"><link rel="stylesheet" href="/project-grid.css">'
+    if path == art(ATELIER):
+        urban_assets = '<link rel="stylesheet" href="/work/baroque-atelier/atelier.css"><script defer src="/work/baroque-atelier/atelier.js"></script>'
     schema=metadata(path,title,description,cover,extra,lang)
     document=f"""<!doctype html>
 <html lang="{lang}" id="top">
@@ -316,13 +327,14 @@ def summary(p):
     return f'{p["type"]}<span class="divider" aria-hidden="true"></span>{p["year"]}'
 
 def slide(p,i):
-    a=photo(p['cover'],'(max-width: 700px) 92vw, 37vw' if p['id'] not in ('garnet','koporye') else '(max-width: 700px) 92vw, 61vw',first=(i==0))
+    a=photo(p['cover'],'(max-width: 700px) 92vw, 37vw' if p['id'] not in ('garnet','koporye',ATELIER['id']) else '(max-width: 700px) 92vw, 61vw',first=(i==0))
     target=art(p)
     if p['id']=='nalichnik':
         second="""<a class="film-slot" href="/media/printing.mp4" aria-label="Play video of the Nalichnik model being printed">
 <video id="hero-video" width="1280" height="736" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="/images/prototype-640.webp" aria-hidden="true"><source src="/media/printing.mp4" type="video/mp4"></video></a>"""
     else:
         pair_size='58vw' if p['id'] in ('chamya','hemiun') else '36vw'
+        if p is ATELIER: pair_size='45vw'
         second=f'<a href="{target}" class="side-frame" aria-hidden="true" tabindex="-1">{photo(p["pair"],pair_size,alt="")}</a>'
     return f"""<div class="slide {p['id']}">
 <div class="stage-media">
@@ -352,6 +364,7 @@ def home():
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw')}</div>
 <div class="bio"><h2>About</h2><p>{bio}</p>
 <div class="profile-links"><a class="line-link" href="/work/urban-morphology/#files">ComfyUI workflows</a>
+<a class="line-link" href="/work/baroque-atelier/#files">Python &amp; Grasshopper</a>
 <a class="line-link" href="/work/garnet/#textiles">Interior colour study</a>
 <a class="line-link" href="/drawings/">Artworks</a>
 <a class="line-link" href="/ru/" hreflang="ru"><span lang="ru">Григорий Гойкалов</span> · Russian profile</a>
@@ -361,16 +374,18 @@ def home():
 </section>"""
     make('/',NAME+' — Computational Architecture','Grigorii Goykalov studies computational architecture in Saint Petersburg. Explore controlled image generation, parametric models and architectural drawings.',body)
 
-def tile_size(p):
-    if p['id']=='koporye':
-        return '(max-width: 1050px) 94vw, 62vw'
+def tile_size(p, ru=False):
+    if not ru and p['id']=='koporye':
+        return '(max-width: 1050px) 94vw, 46vw'
+    if not ru and p['id'] in ('hemiun','chamya',ATELIER['id']):
+        return '(max-width: 700px) 94vw, 46vw'
     return '(max-width: 700px) 94vw, (max-width: 1050px) 46vw, 31vw'
 
 def index():
     cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
     cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the river framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>West Quay · Street views in ComfyUI</p></a>'+cards
-    make('/work/','Selected projects — '+NAME,'Six architecture, interior and computational design projects by Grigorii Goykalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
+    make('/work/','Selected projects — '+NAME,'Seven architecture, interior and computational design projects by Grigorii Goykalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
 def figure(key,sc='46vw',eager=False,small='94vw'):
@@ -430,6 +445,17 @@ def textile_study():
 <p class="settings">AI-assisted post-production study · 24 native nodes · <a class="line-link" href="/work/garnet/Garnet_ComfyUI.zip" download>Workflow and source image (ZIP)</a></p></section>"""
 
 def detail(p,i):
+    if p is ATELIER:
+        content=atelier_page(OUT, photo, expand)
+    else:
+        content=standard_case(p)
+    nex=items[(i+1)%len(items)]
+    content+=f"""<nav class="next" aria-label="Project navigation"><a href="/work/">{grid} All projects</a>
+<a class="next-link" href="{art(nex)}"><span>Next project</span>{nex['name']}</a></nav>"""
+    cover_ext='.jpg' if p is ATELIER else '.webp'
+    make(art(p),p['name']+' — '+p['type']+' — '+NAME,p['text'],content,p['cover']+cover_ext,p)
+
+def standard_case(p):
     content=f"""<div class="case-head"><div class="case-copy">
 <div class="meta">{summary(p)}</div>
 <h1>{p['name']}</h1><p class="case-subtitle">{p['subtitle']}</p>
@@ -446,10 +472,7 @@ def detail(p,i):
     for pa in p['plates']:
         if p['id']=='garnet' and 'rug' in pa:pa=['garnet']
         content+='<div class="plates '+('pair' if len(pa)>1 else 'single')+'">'+''.join(figure(k,'45vw' if len(pa)>1 else '81vw') for k in pa)+'</div>'
-    nex=items[(i+1)%len(items)]
-    content+=f"""<nav class="next" aria-label="Project navigation"><a href="/work/">{grid} All projects</a>
-<a class="next-link" href="{art(nex)}"><span>Next project</span>{nex['name']}</a></nav>"""
-    make(art(p),p['name']+' — '+p['type']+' — '+NAME,p['text'],content,p['cover']+'.webp',p)
+    return content
 
 
 def drawings():
@@ -462,6 +485,7 @@ def russian_profile():
     names={
         'nalichnik':('Наличник','Генерация орнамента в ComfyUI и 3D-печать', 'Белый макет резного наличника на фоне кирпичной стены'),
         'chamya':('Чамья','Дом в пойме на ветвящихся опорах из клеёной древесины','Конкурсный планшет с планом дома и схемой ветвления опор'),
+        'baroque-atelier':('Ателье барокко','Генерация интерьеров и рельефа в Python и Grasshopper','Рельеф с листьями аканта на стенах и своде в оттенках известняка'),
         'hemiun':('Северный Хемиун','Анаморфная инсталляция на вечной мерзлоте','Вид сверху на расходящиеся из центра ряды стоек в снегу'),
         'garnet':('Гранатовый браслет','Двусветная гостиная и антресоль. Совместно с Кириллом Захлебаевым','Свет из окна на каминной стене и ковре в гостиной'),
         'koporye':('Крепость Копорье','Фотограмметрия. Реконструкция северной стены по облаку точек','Трёхмерная модель моста и ворот Копорской крепости')
@@ -469,7 +493,7 @@ def russian_profile():
     tiles=[]
     for i,p in enumerate(items):
         name,caption,alt=names[p['id']]
-        size=tile_size(p)
+        size=tile_size(p, ru=True)
         image=photo(p['cover'],size,alt=alt,first=i==0)
         tiles.append(f"""<a class="tile {p['id']}" href="{art(p)}" hreflang="en">
 <div class="tile-image">{image}</div><div class="tile-label"><h2>{name}</h2><span>{p['year']}</span></div><p>{caption}</p></a>""")
@@ -491,8 +515,10 @@ def russian_profile():
 <div class="bio"><h2>Обо мне</h2>
 <p>Учусь на архитектурном отделении художественного лицея имени Б. В. Иогансона при Российской академии художеств. Исследую, как перевести рисунок или обмер в алгоритм.</p>
 <p>Для проекта «Наличник» я написал скрипт на Python в Grasshopper. Он снимает карты высот с объёмных моделей резьбы. По этим картам я сравниваю орнаменты и задаю форму оконного проёма в ComfyUI.</p>
-<a class="line-link" href="/work/nalichnik/#experiment" hreflang="en">Эксперимент с ControlNet</a></div>
+<div class="profile-links"><a class="line-link" href="/work/nalichnik/#experiment" hreflang="en">Эксперимент с ControlNet</a>
+<a class="line-link" href="/work/baroque-atelier/#files" hreflang="en">Скрипты Python и Grasshopper</a></div></div>
 <div class="toolbox"><h3 lang="en">{NAME}</h3>
+<p lang="en">{tools}</p>
 <p><a href="/" class="line-link" hreflang="en">Портфолио на английском</a><br>
 <a href="/drawings/" class="line-link" hreflang="en">Рисунок и живопись</a><br>
 <a class="line-link" href="/portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF</a></p></div>
@@ -513,6 +539,6 @@ if __name__=='__main__':
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-27" if path in ("/","/ru/","/work/","/work/urban-morphology/") else "2026-12-25" if path in ("/work/garnet/","/work/nalichnik/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-27" if path in ("/","/ru/","/work/","/work/urban-morphology/","/work/chamya/",art(ATELIER)) else "2026-12-25" if path in ("/work/garnet/","/work/nalichnik/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

@@ -56,6 +56,11 @@
 .ba-readings .line-link{font-size:var(--ba-note)}
 .ba-method{margin-top:.8rem}
 .ba-library,.ba-code{gap:var(--gap);margin-bottom:var(--ba-space)}
+.ba-kit{margin-bottom:var(--ba-space);padding-bottom:1.3em;border-bottom:1px solid var(--rule)}
+.ba-kit .ba-download{color:var(--warm);padding:.8em 0 .45em;font-size:clamp(1.2rem,1.8vw,2.1rem);line-height:1.24;flex-wrap:wrap}
+.ba-kit .ba-download small{color:inherit}
+.ba-kit .ba-download:hover{color:var(--paper)}
+.ba-kit .ba-small{max-width:83ch}
 .ba-download,.ba-code li{font-size:clamp(1rem,1.17vw,1.35rem);padding:.96em 0}
 .ba-download small{font-size:var(--ba-note);white-space:nowrap}
 .ba-download:hover,.ba-download:hover small{color:var(--warm)}

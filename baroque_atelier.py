@@ -109,6 +109,10 @@ def source_section(folder):
       <div><p>Start with the complete project so the definitions can find their Python modules and assets. In Rhino 9, open <strong>Atelier-Sketch.gh</strong> in Grasshopper and load a JSON recipe. On Windows, <strong>Start Atelier.cmd</strong> opens the standalone editor with Python 3.9+ and Tcl/Tk.</p>
       <div class="ba-links"><a href="{PROJECT}/archive/{REV}.zip">Full project ZIP ↓</a>{github('','GitHub')}{source('docs/README.ru.md','Инструкция')}</div></div>
     </div>
+    <div class="ba-kit">
+      <a class="ba-download" href="Baroque_Atelier_Toolkit.zip" download><span>Scripts, definitions and recipes</span><small>ZIP &nbsp; / &nbsp; 702 KB ↓</small></a>
+      <p class="ba-small">The compact archive includes 35 Python files, three Grasshopper definitions and 33 JSON files. Use the full project above for the Windows launcher, artwork and sculpture mesh.</p>
+    </div>
     <div class="ba-library">
        <div><h3>Grasshopper definitions</h3>{''.join(graphs)}</div>
        <div><h3>Hall recipes</h3>{''.join(hallfiles)}</div>

@@ -1,0 +1,78 @@
+.art-entry {
+  display:grid;
+  grid-template-columns:clamp(5rem,7.5vw,8rem) minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(1.2rem,2.4vw,3.8rem);
+  margin-top:calc(var(--lead)*.65);
+  padding-block:clamp(1.25rem,2vw,2.6rem);
+  border-top:1px solid var(--rule);
+}
+.art-entry + .profile { margin-top:0 }
+.art-entry img { aspect-ratio:3/4; object-fit:contain }
+.art-entry h2 { font-size:clamp(2rem,3vw,4rem) }
+.art-entry p {
+  color:var(--dim);
+  font-size:clamp(.94rem,1.15vw,1.35rem);
+  margin-top:.5em;
+  text-wrap:balance;
+}
+.art-entry > span,.art-pinterest {
+  display:flex;
+  align-items:center;
+  gap:.7em;
+  color:#e99a71;
+  font-size:clamp(1rem,1.22vw,1.5rem);
+}
+.art-entry svg { width:1.35rem; height:1.35rem }
+.page-title.art-title { padding-bottom:clamp(.8rem,1.5vw,1.8rem) }
+.art-sources {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.5rem 1.5rem;
+  margin-bottom:clamp(1.6rem,3vw,4rem);
+  color:var(--dim);
+  font-size:clamp(1rem,1.18vw,1.35rem);
+  line-height:1.65;
+}
+.art-sources p { max-width:76ch; text-wrap:pretty }
+.art-sources p a,.art-ref {
+  color:var(--paper);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+  text-decoration-color:#8e8e89;
+}
+.art-pinterest { gap:.45rem; min-height:2.75rem }
+.art-pinterest svg { width:.85em; height:.85em }
+@media (hover:hover) {
+  .art-sources p a:hover,.art-ref:hover { text-decoration-color:currentColor }
+  .art-entry:hover > span,.art-pinterest:hover { color:var(--paper) }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .art-entry svg,.art-pinterest svg { transition:transform .2s ease-out }
+  .art-entry:hover svg { transform:translateX(.3rem) }
+  .art-pinterest:hover svg { transform:translate(.12rem,-.12rem) }
+}
+@media (min-width:701px) and (max-width:1050px) {
+  .drawings .film { grid-column:1/-1; width:min(100%,22rem); margin-inline:auto }
+  .drawings .film video { aspect-ratio:9/16 }
+}
+@media (max-width:700px) {
+  .art-entry {
+    grid-template-columns:clamp(3.75rem,18vw,6rem) minmax(0,1fr) auto;
+    gap:clamp(.65rem,3.5vw,1rem);
+    margin-top:0;
+    border-top:0;
+    padding-block:1.5rem;
+  }
+  .art-entry h2 { font-size:clamp(1.5rem,6.1vw,2rem) }
+  .russian .art-entry h2 { font-size:clamp(1.07rem,4.7vw,1.65rem) }
+  .art-entry p { font-size:clamp(.83rem,3.25vw,1rem); line-height:1.4 }
+  .art-entry > span { font-size:0 }
+  .art-sources { display:block; margin-bottom:1.2rem }
+  .art-pinterest { width:fit-content; margin-top:.3rem }
+  .drawings .image-study-sagrada { grid-column:1/-1 }
+  .drawings .image-study-sagrada .enlarge { aspect-ratio:906/1280 }
+}

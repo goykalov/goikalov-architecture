@@ -486,5 +486,29 @@
   "atelier10-640": [
     640,
     443
+  ],
+  "study-sagrada": [
+    906,
+    1280
+  ],
+  "study-sagrada-520": [
+    520,
+    735
+  ],
+  "study-david": [
+    960,
+    1280
+  ],
+  "study-david-520": [
+    520,
+    693
+  ],
+  "study-academy": [
+    960,
+    1280
+  ],
+  "study-academy-520": [
+    520,
+    693
   ]
 }

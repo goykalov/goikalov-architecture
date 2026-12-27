@@ -14,6 +14,9 @@ EMAIL = 'grisha.goykalov@mail.ru'
 CHANNEL = 'https://t.me/grisha_goy'
 TELEGRAM = 'https://t.me/GoykalovGrigoriy'
 INSTAGRAM = 'https://www.instagram.com/grishagoikalov/'
+PINTEREST = 'https://ru.pinterest.com/GoykalovGrisha/'
+LYCEUM = 'https://academart.com/ru/lyceum'
+ACADEMY_STUDY = 'https://academart.com/ru/works/goykalov-g-2?from=/lyceum/art-lyceum-9-11-grades.-2026'
 LINKS = {
     "drill": "https://archi.ru/russia/101312/kto-v-siti-kto-v-gory",
   "tatlin": "https://tatlin.ru/articles/ix_mezhdunarodnyj_konkurs_molodyx_dizajnerov_dizajn-perspektiva",
@@ -98,6 +101,9 @@ captions = {
  'tower':'A mesh outline marking the lost section of wall',
  'wall':'Aerial view of the proposed intervention at the tower',
  'grigorii':'Portrait of Grigorii Goykalov',
+ 'study-sagrada':'Sagrada Família, architectural wash',
+ 'study-david':'Head of David after Michelangelo, graphite',
+ 'study-academy':'Interior of the Academy of Arts, Saint Petersburg',
  'study-1':'Saint Basil’s Cathedral, red ink',
  'study-2':'Constructing the head, work in progress',
  'study-3':'Vaulted interior, graphite study',
@@ -127,6 +133,11 @@ paper = '<svg aria-hidden="true" viewBox="0 0 18 21" width="16" height="19" fill
 plus='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10h16M10 2v16"/></svg>'
 expand='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8V2.5H8m4 0h5.5V8m0 4v5.5H12m-4 0H2.5V12"/></svg>'
 
+JPEGS = set(VIEW_CAPTIONS) | {'study-sagrada', 'study-david', 'study-academy'}
+
+def image_path(key):
+    return f'/images/{key}.{"jpg" if key in JPEGS else "webp"}'
+
 def photo(key, size='46vw', alt=None, first=False, klass='', thumb=False):
     width,height = DIMS[key]
     alt = captions[key] if alt is None else alt
@@ -139,10 +150,9 @@ def photo(key, size='46vw', alt=None, first=False, klass='', thumb=False):
     else:
         variants=[(w,n) for n,(w,h) in DIMS.items() if n.startswith(key+'-') and w>160]+[(width,key)]
     variants.sort()
-    ext = 'jpg' if key in VIEW_CAPTIONS else 'webp'
-    candidates = ', '.join(f'/images/{n}.{"jpg" if n in VIEW_CAPTIONS else "webp"} {w}w' for w,n in variants)
+    candidates = ', '.join(f'{image_path(n)} {w}w' for w,n in variants)
     responsive=f' srcset="{candidates}" sizes="{size}"' if len(variants)>1 else ''
-    return f'<img class="{klass}" src="/images/{key}.{ext}"{responsive} width="{width}" height="{height}" alt="{esc(alt)}" {props}>'
+    return f'<img class="{klass}" src="{image_path(key)}"{responsive} width="{width}" height="{height}" alt="{esc(alt)}" {props}>'
 
 def link(key,txt):
     return f'<a href="{LINKS[key]}" target="_blank" rel="noopener noreferrer">{txt}</a>'
@@ -182,6 +192,17 @@ def urban_link(ru=False):
     language = ' hreflang="en"' if ru else ''
     return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
 
+def artworks_link(ru=False):
+    title = 'Художественные работы' if ru else 'Artworks'
+    media = 'Архитектурная отмывка, рисунок и акварель' if ru else 'Architectural washes, drawings and watercolours'
+    action = 'Смотреть' if ru else 'View gallery'
+    alt = 'Собор Василия Блаженного, красная тушь' if ru else captions['study-1']
+    return f"""<a class="art-entry" id="artworks" href="/drawings/" hreflang="en">
+<img src="/images/study-1-520.webp" alt="{alt}" width="520" height="693" loading="lazy" decoding="async">
+<div><h2>{title}</h2><p>{media}</p></div>
+<span>{action}<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span>
+</a>"""
+
 def person(ru):
     name = RU_NAME if ru else NAME
     return {
@@ -208,6 +229,7 @@ def metadata(path, title, description, cover, extra, lang):
     }
     if profile:
         schema['mainEntity']=person(ru)
+        schema['mainEntity']['sameAs'].append(PINTEREST)
         schema['mainEntity']['knowsAbout'].extend(['D5 Render','Unreal Engine'])
         schema['mainEntity']['award'] = (
             ['Небоскрёбы 2025 — Лучший любительский проект, Drill Tower',
@@ -282,6 +304,8 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         urban_assets='<link rel="stylesheet" href="/urban-link.css"><link rel="stylesheet" href="/project-grid.css">'
     if path == art(ATELIER):
         urban_assets = '<link rel="stylesheet" href="/work/baroque-atelier/atelier.css"><script defer src="/work/baroque-atelier/atelier.js"></script>'
+    if home or ru or path == '/drawings/':
+        urban_assets += '<link rel="stylesheet" href="/artworks.css">'
     schema=metadata(path,title,description,cover,extra,lang)
     document=f"""<!doctype html>
 <html lang="{lang}" id="top">
@@ -360,13 +384,13 @@ def home():
 <section class="ledger" id="recognition">
 <h2>Recognition</h2>
 <ul>{events}</ul></section>
+{artworks_link()}
 <section class="profile" id="about">
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw')}</div>
 <div class="bio"><h2>About</h2><p>{bio}</p>
 <div class="profile-links"><a class="line-link" href="/work/urban-morphology/#files">ComfyUI workflows</a>
 <a class="line-link" href="/work/baroque-atelier/#files">Python &amp; Grasshopper</a>
-<a class="line-link" href="/work/garnet/#textiles">Interior colour study</a>
-<a class="line-link" href="/drawings/">Artworks</a>
+<a class="line-link" href="{PINTEREST}" target="_blank" rel="noopener noreferrer">Pinterest</a>
 <a class="line-link" href="/ru/" hreflang="ru"><span lang="ru">Григорий Гойкалов</span> · Russian profile</a>
 <a class="line-link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
 <div class="toolbox"><h3>Tools</h3><p>{tools}</p>
@@ -390,7 +414,7 @@ def index():
 
 def figure(key,sc='46vw',eager=False,small='94vw'):
     label=captions[key]
-    return f"""<figure class="image-{key}"><a href="/images/{key}.webp" class="enlarge" data-title="{esc(label)}" aria-label="Enlarge image. {esc(label)}">{photo(key,'(max-width: 700px) '+small+', '+sc,first=eager)}
+    return f"""<figure class="image-{key}"><a href="{image_path(key)}" class="enlarge" data-title="{esc(label)}" aria-label="Enlarge image. {esc(label)}">{photo(key,'(max-width: 700px) '+small+', '+sc,first=eager)}
 <span class="expand">{expand}</span></a>{"" if eager and not key.startswith('study-') else f"<figcaption>{label}</figcaption>"}</figure>"""
 
 def movie(name, label,poster,w,h):
@@ -434,16 +458,6 @@ def method(p):
     insight=branches() if p['id']=='chamya' else ''
     return f"""<section class="process-note {p['id']}-note"><h2>{p['topic']}</h2><p>{p['body']}</p>{insight}</section>"""
 
-DIMS.update({'garnet-indigo':(1024,1536),'garnet-green':(1024,1536)})
-captions.update({'garnet-indigo':'02   /   Indigo','garnet-green':'03   /   Deep green'})
-
-def textile_study():
-    original=figure('rug','28vw').replace('<figcaption>'+captions['rug']+'</figcaption>', '<figcaption>01   /   Competition image</figcaption>')
-    return f"""<section class="experiment" id="textiles"><div><h2>One room, three palettes</h2>
-<p>A separate ComfyUI study revisits the red rug and chair in the competition render. A colour key isolates the reds. Two branches change their colour while retaining the original light and shadow.</p></div>
-<div class="plates triple">{original}{figure('garnet-indigo','28vw')}{figure('garnet-green','28vw')}</div>
-<p class="settings">AI-assisted post-production study · 24 native nodes · <a class="line-link" href="/work/garnet/Garnet_ComfyUI.zip" download>Workflow and source image (ZIP)</a></p></section>"""
-
 def detail(p,i):
     if p is ATELIER:
         content=atelier_page(OUT, photo, expand)
@@ -467,18 +481,21 @@ def standard_case(p):
         content+='<div class="fabrication" id="fabrication">'+figure('print','29vw')+movie("printing","Layer-by-layer fabrication of the 1:10 prototype","prototype-640",1280,736)+'</div>'
     else:
         content+=method(p)
-    if p['id']=='garnet':
-        content+=textile_study()
     for pa in p['plates']:
-        if p['id']=='garnet' and 'rug' in pa:pa=['garnet']
         content+='<div class="plates '+('pair' if len(pa)>1 else 'single')+'">'+''.join(figure(k,'45vw' if len(pa)>1 else '81vw') for k in pa)+'</div>'
     return content
 
 
 def drawings():
-    row=''.join(figure('study-'+str(n),'(max-width: 1050px) 45vw, 30vw',i==0,small='44vw') for i,n in enumerate([1,7,3,4,2,10,11,6,8,5,9]))
+    studies = ['sagrada','david','academy',1,7,3,4,2,10,11,6,8,5,9]
+    row=''.join(figure('study-'+str(n),'(max-width: 1050px) 45vw, 30vw',i==0,
+                       small='92vw' if n in ('sagrada',9) else '44vw') for i,n in enumerate(studies))
     row+=movie("drawing-process","Drawing an architectural capriccio","drawing-420",720,1280)
-    make('/drawings/','Artworks — '+NAME,'Architectural drawings, watercolours, studies of plaster casts and sketches from life by Grigorii Goykalov.',f"""<div class="page-title"><h1>Artworks</h1><a class="line-link" href="/work/">All projects</a></div>
+    make('/drawings/','Artworks — '+NAME,'Architectural drawings, watercolours, studies of plaster casts and sketches from life by Grigorii Goykalov.',f"""<div class="page-title art-title"><h1>Artworks</h1><a class="line-link" href="/work/">All projects</a></div>
+<div class="art-sources">
+<p>The Academy of Arts Foundation features <a href="{ACADEMY_STUDY}" hreflang="ru" target="_blank" rel="noopener noreferrer">my work</a> in its <a href="{LYCEUM}" hreflang="ru" target="_blank" rel="noopener noreferrer">Ioganson Lyceum archive</a>.</p>
+<a class="art-pinterest" href="{PINTEREST}" target="_blank" rel="noopener noreferrer">Pinterest <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+</div>
 <div class="drawings">{row}</div>""",'study-7.webp')
 
 def russian_profile():
@@ -510,17 +527,18 @@ def russian_profile():
 {urban_link(ru=True)}
 <section class="tiles" id="work" aria-label="Избранные проекты. Подробные страницы на английском">{"".join(tiles)}</section>
 <section class="ledger" id="recognition"><h2>Награды и выступления</h2><ul>{rows}</ul></section>
+{artworks_link(ru=True)}
 <section class="profile" id="about">
 <div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw',alt='Григорий Гойкалов')}</div>
 <div class="bio"><h2>Обо мне</h2>
-<p>Учусь на архитектурном отделении художественного лицея имени Б. В. Иогансона при Российской академии художеств. Исследую, как перевести рисунок или обмер в алгоритм.</p>
-<p>Для проекта «Наличник» я написал скрипт на Python в Grasshopper. Он снимает карты высот с объёмных моделей резьбы. По этим картам я сравниваю орнаменты и задаю форму оконного проёма в ComfyUI.</p>
+<p>Учусь на архитектурном отделении художественного лицея имени Б. В. Иогансона при Российской академии художеств. Фонд «Академия художеств» публикует <a class="art-ref" href="{ACADEMY_STUDY}" target="_blank" rel="noopener noreferrer">мои работы</a> в <a class="art-ref" href="{LYCEUM}" target="_blank" rel="noopener noreferrer">архиве лицея</a>.</p>
+<p>Исследую, как перевести рисунок или обмер в алгоритм. Для проекта «Наличник» я написал скрипт на Python в Grasshopper. Он снимает карты высот с объёмных моделей резьбы. По этим картам я сравниваю орнаменты и задаю форму оконного проёма в ComfyUI.</p>
 <div class="profile-links"><a class="line-link" href="/work/nalichnik/#experiment" hreflang="en">Эксперимент с ControlNet</a>
 <a class="line-link" href="/work/baroque-atelier/#files" hreflang="en">Скрипты Python и Grasshopper</a></div></div>
 <div class="toolbox"><h3 lang="en">{NAME}</h3>
 <p lang="en">{tools}</p>
 <p><a href="/" class="line-link" hreflang="en">Портфолио на английском</a><br>
-<a href="/drawings/" class="line-link" hreflang="en">Рисунок и живопись</a><br>
+<a href="{PINTEREST}" class="line-link" target="_blank" rel="noopener noreferrer">Pinterest</a><br>
 <a class="line-link" href="/portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF</a></p></div>
 </section>"""
     make('/ru/',RU_LISTING+' — архитектурное портфолио, Санкт-Петербург',
@@ -539,6 +557,6 @@ if __name__=='__main__':
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-27" if path in ("/","/ru/","/work/","/work/urban-morphology/","/work/chamya/",art(ATELIER)) else "2026-12-25" if path in ("/work/garnet/","/work/nalichnik/") else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-27" if path in ("/","/ru/","/work/","/work/urban-morphology/","/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

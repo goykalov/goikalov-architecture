@@ -1,0 +1,24 @@
+/* Six items in the reel. Urban Morphology has its own link above it. */
+.baroque-atelier .stage-media{grid-template-columns:minmax(0,1.44fr) minmax(0,1.18fr)}
+@media(min-width:1051px){
+  .inside .tiles :is(.hemiun,.chamya,.baroque-atelier,.koporye).tile{grid-column:span 3}
+  .inside .tiles :is(.hemiun,.chamya).tile .tile-image{aspect-ratio:1.32}
+  .inside .tiles :is(.baroque-atelier,.koporye).tile .tile-image{aspect-ratio:1.6}
+}
+@media(min-width:701px){
+  .russian .tiles .tile.koporye{grid-column:auto}
+  .russian .tiles .tile.koporye .tile-image{aspect-ratio:1}
+}
+@media(min-width:1051px){
+  .russian .tiles .tile.koporye{grid-column:span 2}
+}
+@media(max-width:850px) and (min-width:701px){
+  .stage .thumb{width:5.9vw}
+  .stage .reel{gap:1.28vw}
+}
+@media(max-width:700px){
+  .tile.baroque-atelier .tile-image,.stage .baroque-atelier .cover-frame{aspect-ratio:1508/1043}
+  .stage .reel{gap:clamp(8px,2.25vw,14px)}
+  .stage .thumb{min-height:40px}
+}
+.russian .toolbox p+p{margin-top:1.2em}

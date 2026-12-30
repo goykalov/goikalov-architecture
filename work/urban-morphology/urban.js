@@ -19,10 +19,20 @@
     page.dataset.width=width;
     one('#um-dim').textContent=width+' m';
     many('[data-width]').forEach(el => {
-      el.hidden=el.dataset.width!==width;
+      el.toggleAttribute('hidden',el.dataset.width!==width);
       el.setAttribute('aria-hidden',String(el.dataset.width!==width));
     });
     if (!orbit.hidden) model?.refresh();
+  });
+  group('map', mode => {
+    const sheet=one('.map-sheet');
+    sheet.dataset.mode=mode;
+    sheet.hidden=mode==='image';
+    one('.aerial').hidden=mode!=='image';
+    const mapped=mode==='mapped';
+    one('.harbour').setAttribute('aria-label', mapped
+      ? 'OpenStreetMap outlines of halls 1, 2 and 3 at the former Lenexpo grounds.'
+      : 'Four proposed blocks on the footprints of halls 1 and 2 with a passage to the quay. Hall 3 remains.');
   });
   one('#um-middle').addEventListener('click', () => {
     one('button[data-layer="photo"]').click();
@@ -44,7 +54,7 @@
     if (orbit.hidden) return;
     try {
       if (!model) {
-        loading ??= import('./massing.js?v=1').then(m => m.mount(page));
+        loading ??= import('./massing.js?v=2').then(m => m.mount(page));
         model = await loading;
       }
       if (!orbit.hidden) model.refresh();

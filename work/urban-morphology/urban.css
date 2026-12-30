@@ -263,3 +263,22 @@
   #um[data-layer="orbit"] .um-plan{order:3}
   #um[data-layer="orbit"] .um-brief>p{order:2;font-size:.92rem;color:var(--dim)}
 }
+
+/* The film opens on request, leaving the street comparison at full size. */
+#um .um-actions{display:flex;flex-wrap:wrap;gap:0 clamp(1rem,1.8vw,2rem);align-items:center}
+#um .um-actions .um-shortcut{display:inline-flex;align-items:center;gap:.45rem;min-height:40px}
+#um .um-actions .um-shortcut:last-child{color:var(--dim)}
+#um #quay-film[open]{display:flex;align-items:center;justify-content:center;height:100%;height:100dvh;background:#101010;overscroll-behavior:contain}
+#quay-film .film{width:min(97vw,calc(100vh - 7rem),1080px);width:min(97vw,calc(100dvh - 7rem),1080px)}
+#quay-film video{aspect-ratio:1;object-fit:contain}
+#quay-film .um-film-head{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--hair);font-size:.92rem;padding:0 .6rem}
+#quay-film .um-film-head a{color:var(--dim);padding:.65rem 0}
+#quay-film .um-film-head button,#quay-film .film-bar button{padding:0;font-size:.95rem}
+#quay-film .um-film-head :is(a,button):hover,#quay-film .film-bar button:hover{color:var(--orange)}
+#quay-film .film-bar{padding-inline:.6rem;gap:.65rem}
+#quay-film .film-bar button{justify-content:flex-start}
+@media(max-width:560px){
+ #um .um-head .um-intro{display:block}
+ #um .um-actions{justify-content:space-between}
+ #um .um-head{margin-bottom:.65rem}
+}

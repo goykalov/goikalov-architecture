@@ -3,6 +3,9 @@
   if (!page) return;
   const one = q => page.querySelector(q);
   const many = q => Array.from(page.querySelectorAll(q));
+  const orbit = one('.um-orbit');
+  const orbitButton = one('button[data-layer="orbit"]');
+  let model, loading;
   function group(attr, update) {
     const buttons = many('[data-'+attr+']');
     function choose(key) {
@@ -19,6 +22,7 @@
       el.hidden=el.dataset.width!==width;
       el.setAttribute('aria-hidden',String(el.dataset.width!==width));
     });
+    if (!orbit.hidden) model?.refresh();
   });
   one('#um-middle').addEventListener('click', () => {
     one('button[data-layer="photo"]').click();
@@ -32,7 +36,32 @@
     next.focus();
     next.click();
   }));
-  group('layer', mode => page.dataset.layer=mode);
+  // Keep the 3D renderer off the critical path of the street photographs.
+  orbitButton.hidden = false;
+  group('layer', async mode => {
+    page.dataset.layer = mode;
+    orbit.hidden = mode !== 'orbit';
+    if (orbit.hidden) return;
+    try {
+      if (!model) {
+        loading ??= import('./massing.js?v=1').then(m => m.mount(page));
+        model = await loading;
+      }
+      if (!orbit.hidden) model.refresh();
+    } catch (error) {
+      loading = null;
+      console.error('West Quay model unavailable', error);
+      if (!orbit.hidden) {
+        one('button[data-layer="photo"]').click();
+        orbitButton.textContent = 'Retry 3D';
+      }
+    }
+  });
+  function openOrbit() {
+    if (location.hash === '#3d') orbitButton.click();
+  }
+  openOrbit();
+  window.addEventListener('hashchange', openOrbit);
   many('.um-lens').forEach(box => {
     const slider=box.querySelector('input');
     const buttons=box.querySelectorAll('[data-split]');

@@ -100,7 +100,6 @@ captions = {
  'plan':'The surveyed walls in plan',
  'tower':'A mesh outline marking the lost section of wall',
  'wall':'Aerial view of the proposed intervention at the tower',
- 'grigorii':'Portrait of Grigorii Goykalov',
  'study-sagrada':'Sagrada Família, architectural wash',
  'study-david':'Head of David after Michelangelo, graphite',
  'study-academy':'Interior of the Academy of Arts, Saint Petersburg',
@@ -190,7 +189,9 @@ LANGUAGES = {'en':'/', 'ru':'/ru/', 'x-default':'/'}
 def urban_link(ru=False):
     action = 'Смотреть' if ru else 'View study'
     language = ' hreflang="en"' if ru else ''
-    return f'''<a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>'''
+    film_label = 'Посмотреть ролик об Urban Morphology, 15 секунд' if ru else 'Play the Urban Morphology film, 15 seconds'
+    return f'''<div class="urban-entry"><a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>
+<a class="urban-film"{language} href="/work/urban-morphology/#film" aria-label="{film_label}"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 0v12l10-6Z"/></svg>0:15</a></div>'''
 
 def artworks_link(ru=False):
     title = 'Художественные работы' if ru else 'Artworks'
@@ -210,7 +211,7 @@ def person(ru):
         'givenName':'Григорий' if ru else 'Grigorii',
         'familyName':'Гойкалов' if ru else 'Goykalov',
         'alternateName':[NAME if ru else RU_NAME, RU_LISTING, 'Grigory Goykalov', 'Grigoriy Goykalov'],
-        'url':ROOT+'/', 'image':ROOT+'/images/grigorii.webp',
+        'url':ROOT+'/',
         'sameAs':[CHANNEL, INSTAGRAM, GITHUB],
         'knowsAbout':['Вычислительная архитектура' if ru else 'Computational architecture',
                       'Фотограмметрия' if ru else 'Photogrammetry',
@@ -299,9 +300,9 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<meta property="og:locale:alternate" content="'+('en_US' if ru else 'ru_RU')+'">'
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
-    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=7">' if path=='/work/urban-morphology/' else ''
+    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=8">' if path=='/work/urban-morphology/' else ''
     if home or ru or path=='/work/':
-        urban_assets='<link rel="stylesheet" href="/urban-link.css"><link rel="stylesheet" href="/project-grid.css">'
+        urban_assets='<link rel="stylesheet" href="/urban-link.css?v=2"><link rel="stylesheet" href="/project-grid.css">'
     if path == art(ATELIER):
         urban_assets = '<link rel="stylesheet" href="/work/baroque-atelier/atelier.css"><script defer src="/work/baroque-atelier/atelier.js"></script>'
     if home or ru or path == '/drawings/':
@@ -328,7 +329,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <meta name="twitter:image:alt" content="{esc(card_alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css?v=17">
+<link rel="stylesheet" href="/site.css?v=18">
 <link rel="stylesheet" href="/section-cut.css">{urban_assets}
 <script type="application/ld+json">{schema}</script>
 <script defer src="/site.js?v=17"></script>
@@ -341,6 +342,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 </body></html>"""
     if path=='/work/urban-morphology/':
         document=document.replace('href="/portfolio.pdf"','href="/work/urban-morphology/West_Quay.pdf"').replace('<span>Portfolio </span>PDF','<span>Study </span>PDF').replace('Open English portfolio PDF','Open the West Quay study PDF')
+    document=document.replace('href="/portfolio.pdf"', 'href="/portfolio.pdf?v=2"')
     (target/'index.html').write_text(portable_links(document, path), encoding='utf-8')
 
 
@@ -386,8 +388,8 @@ def home():
 <ul>{events}</ul></section>
 {artworks_link()}
 <section class="profile" id="about">
-<div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw')}</div>
-<div class="bio"><h2>About</h2><p>{bio}</p>
+<h2>About</h2>
+<div class="bio"><p>{bio}</p>
 <div class="profile-links"><a class="line-link" href="/work/urban-morphology/#files">ComfyUI workflows</a>
 <a class="line-link" href="/work/baroque-atelier/#files">Python &amp; Grasshopper</a>
 <a class="line-link" href="{PINTEREST}" target="_blank" rel="noopener noreferrer">Pinterest</a>
@@ -529,8 +531,8 @@ def russian_profile():
 <section class="ledger" id="recognition"><h2>Награды и выступления</h2><ul>{rows}</ul></section>
 {artworks_link(ru=True)}
 <section class="profile" id="about">
-<div class="portrait">{photo('grigorii','(max-width: 640px) 38vw, 19vw',alt='Григорий Гойкалов')}</div>
-<div class="bio"><h2>Обо мне</h2>
+<h2>Обо мне</h2>
+<div class="bio">
 <p>Учусь на архитектурном отделении художественного лицея имени Б. В. Иогансона при Российской академии художеств. Фонд «Академия художеств» публикует <a class="art-ref" href="{ACADEMY_STUDY}" target="_blank" rel="noopener noreferrer">мои работы</a> в <a class="art-ref" href="{LYCEUM}" target="_blank" rel="noopener noreferrer">архиве лицея</a>.</p>
 <p>Исследую, как перевести рисунок или обмер в алгоритм. Для проекта «Наличник» я написал скрипт на Python в Grasshopper. Он снимает карты высот с объёмных моделей резьбы. По этим картам я сравниваю орнаменты и задаю форму оконного проёма в ComfyUI.</p>
 <div class="profile-links"><a class="line-link" href="/work/nalichnik/#experiment" hreflang="en">Эксперимент с ControlNet</a>
@@ -557,6 +559,6 @@ if __name__=='__main__':
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-30" if path == "/work/urban-morphology/" else "2026-12-27" if path in ("/","/ru/","/work/","/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-30" if path in ("/","/ru/","/work/","/work/urban-morphology/") else "2026-12-27" if path in ("/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

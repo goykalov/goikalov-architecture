@@ -101,9 +101,9 @@ video:not([controls])::-webkit-media-controls-start-playback-button{display:none
 .refs{gap:1rem;flex-wrap:wrap}
 .refs a{padding:.45rem 0}
 .profile{border-top:1px solid var(--rule);padding-top:2.1rem;grid-template-columns:1fr 1.48fr .86fr}
-.profile .portrait{max-width:75%}
 .bio p,.experiment p:not(.settings){font-size:clamp(1.25rem,1.8vw,2.1rem);letter-spacing:-.006em;line-height:1.42;margin:1.3rem 0;text-wrap:pretty}
 .line-link{display:inline-block;padding-block:.55rem;white-space:nowrap}
+.bio p:first-child{margin-top:0}
 .toolbox{padding-left:clamp(.7rem,3vw,4rem)}
 .toolbox h3{font-size:1rem;letter-spacing:0;margin:.65rem 0}
 .toolbox p{line-height:1.65;text-wrap:pretty}
@@ -204,7 +204,6 @@ body:has(dialog[open]){overflow:hidden}
   .caption .meta{font-size:.9rem}
   .ledger,.profile{grid-template-columns:1fr 2.55fr}
   .ledger{grid-template-columns:1fr 3fr}
-  .profile .portrait{max-width:94%}
   .toolbox{grid-column:2;padding:0}
   .contacts{grid-template-columns:.75fr 1.7fr auto}
   .ledger li{grid-template-columns:5rem 1fr}
@@ -273,10 +272,8 @@ body:has(dialog[open]){overflow:hidden}
   .ledger li .refs{grid-column:2}
   .refs{gap:.25rem 1rem}
   .date,.refs,.line-link,.fine,figcaption,.settings,.tile p,.tile-label>span,.next-link span{font-size:.885rem}
-  .profile{grid-template-columns:1fr 1.5fr;column-gap:5vw;row-gap:1.5rem;align-items:start;padding-top:1.6rem}
-  .profile .portrait{max-width:none;grid-column:1}
+  .profile{grid-template-columns:1fr;row-gap:1.5rem;align-items:start;padding-top:1.6rem}
   .bio{display:contents}
-  .bio h2{grid-area:1/2;align-self:center}
   .bio p{grid-column:1/-1;margin:0;font-size:1.2rem;line-height:1.5}
   .bio>a,.bio>.profile-links{grid-column:1/-1}
   .bio a{width:fit-content;max-width:100%}

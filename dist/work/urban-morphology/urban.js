@@ -62,6 +62,44 @@
   }
   openOrbit();
   window.addEventListener('hashchange', openOrbit);
+
+  // Use the same below-frame playback controls as the other portfolio films.
+  const dialog = one('#quay-film');
+  const link = one('.um-play');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const film = dialog.querySelector('video');
+    let previousHash = '';
+    function showFilm() {
+      if (dialog.open) return;
+      dialog.showModal();
+      if (!film.poster) film.poster = film.dataset.poster;
+      film.muted = true;
+      film.play()?.catch(() => { /* On low-power devices Play remains available. */ });
+    }
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      previousHash = location.hash === '#film' ? '' : location.hash;
+      history.replaceState(history.state, '', '#film');
+      showFilm();
+    });
+    dialog.querySelector('.um-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+      film.pause();
+      film.currentTime = 0;
+      if (location.hash === '#film') {
+        history.replaceState(history.state, '', location.pathname + location.search + previousHash);
+        link.focus({preventScroll:true});
+      }
+    });
+    function syncFilm() {
+      if (location.hash === '#film') showFilm();
+      else if (dialog.open) dialog.close();
+    }
+    window.addEventListener('hashchange', syncFilm);
+    syncFilm();
+  }
   many('.um-lens').forEach(box => {
     const slider=box.querySelector('input');
     const buttons=box.querySelectorAll('[data-split]');

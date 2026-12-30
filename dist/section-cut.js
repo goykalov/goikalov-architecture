@@ -55,7 +55,7 @@
 
     // Local overlays scroll with their photographs. No duplicate image downloads,
     // full-screen tint, video overlays, or changes to the interactive drawing field.
-    photos = [...main.querySelectorAll('.portrait img, .cover-frame img, .side-frame img, .tile-image img, .enlarge img')]
+    photos = [...main.querySelectorAll('.cover-frame img, .side-frame img, .tile-image img, .enlarge img')]
       .map(image => {
         const host = image.parentElement;
         let shade = host.querySelector('.section-cut-photo');

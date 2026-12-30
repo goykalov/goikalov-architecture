@@ -160,7 +160,7 @@ def refs(items):
     lead='<span class="press-label">Press</span>' if items and items[0][0] =='tatlin' else ''
     return '<div class="refs">'+lead+''.join(link(k,name) for k,name in items)+'</div>' if items else ''
 
-captions['urban']='West Quay. A view to the river between limestone and brick facades.'
+captions['urban']='West Quay. A view to the water between limestone and brick facades.'
 def header(path):
     home=path=='/'
     work_current=' aria-current="page"' if path=='/work/' else (' aria-current="location"' if path.startswith('/work/') else '')
@@ -190,7 +190,7 @@ def urban_link(ru=False):
     action = 'Смотреть' if ru else 'View study'
     language = ' hreflang="en"' if ru else ''
     film_label = 'Посмотреть ролик об Urban Morphology, 15 секунд' if ru else 'Play the Urban Morphology film, 15 seconds'
-    return f'''<div class="urban-entry"><a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Вид на Неву · ComfyUI" if ru else "West Quay · ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>
+    return f'''<div class="urban-entry"><a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Гавань · ComfyUI" if ru else "West Quay · 3D + ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>
 <a class="urban-film"{language} href="/work/urban-morphology/#film" aria-label="{film_label}"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 0v12l10-6Z"/></svg>0:15</a></div>'''
 
 def artworks_link(ru=False):
@@ -300,7 +300,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<meta property="og:locale:alternate" content="'+('en_US' if ru else 'ru_RU')+'">'
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
-    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=8">' if path=='/work/urban-morphology/' else ''
+    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=9">' if path=='/work/urban-morphology/' else ''
     if home or ru or path=='/work/':
         urban_assets='<link rel="stylesheet" href="/urban-link.css?v=2"><link rel="stylesheet" href="/project-grid.css">'
     if path == art(ATELIER):
@@ -410,7 +410,7 @@ def tile_size(p, ru=False):
 def index():
     cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
-    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the river framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>West Quay · Street views in ComfyUI</p></a>'+cards
+    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the water framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>Vasilyevsky Island · Site model and ComfyUI</p></a>'+cards
     make('/work/','Selected projects — '+NAME,'Seven architecture, interior and computational design projects by Grigorii Goykalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
@@ -554,11 +554,11 @@ if __name__=='__main__':
     for i,p in enumerate(items): detail(p,i)
     drawings()
     make('/work/urban-morphology/','Urban Morphology — West Quay — '+NAME,
-         'A street study inspired by the Neva in Saint Petersburg. Compare seven passage widths in a custom ComfyUI graph and download the Rhino models.',
+         'Explore a passage to the harbour on Vasilyevsky Island in Saint Petersburg. Compare the OpenStreetMap context with the proposal and download the Rhino site model.',
          project_page(BASE),'urban.webp',
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-30" if path in ("/","/ru/","/work/","/work/urban-morphology/") else "2026-12-27" if path in ("/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-31" if path in ("/","/ru/","/work/","/work/urban-morphology/") else "2026-12-27" if path in ("/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

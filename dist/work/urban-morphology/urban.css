@@ -282,3 +282,46 @@
  #um .um-actions{justify-content:space-between}
  #um .um-head{margin-bottom:.65rem}
 }
+
+/* The site survey and the proposal share a single drawing frame. */
+#um .site-desk{min-width:0}
+#um .map-sheet .harbour{display:block;width:100%;height:auto}
+#um .map-sheet[data-mode=proposal] .as-mapped,#um .map-sheet[data-mode=mapped] .site-proposal{display:none}
+#um .map-tabs{display:flex;gap:3px;margin-bottom:.75rem}
+#um .map-tabs button{font-size:var(--fine);background:#242423;padding:.55rem 1.15em;color:#e3e3da}
+#um .map-tabs button[aria-pressed=true]{color:#111;background:var(--paper)}
+#um .map-sheet figcaption,#um .quay-credit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.22rem 1rem;color:#aeaea8;font-size:clamp(.76rem,.97vw,1.14rem)}
+#um .quay-credit{grid-column:1/-1;margin-top:calc(.9rem - var(--g))}
+#um .map-sheet a:hover,#um .quay-credit a:hover,#um .site-download:hover{color:var(--paper);text-decoration:underline;text-underline-offset:.2em}
+#um .site-download{display:inline-flex;color:var(--orange);font-size:var(--fine);align-items:center;min-height:42px}
+#um .orbit-nav .context{font:.86rem Manrope,sans-serif;width:auto;padding:0 .8rem;border-left:1px solid #fff4}
+#um .orbit-nav .context[aria-pressed=true]{background:#efe8d8;color:#27221f}
+#um .orbit-nav .context[aria-pressed=false]{background:transparent;color:inherit}
+#um .orbit-nav .context[aria-pressed=false]:hover{color:var(--orange)}
+#um .site-view,#um .um-case{scroll-margin-top:1rem}
+@media(max-width:1030px){#um .quay-credit{margin-top:-.72rem}}
+@media(max-width:790px){
+ #um .quay-credit{margin-top:0}
+ #um .site-text .um-minor{margin-bottom:.32em!important}
+ #um .site-view{gap:.82rem}
+ #um .map-tabs button{flex:1;white-space:nowrap;padding:.45rem .32rem}
+ #um .orbit-nav .context{padding:0 .55rem;font-size:.8rem}
+}
+@media(max-width:560px){
+ #um .um-actions{gap:.18rem .35rem}
+ #um .um-head .um-actions .um-shortcut{font-size:clamp(.74rem,3.55vw,.87rem)}
+}
+
+@media(max-width:480px){
+ #um .harbour text{font-size:13px}
+ #um .harbour g[transform] text{font-size:9px}
+}
+@media(max-width:355px){#um .um-head .um-note{font-size:.73rem}}
+@media(min-width:791px){
+ #um .um-files{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}
+ #um .um-files a:nth-child(n+3){border-top:none}
+}
+@media(min-width:791px) and (max-width:980px){
+ #um .um-head .um-actions{gap:.15rem .65rem}
+ #um .um-head .um-actions .um-shortcut{font-size:.77rem}
+}

@@ -2,49 +2,121 @@
 from pathlib import Path
 import json
 
-def plan(data, i):
-    wings=data['wings']
+def line(points):
+    return 'M'+'L'.join(f'{x:g} {-y:g}' for x,y in points)
+
+
+def poly(rings):
+    return ''.join(line(r)+'Z' for r in rings)
+
+
+def blocks_path(wings, names):
+    return ''.join(f'M{x} {-y}H{X}V{-Y}H{x}Z' for name in names
+                   for x,y,X,Y,_ in wings[name])
+
+
+def compass(site,x,y,size,ink):
+    return f'''<g transform="translate({x} {y}) scale({size})" fill="{ink}">
+      <path d="M0 -10 L3 6 0 4 -3 6Z" transform="rotate({site['angle']})"/>
+      <text x="0" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="7">N</text>
+      </g>'''
+
+
+def harbour_map(site):
+    # Both states use the same local metres as Rhino. The original aerial is a
+    # separate study because its context predates this map.
+    out=['''<svg class="harbour" xmlns="http://www.w3.org/2000/svg" viewBox="-268 -264 536 402"
+      role="img" aria-label="Former Lenexpo grounds opposite Opochininsky Garden. Hall 3 stands beside the proposal. North points to the upper left." font-family="Manrope,Arial,sans-serif">
+      <defs><pattern id="harbour-wave" width="6" height="3" patternUnits="userSpaceOnUse"><path d="M0 1H6" stroke="#fcf9eb" opacity=".55" stroke-width=".34"/></pattern></defs>
+      <rect x="-268" y="-264" width="536" height="402" fill="#ece9e1"/>''']
+    for rings in site['green']:
+        out.append(f'<path d="{poly(rings)}" fill="#cdd2bb" fill-rule="evenodd"/>')
+    for w,path in sorted(site['roads'],reverse=True):
+        color='#fffdf7' if w<3 else '#fffef9'
+        out.append(f'<path d="{line(path)}" stroke="{color}" fill="none" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    out.append(f'''<path d="{poly(site['water'])}" fill="#9fbcc0"/>
+    <path d="{poly(site['water'])}" fill="url(#harbour-wave)"/>
+    <path d="{''.join(line(e) for e in site['quay'])}" fill="none" stroke="#64858b" stroke-width="1.1"/>''')
+    for rings in site['piers']:
+        out.append(f'<path d="{poly(rings)}" fill="#e1dace" stroke="#83837d" stroke-width=".5"/>')
+    for remove in (False,True):
+        d=''.join(poly(rings) for h,rings,r in site['buildings'] if r==remove)
+        attr=' class="as-mapped"' if remove else ''
+        out.append(f'''<g{attr}><path d="{d}" transform="translate(2.4 -3.2)" fill="#6a675c" opacity=".16"/>
+        <path d="{d}" fill="{'#99958a' if remove else '#b3afa5'}" stroke="#78766d" stroke-width=".52" fill-rule="evenodd"/></g>''')
+    out.append(f'''<path d="{line(site['plot'])}Z" fill="#fffdf4" fill-opacity=".26" stroke="#86654c" stroke-dasharray="3 2" stroke-width=".95"/>
+    <g class="as-mapped" fill="#fff" font-size="11" text-anchor="middle">
+      <text x="-23" y="2">2</text><text x="52" y="4">1</text>
+    </g>
+    <g class="site-proposal">
+    <path d="M-51 0H82" stroke="#fffef9" stroke-width="7"/>
+    <path d="{line(site['route'])}" stroke="#fffdf5" stroke-width="9"/>
+    <path d="{line(site['route'])}" stroke="#b9522c" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <circle cx="0" cy="-86" r="2.65" fill="#b9522c"/>
+    <path d="M-13 80h26v5h-26z" fill="#f3ede0" stroke="#765c48" stroke-width=".7"/>''')
+    for width,m in site['wings'].items():
+        attr=' hidden=""' if width!='18' else ''
+        out.append(f'''<g data-width="{width}"{attr}>
+          <path d="{blocks_path(m,'ABCD')}" transform="translate(4 -5)" fill="#453e31" opacity=".2"/>
+          <path d="{blocks_path(m,'ACD')}" fill="#363937" stroke="#373936" stroke-width=".45"/>
+          <path d="{blocks_path(m,'B')}" fill="#cc6a41" stroke="#944725" stroke-width=".45"/>
+          <text x="{m["B"][0][2]-28}" y="45" fill="white" text-anchor="middle" font-size="10">B</text></g>''')
+    out.append(f'''<g text-anchor="middle" font-size="10" fill="white">
+        <text x="-43" y="-43.3">A</text><text x="43" y="-43.3">C</text>
+        <text x="28" y="17.5">D</text></g></g>
+    <g fill="#313b36" font-size="11.6" text-anchor="middle" style="paint-order:stroke" stroke="#ece9e1" stroke-width="2.5" stroke-linejoin="round">
+      <text x="4" y="-171" stroke="#d3d8c6">Opochininsky Garden</text>
+      <text x="0" y="-99" letter-spacing="1.25">Nalichnaya St</text>
+      <text x="-99" y="-2" stroke="#b3afa5">Hall 3</text>
+      <text x="206" y="103" font-size="11" stroke="#b3afa5" transform="rotate(-43 206 103)">Sea Terminal</text>
+    </g>
+    <g fill="#234149" font-size="9.4"><text x="-81" y="117" letter-spacing="1.3">HARBOUR</text></g>
+    <g fill="#242922" font-size="8.5" transform="translate(-248 -240)">
+      <rect x="-6" y="-12" width="124" height="22" fill="#faf8ef" fill-opacity=".94"/>
+      <path d="M0 0h100M0 -3v6m50-6v6m50-6v6" stroke="#292b26" fill="none" stroke-width=".8"/>
+      <text x="0" y="-4">0</text><text x="45" y="-4">50</text><text x="87" y="-4">100 m</text>
+    </g><circle cx="237" cy="-232" r="21" fill="#faf8ef" opacity=".95"/>
+    {compass(site,237,-235,1.3,'#222823')}
+    </svg>''')
+    return ''.join(out)
+
+
+def plan(site, width):
+    wings=site['wings'][str(width)]
     b=wings['B'][0][2]
     d=wings['D'][0][0]
-    distance=5-wings['B'][0][1]
-    out=[f'''<svg class="um-map" xmlns="http://www.w3.org/2000/svg" viewBox="-98 -69 196 161" role="img" aria-label="Plan with north at the top. The sightline from S1 passes between B and D through a {d-b} metre opening.">
-    <defs>
-      <pattern id="water{i}" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#7195a1" stroke-width=".58"/></pattern>
-      <pattern id="edge{i}" width="2.2" height="2.2" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse"><path d="M0 0V2.2" stroke="#66635e" stroke-width=".43"/></pattern>
-    </defs>
-    <path d="M-98 66H98V92H-98Z" fill="url(#water{i})"/>
-    <path d="M-98 66H98" fill="none" stroke="#aac4ca" stroke-width=".8"/>
-    <path fill="#292b2a" d="M-82 -60H82V60H-82Z"/>
-    <g fill="none" stroke="#656767" stroke-width=".42">
-      <path d="M-98 -4H98M-98 4H98M-86 -68V-4M-86 4V60M86 -68V-4M86 4V60M-98 50H98M-98 60H98"/>
-      <path d="M-82 -60H82V60H-82Z" stroke="#a19d93" stroke-dasharray="2 1.8"/>
-      <path d="M-98 0H98M0 -68V66" stroke-dasharray="3 2"/>
-    </g>
-    <path fill="url(#edge{i})" d="M-98 -55H-91V-9H-98ZM91 -55H98V-9H91ZM-98 9H-91V46H-98ZM91 9H98V46H91Z"/>
-    <path d="M-31 66h2v11h-2z M21 66h2v11h-2z M-36 76h15v3h-15z M16 76h15v3h-15z M-14 66h26v5h-26z" fill="#bbbaaf" stroke="#171817" stroke-width=".55"/>''']
-    for x,y in [(-43,-25),(-39,21),(43,-25),(39,35)]:
-        out.append(f'<path d="M{x-12} {y-9}h24v18h-24z" fill="#363b36" stroke="#555854" stroke-width=".48"/>')
-        for s in (-8,0,8):
-            for t in (-5.4,0,5.4):
-                out.append(f'<circle cx="{x+s}" cy="{y+t}" r="2" fill="#626b5b" stroke="#292b2a" stroke-width=".36"/>')
-    for x in range(-78,79,6):
-        if abs(x)>=15:out.append(f'<circle cx="{x}" cy="55" r="1.85" fill="#888d75"/>')
-    for key,parts in wings.items():
-        for j,(x,y,X,Y,n) in enumerate(parts):
-            w,h=X-x,Y-y
-            fill=('#ed996c' if key=='B' else ('#e1dfd4' if n>=7 else '#bdbeb7'))
-            out.append(f'<rect x="{x}" y="{-Y}" width="{w}" height="{h}" fill="{fill}" stroke="#161616" stroke-width=".36"/>')
-            if not j:out.append(f'<text x="{(x+X)/2}" y="{-(y+Y)/2+3.1}" text-anchor="middle" fill="#141414" font-size="8.6" font-family="Arial,sans-serif">{key}</text>')
-    out.append(f'''<path d="M0 -5L{b*71/distance:.3f} 66H{d*71/distance:.3f}Z" fill="#9adcf0" fill-opacity=".29" stroke="#b3dcea" stroke-width=".75"/>
+    # Nearby retained structures in the local diagram frame.
+    streets=''.join(line(points) for width_m,points in site['roads'] if width_m>=4 and
+        any(abs(x)<125 and abs(y)<80 for x,y in points))
+    context=''.join(poly(rings) for h,rings,removed in site['buildings'] if not removed
+        and any(abs(x)<109 and abs(y)<100 for x,y in rings[0]))
+    out=[f'''<svg class="um-map" xmlns="http://www.w3.org/2000/svg" viewBox="-108 -78 216 181" role="img" aria-label="Block B sits {site['clearance'][str(width)]} metres from Hall 3. S1 looks through a {d-b} metre opening towards the harbour.">
+    <defs><pattern id="water{width}" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#7195a1" stroke-width=".58"/></pattern></defs>
+    <path d="{poly(site['water'])}" fill="url(#water{width})"/>
+    <path d="{''.join(line(s) for s in site['quay'])}" fill="none" stroke="#aac4ca" stroke-width=".8"/>
+    <path fill="#292b2a" d="{line(site['plot'])}Z" stroke="#87877c" stroke-width=".55" stroke-dasharray="2 2"/>
+    <path d="{context}" fill="#474743" stroke="#95948a" stroke-width=".5"/>
+    <text x="-101" y="-4" fill="#e1e1dc" font-family="Arial,sans-serif" font-size="7.5">Hall 3</text>
+    <path stroke="#5b5c57" stroke-width="5.2" fill="none" d="{streets}M-52 0H82"/>
+    <path d="M0 -78V80" stroke="#9c9b8e" stroke-width=".6" stroke-dasharray="2 1.8"/>
+    <path d="M-13 80h26v5h-26Z" fill="#c6c3b9" stroke="#232521" stroke-width=".6"/>''']
+    for name in 'ACDB':
+        fill='#ed996c' if name=='B' else '#d3d2c9'
+        out.append(f'<path d="{blocks_path(wings,name)}" fill="{fill}" stroke="#232323" stroke-width=".34"/>')
+        x,y,X,Y,n=wings[name][0]
+        out.append(f'<text x="{(x+X)/2}" y="{-(y+Y)/2+3.1}" text-anchor="middle" fill="#141414" font-size="8.6" font-family="Arial,sans-serif">{name}</text>')
+    out.append(f'''<path d="M0 -5L{b*85/53:.2f} 80H{d*85/53:.2f}Z" fill="#9adcf0" fill-opacity=".29" stroke="#b3dcea" stroke-width=".75"/>
     <circle cx="0" cy="-5" r="2" stroke="#242424" stroke-width=".6" fill="#e1f3fc"/>
     <text x="0" y="-11" fill="#d2e8ee" font-family="Arial,sans-serif" font-size="7" text-anchor="middle">S1</text>
     <path d="M{b} 49v9M{d} 49v9 M{b} 54H{d}" stroke="#fafafa" stroke-width=".7" fill="none"/>
-    <path d="M-77 -54v11m-2 -8 2 -4 2 4 M46 85h30m-30 -2v4m15 -4v4m15 -4v4" fill="none" stroke="#eee" stroke-width=".72"/>
-    <g fill="#e9e9e3" font-family="Arial,sans-serif" font-size="5.6"><text x="-79" y="-36">N</text><text x="79" y="87">30 m</text></g></svg>''')
+    <path d="M53 94h30m-30 -2v4m15 -4v4m15 -4v4" fill="none" stroke="#eee" stroke-width=".72"/>
+    {compass(site,96,-45,.94,'#eee')}
+    <text fill="#eee" font-family="Arial,sans-serif" font-size="6.8" x="85" y="96">30 m</text></svg>''')
     return ''.join(out)
 
+
 def overlay(data):
-    # S1 is 5 m north of the origin, at z = 1.65. 36 mm sensor and 27 mm lens.
+    # S1 is 5 m inland from the origin, at z = 1.65. 36 mm sensor and 27 mm lens.
     widths = data['wings']
     def p(x,y,z):
         f=1536*27/36/(5-y)
@@ -77,6 +149,10 @@ def project_page(base):
     path=base/'studies'/'urban-morphology'
     plans=json.loads((path/'geometry/passages.json').read_text())
     records=json.loads((path/'records/daylight.json').read_text())
+    site=json.loads((path/'geometry/harbour.json').read_text())
+    src=src.replace('[[harbour]]',harbour_map(site))
+    lon,lat=site['origin']
+    src=src.replace('[[location]]',f'https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=17/{lat}/{lon}')
     frames, buttons, maps, angles, margins = [], [], [], [], []
     for i, (pl,run) in enumerate(zip(plans,records,strict=True)):
         w=pl['passage_at_quay_m']
@@ -88,21 +164,23 @@ def project_page(base):
         file='/images/urban.webp' if active else f'street-{w}.webp'
         priority='high' if active else 'low'
         frames.append(f'''<figure {attr}>
-          <img src="{file}" width="1536" height="1024" fetchpriority="{priority}" alt="A {w} m passage between the stone and brick facades, looking south to the river.">
+          <img src="{file}" width="1536" height="1024" fetchpriority="{priority}" alt="A {w} m passage between the stone and brick facades, looking towards the harbour in the initial study.">
           <img src="street-model-{w}.webp" class="um-model" width="1152" height="768" alt="Blender massing at {w} m, seen from S1." fetchpriority="low" loading="lazy">
           {overlay(pl)}
         </figure>''')
         buttons.append(f'<button type="button" data-setting="{w}" aria-label="{w} metres" aria-pressed="{str(active).lower()}">{w}<span> m</span></button>')
-        maps.append(f'<div {attr}>{plan(pl,i)}</div>')
+        maps.append(f'<div {attr}>{plan(site,w)}</div>')
         angles.append(f'<span {attr}>{rec["horizontal_angle_deg"]:.1f}°</span>')
-        margins.append(f'<span {attr}>{rec["west_margin_m"]} m</span>')
+        margins.append(f'<span {attr}>{site["clearance"][str(w)]:.1f} m</span>')
     assert len(frames)==7
     for tag,items in [('views',frames),('buttons',buttons),('plans',maps),('angles',angles),('margins',margins)]:
         src=src.replace('[['+tag+']]',''.join(items))
     src=src.replace('[[protected]]',format(records[3]['measurements']['protected'],','))
-    # Pass the same twelve wings used by the plans to the in-browser study.
-    wings = {p['passage_at_quay_m']: p['wings'] for p in plans}
-    top = max(w[-1] for group in plans[0]['wings'].values() for w in group)
-    geometry = dict(wings=wings, area=plans[0]['plot_m2'], rise=plans[0]['max_height_m']/top)
+    # The original view tests and fitted model share the two measured corners.
+    for p in plans:
+        parts=site['wings'][str(p['passage_at_quay_m'])]
+        assert all(parts[k][0]==p['wings'][k][0] for k in ('B','D'))
+        assert sum((X-x)*(Y-y)*n for x,y,X,Y,n in sum(parts.values(),[]))==site['baseFloorArea']
+    site['rise']=plans[0]['max_height_m']/max(v[-1] for v in sum(plans[0]['wings'].values(),[]))
     assert '[[' not in src.replace('[[geometry]]', '')
-    return src.replace('[[geometry]]', json.dumps(geometry, separators=(',', ':')))
+    return src.replace('[[geometry]]', json.dumps(site, separators=(',', ':')))

@@ -2,9 +2,23 @@
 
 [Interactive case study](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/) · [Illustrated PDF](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay.pdf) · [Workflow kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Workflows.zip) · [Rhino kit](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Rhino.zip)
 
-West Quay is a fictional four-block neighbourhood. Its waterfront opening widens from 12 m to 18 m when block B shifts six metres west. The indicative floor area stays at 40,006 m². Can a generative image reflect that move without changing the other blocks?
+West Quay tests a walk to the harbour on Vasilyevsky Island, Saint Petersburg. The site drawing, interactive 3D model, film and PDF use the mapped shoreline opposite Opochininsky Garden. The earlier ComfyUI series isolates one question. Can a generative image reflect a wider passage without changing the other blocks?
 
 This independent portfolio study was developed with AI assistance using Codex, Blender, rhino3dm and ComfyUI. It is uncommissioned. The full source directory here includes Blender scenes, original outputs and records. The smaller website kits are subsets.
+
+## Former Lenexpo grounds · December 2026
+
+[Compare the map and proposal](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/#plan) · [Rhino and GeoJSON, 15 m](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Site.zip)
+
+The 640 × 640 m extract includes 65 mapped building outlines, local streets, paths, greenery and the quay. The alternative replaces halls 1 and 2 and their link. Hall 3 stays. The study boundary is a design choice and carries no cadastral or legal status. Mapped features may differ from current conditions on site.
+
+Shorter wings on A and B make room for Hall 3. D steps back from the diagonal footpath. The 15 m opening leaves 10 m between B and the hall. The model estimates 35,050 m² of gross floor area on 16,895.5 m² of land at the initial heights. One storey across the three wings of B changes that estimate by 1,316 m². Heights of the surrounding buildings come from six height tags and 48 storey counts at 3.2 m per storey. The other eleven buildings use a one-storey proxy.
+
+[harbour.json](geometry/harbour.json) stores local coordinates, the north angle and seven schemes for offline builds. Run python render.py in the repository root to regenerate the page. To update the base geometry, save the [OSM map extract](https://api.openstreetmap.org/api/0.6/map.json?bbox=30.220,59.924,30.255,59.934) as map.json outside the repository. Use a separate environment with the dependencies in [harbour.py](geometry/harbour.py). Run python studies/urban-morphology/geometry/harbour.py map.json from the root and review geometry checks before rebuilding. The two fixed shoreline nodes define local X. The script checks retained footprints and path centrelines for intersections and writes the web snapshot and site ZIP.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The adapted spatial database is distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+The sections below describe the initial 40,006 m² test model. The seven camera tests retain their original image inputs, masks and records. S1 and the two quay corners used for the view angle have the same local coordinates in the fitted model.
 
 ## Daylight comparison · 12 to 18 m
 
@@ -86,7 +100,7 @@ Run `python tools/test_mcp.py passage 15` to queue a measured street edit. Run `
 - The editable region is the union of the two projected block silhouettes at output resolution. Expand by 12 pixels, blur with a radius of 7 and sigma 3, then clip alpha below 1%. In the exported mask, a black pixel must have the same RGB bytes in the original and the composite. See records/audit.json. Install Pillow and NumPy and run `python tools/audit.py` in the full source directory or `python tools/audit.py runs/YOUR_PAIR_FOLDER` after running a new pair.
 - This test concerns the final composite. The diffusion image may invent facade details, planting, storeys and street furniture. Use the model for dimensions. FLUX.2 is a separate reference-conditioned edit using four Euler steps. The model family and sampler both change. Expect some variation across runtimes and hardware.
 
-## Geometry and rendering
+## Original geometry and rendering
 
 geometry/blocks.py defines twelve wings in metres. The area estimate sums the footprint of each wing multiplied by its storey count. Site area is 19,680 m². The estimate excludes facade details and rooftop equipment. No statutory floor area, construction or code compliance is implied. The 3DM files contain closed Breps for massing. Blender adds architectural detail, the public realm, context and lighting. The camera and depth mapping are fixed across both cases. Depth and mask passes use simplified geometry.
 

@@ -8,7 +8,7 @@ I use drawings and 3D surveys to build parametric models in Rhino and Grasshoppe
 
 ## Selected work
 
-- [Urban Morphology](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/) — seven widths for a passage to the Neva. [Custom ComfyUI node](studies/urban-morphology/custom_nodes/west_quay.py) · [Reproduce the comparison](studies/urban-morphology/DAYLIGHT.md) · [Models and run records](studies/urban-morphology/)
+- [Urban Morphology](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/) — a passage to the harbour on Vasilyevsky Island. [OSM site plan](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/#plan) · [Rhino and GeoJSON](dist/work/urban-morphology/West_Quay_Site.zip) · [Custom ComfyUI node](studies/urban-morphology/custom_nodes/west_quay.py) · [Reproduce the comparison](studies/urban-morphology/DAYLIGHT.md) · [Models and run records](studies/urban-morphology/)
 - [Nalichnik](https://goykalov.github.io/goikalov-architecture/work/nalichnik/) — depth conditioning and additive fabrication, with V. Pivaev
 - [Garnet Bracelet](https://goykalov.github.io/goikalov-architecture/work/garnet/) — a double-height interior, with Kirill Zakhlebaev
 - [Northern Hemiun](https://goykalov.github.io/goikalov-architecture/work/hemiun/) — an anamorphic installation on permafrost

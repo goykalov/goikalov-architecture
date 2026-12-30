@@ -1,4 +1,4 @@
-// Orthographic model. World coordinates are metres east, north and up.
+// Orthographic model. Local x follows the quay, y runs inland and z is up. Units are metres.
 // The same set of rectangles drives the elevations, the plan and the area schedule.
 const radians = Math.PI / 180;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -29,6 +29,14 @@ export function mount(page) {
   const steps = [...page.querySelectorAll('[data-floor]')];
   let extra = 0, angle = 20, tilt = 42, study, drag, frame;
   const trees = makeTrees();
+  const context = get('.context');
+  let wide = false;
+  function setContext(on) {
+    wide=on;
+    context.setAttribute('aria-pressed',String(on));
+    orbit(on ? 4 : 20,on ? 55 : 42);
+  }
+  context.addEventListener('click',()=>setContext(!wide));
 
   function paint() {
     frame = 0;
@@ -39,7 +47,7 @@ export function mount(page) {
       canvas.width = w;
       canvas.height = h;
     }
-    draw(ctx, study.blocks, angle * radians, tilt * radians, trees, px);
+    draw(ctx, study.blocks, angle * radians, tilt * radians, trees, px, geometry, wide);
   }
   function queue() {
     if (!frame && !scene.hidden) frame = requestAnimationFrame(paint);
@@ -61,7 +69,7 @@ export function mount(page) {
   }
   function orbit(yaw, pitch) {
     angle = yaw % 360;
-    tilt = clamp(pitch, 23, 80);
+    tilt = clamp(pitch, wide ? 43 : 23, 80);
     queue();
   }
   for (const b of steps) b.addEventListener('click', () => {
@@ -73,7 +81,7 @@ export function mount(page) {
   }
   scene.querySelector('.reset').addEventListener('click', () => {
     extra = 0;
-    orbit(20, 42);
+    setContext(false);
     get('[data-setting="18"]').click();
   });
   canvas.addEventListener('pointerdown', e => {
@@ -89,7 +97,7 @@ export function mount(page) {
   canvas.addEventListener('lostpointercapture', () => {drag = null;});
   canvas.addEventListener('keydown', e => {
     const move = {ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];
-    if (e.key === 'Home') orbit(20,42);
+    if (e.key === 'Home') setContext(false);
     else if (move) orbit(angle + move[0], tilt + move[1]);
     else return;
     e.preventDefault();
@@ -103,6 +111,7 @@ export function mount(page) {
 function random(seed) {
   return () => (seed = seed * 16807 % 2147483647) / 2147483647;
 }
+const gardens=[[-43,25,11],[-39,-21,9],[43,25,11],[28,-34,6]];
 function makeTrees() {
   const rand = random(7707), list = [];
   function tree(x,y) {
@@ -110,20 +119,23 @@ function makeTrees() {
     list.push({x:x + rand() * .64 - .32, y:y + rand() * .64 - .32,
       z:radius * 1.85 + rand(), radius, seed:Math.floor(rand()*10000)+1});
   }
-  for (const [x, y] of [[-43,25],[-39,-21],[43,25],[39,-35]])
-    for (const dx of [-8,0,8]) for (const dy of [-5.4,0,5.4]) tree(x+dx,y+dy);
-  for (let x=-78;x<=78;x+=6) if (Math.abs(x)>=15) tree(x,-55);
-  for (const x of [-79,79]) for (let y=-43;y<=55;y+=8) if (Math.abs(y)>5) tree(x,y);
+  for (const [x,y,half] of gardens)
+    for (const dx of (half<8?[-3,3]:[3-half,0,half-3])) for (const dy of [-5.4,0,5.4]) tree(x+dx,y+dy);
+  for (let x=-83;x<=28;x+=6) if (Math.abs(x)>=15) tree(x,-72);
+  for (const y of [-45,-37,-29,36,44,52]) tree(-79,y);
+  for (let y=6;y<56;y+=8) tree(79,y);
   return list;
 }
 
-function draw(g, blocks, yaw, pitch, trees, px) {
+function draw(g, blocks, yaw, pitch, trees, px, site, wide=false) {
   const w = g.canvas.width, h = g.canvas.height;
   const c = Math.cos(yaw), s = Math.sin(yaw);
   const u = Math.sin(pitch), v = Math.cos(pitch);
   const cx = Math.abs(c), sx = Math.abs(s);
-  const k = Math.min(w/(164*cx + 130*sx + 23), h/((164*sx + 130*cx)*u + 32*v + 21));
-  const originX = w/2 + 5*s*k, originY = h/2 + (9*v-5*c*u)*k;
+  const near = Math.min(w/(164*cx + 146*sx + 46), h/((164*sx + 146*cx)*u + 34*v + 20));
+  const k = wide ? Math.max(w/510,(w*cx+h*sx/u)/640,(w*sx+h*cx/u)/548) : near;
+  const centre = wide ? 45 : -10;
+  const originX = w/2 - centre*s*k, originY = h/2 + ((wide ? 3 : 9)*v+centre*c*u)*k;
   const screen = (x,y,z=0) => [originX + (x*c+y*s)*k, originY + ((x*s-y*c)*u-z*v)*k];
   const ground = (z=0) => g.setTransform(c*k,s*u*k,s*k,-c*u*k,originX,originY-z*v*k);
   const ink = '#514f47';
@@ -143,45 +155,92 @@ function draw(g, blocks, yaw, pitch, trees, px) {
     g.fillStyle=color;
     g.beginPath(); g.arc(x,y,r,0,2*Math.PI); g.fill();
   }
+  // Context from the same clipped OSM extract as the plan and Rhino site model.
+  function path(points) {
+    g.moveTo(...points[0]);
+    for (let j=1;j<points.length;j++) g.lineTo(...points[j]);
+  }
+  function fill(rings,color,stroke,width=.16) {
+    g.beginPath();
+    for(const ring of rings) path(ring);
+    g.fillStyle=color; g.fill('evenodd');
+    if(stroke) {g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
+  }
+  function road(points,width,color) {
+    g.beginPath();path(points);g.strokeStyle=color;g.lineWidth=width;g.stroke();
+  }
   ground();
-  rect(-450,-450,900,900,'#e9e6de');
-  // The Neva, promenade, granite steps and timber landings.
-  rect(-420,-370,840,304,'#90a6a8');
+  rect(-600,-600,1200,1200,'#e9e6de');
+  for(const area of site.green) fill(area,'#c7cdbc');
+  g.save();
+  g.lineJoin='round';g.lineCap='round';
+  for(const [width,points] of site.roads) {
+    if(width>3) road(points,width+1.5,'#fbf8ee');
+    road(points,width,width>3?'#c9c8c0':'#faf7ed');
+  }
+  g.restore();
+  fill(site.water,'#94adb2');
+  g.save();
+  g.clip('evenodd');
   const wave = random(43);
   g.lineWidth=.11; g.strokeStyle='#e7e8dfab'; g.beginPath();
-  for(let y=-66.6;y>-232;y-=.8) {
-    for(let x=-218;x<220;x+=6+wave()*9) {
+  const spacing=wide?2.45:.9;
+  for(let y=-74;y>-320;y-=spacing) {
+    for(let x=-320;x<164;x+=6+wave()*9) {
       const b=y+wave()*.3;
       g.moveTo(x,b); g.lineTo(x+2+wave()*7,b);
     }
   }
-  g.stroke();
-  rect(-220,-67.3,440,1.3,'#566766');
-  rect(-220,-66,440,16,'#f1ede4');
-  for(let x=-186;x<186;x+=2) line(x,-66,x,-50,'#c7c3bb',.075);
-  for(let y=-66;y<=-50;y+=2) line(-186,y,186,y,'#c0beb8',.08);
-  for(const x of [-30,22]) {
-    rect(x-.5,-78,3,12,'#63777a'); rect(x-5,-80,15,3.8,'#63777a');
-    rect(x-1.5,-77,3,11,'#e9e2d4'); rect(x-6,-79,15,3,'#c0a184');
-    for(let j=0;j<15;j+=.65) line(x-6+j,-79,x-6+j,-76,'#826952',.11);
-    for(const d of [-5,8]) dot(x+d,-78,.4,ink);
+  g.stroke();g.restore();
+  for(const quay of site.quay) road(quay,1.35,'#597578');
+  for(const pier of site.piers) fill(pier,'#dfdcd0','#766d5d');
+  // Keep the existing service lane and give the promenade its own crossing.
+  fill([site.plot],'#f4f0e6');
+  rect(-89,-79.4,119,12,'#f1ede4');
+  for(let x=-88;x<=30;x+=2) line(x,-79.4,x,-67.4,'#c7c3bb',.075);
+  for(let y=-79.4;y<=-67;y+=2) line(-89,y,30,y,'#c0beb8',.08);
+  rect(-13,-85,26,5.7,'#e8e4d8');
+  for(let i=0;i<6;i++) line(-13,-85+i,13,-85+i,'#867e70',.21);
+  rect(-52,-3.7,134,7.4,'#cac9c1');
+  for(let x=-50;x<81;x+=6) rect(x,-.08,3,.16,'#fffdf3');
+  road(site.route,9,'#ede3ce');
+  for(let i=-4;i<=4;i+=2) line(i,-79.4,i,86,'#b4a991',.09);
+  for(const x of [-7,7]) for(let y=-3;y<3.6;y+=1.1) rect(x-1.5,y,3,.5,'#fffdf3');
+  for(const y of [-61,0,63]) for(let x=-4;x<4;x+=1.15) rect(x,y-2.25,.5,4.5,'#fffcf5');
+  for(const [x,y,half] of gardens) {
+    rect(x-half,y-9,half*2,18,'#c2c7af');
+    edge(x-half+2,y-6,half*2-4,12,'#e2dfd2',1.55);
   }
-  rect(-14,-72,26,6,'#e8e4d8');
-  for(let i=0;i<6;i++) line(-14,-72+i,12,-72+i,'#867e70',.21);
-  // Footways and roads are schematic, as in the Blender model.
-  for(const x of [-88.5,88.5]) rect(x-4.8,-50,9.6,260,'#cac9c1');
-  for(const y of [0,62]) {
-    rect(-220,y-3.7,440,7.4,'#cac9c1');
-    for(let x=-204;x<=204;x+=6) rect(x,y-.08,3,.16,'#fffdf3');
-  }
-  for(const x of [-8,8]) for(let y=-3;y<3.6;y+=1.1) rect(x-1.5,y,3,.5,'#fffdf3');
-  for(const [x,y] of [[-43,25],[-39,-21],[43,25],[39,-35]]) {
-    rect(x-12,y-9,24,18,'#c2c7af');
-    edge(x-9,y-6,18,12,'#e2dfd2',1.55);
-  }
-  for(const t of trees) if(t.y < -50) rect(t.x-2.25,-57,4.5,4,'#c1c6b1');
-  g.setLineDash([1.25,1.2]);edge(-82,-60,164,120,'#807864',.22);g.setLineDash([]);
+  for(const t of trees) if(t.y < -50) rect(t.x-2.25,t.y-2,4.5,4,'#c1c6b1');
+  g.setLineDash([1.25,1.2]);road(site.plot,.26,'#807864');g.setLineDash([]);
 
+  // Depth-sort the retained mapped buildings around the four detailed courts.
+  const context=[];
+  for(const [height,rings,replaced] of site.buildings) {
+    if (replaced) continue;
+    const ring=rings[0];
+    const x=ring.reduce((a,p)=>a+p[0],0)/ring.length;
+    const y=ring.reduce((a,p)=>a+p[1],0)/ring.length;
+    if(!wide && Math.hypot(x,y)>246) continue;
+    const depth=x*s-y*c;
+    context.push({rings,height,depth});
+    g.save();g.translate(height*.62,height*.41);
+    fill(rings,'#504f4928');g.restore();
+  }
+  context.sort((a,b)=>a.depth-b.depth);
+  function city({height,rings}) {
+    g.setTransform(1,0,0,1,0,0);
+    for(const ring of rings) for(let j=1;j<ring.length;j++){
+      const [x,y]=ring[j-1], [X,Y]=ring[j];
+      // The exterior runs counterclockwise, holes clockwise.
+      if ((Y-y)*s+(X-x)*c <= 0) continue;
+      const tone=(X-x)*.41-(Y-y)*.62;
+      fill([[screen(x,y),screen(X,Y),screen(X,Y,height),screen(x,y,height),screen(x,y)]],
+           tone>0?'#cbc7bd':'#b8b4ad','#948e85',.11*k);
+    }
+    ground(height);
+    fill(rings,'#e1ded5','#878379',.24);
+  }
   // A single shadow silhouette per building keeps the three wings joined.
   const buildings=Object.values(blocks).flat();
   g.beginPath();
@@ -198,9 +257,9 @@ function draw(g, blocks, yaw, pitch, trees, px) {
     dot(t.x+t.z*.62,t.y+t.z*.41,t.radius*1.1,'#64655345');
     line(t.x,t.y,t.x+t.z*.62,t.y+t.z*.41,'#78755b77',.23);
   }
-  // S1 and the angular opening to the river, clipped by the two quay corners.
+  // S1 and the angular opening to the harbour, clipped by the two quay corners.
   const left=blocks.B[0].X, right=blocks.D[0].x;
-  g.beginPath();g.moveTo(0,5);g.lineTo(left*71/53,-66);g.lineTo(right*71/53,-66);g.closePath();
+  g.beginPath();g.moveTo(0,5);g.lineTo(left*85/53,-80);g.lineTo(right*85/53,-80);g.closePath();
   g.fillStyle='#448da945';g.fill();g.strokeStyle='#497b87';g.lineWidth=.25;g.stroke();
   dot(0,5,1.25,'#fffdf5');dot(0,5,.82,'#36535d');
 
@@ -287,11 +346,13 @@ function draw(g, blocks, yaw, pitch, trees, px) {
   const verge=sign=>trees.filter(t=>t.x*sign>78.5&&t.y>-50).sort(farFirst).forEach(tree);
   const north=()=>{court(s>0?'A':'C');court(s>0?'C':'A');};
   const south=()=>{court(s>0?'B':'D');court(s>0?'D':'B');};
+  for(const b of context) if(b.depth<=0) city(b);
   if(c<0) bank();
   verge(s>0?-1:1);
   if(c>0) {north();south();} else {south();north();}
   verge(s>0?1:-1);
   if(c>=0) bank();
+  for(const b of context) if(b.depth>0) city(b);
 
   g.setTransform(px,0,0,px,0,0);
   const size=clamp(w/px/56,10,14);
@@ -301,16 +362,22 @@ function draw(g, blocks, yaw, pitch, trees, px) {
   g.textAlign='center';g.textBaseline='middle';
   const lw=g.measureText(label).width+14;
   // Keep the dimension off the roofs when the quay is behind a block.
-  const visible = c > .44 || u > .91;
-  const x = visible ? mx/px : 12+lw/2, y = visible ? my/px : h/px-23;
+  const visible = !wide && (c > .44 || u > .91);
+  const x = visible ? mx/px : 9+lw/2, y = visible ? my/px : h/px-25;
+  if (visible && y>h/px-62 && x+lw/2>w/px-242) {
+    g.translate(0,h/px-62-y);
+  }
   rect(x-lw/2,y-11,lw,22,'#202321ed');
   g.fillStyle='#fffcef';g.fillText(label,x,y);
+  g.setTransform(px,0,0,px,0,0);
   // North follows the projected orientation of the plan.
-  const northAngle=Math.atan2(s,c*u);
+  const bearing=yaw+site.angle*radians;
+  const northAngle=Math.atan2(Math.sin(bearing),Math.cos(bearing)*u);
+  dot(24,30,19,'#fffdf0bf');
   g.fillStyle='#35362d';
   g.save();
   g.translate(24,26);g.rotate(northAngle);
   g.beginPath();g.moveTo(0,-12);g.lineTo(4,8);g.lineTo(0,5);g.lineTo(-4,8);g.closePath();
   g.fill();g.restore();
-  g.font='11px Manrope,Arial,sans-serif';g.fillText('N',24,47);
+  g.font='11px Manrope,Arial,sans-serif';g.fillText('N',24,41);
 }

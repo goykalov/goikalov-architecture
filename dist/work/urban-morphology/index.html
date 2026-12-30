@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preload" href="../../fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../../site.css?v=17">
-<link rel="stylesheet" href="../../section-cut.css"><link rel="stylesheet" href="../../work/urban-morphology/urban.css?v=6">
+<link rel="stylesheet" href="../../section-cut.css"><link rel="stylesheet" href="../../work/urban-morphology/urban.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://goykalov.github.io/goikalov-architecture/work/urban-morphology/#page", "url": "https://goykalov.github.io/goikalov-architecture/work/urban-morphology/", "name": "Urban Morphology — West Quay — Grigorii Goykalov", "inLanguage": "en", "description": "A street study inspired by the Neva in Saint Petersburg. Compare seven passage widths in a custom ComfyUI graph and download the Rhino models.", "isPartOf": {"@type": "WebSite", "@id": "https://goykalov.github.io/goikalov-architecture/#website", "name": "Grigorii Goykalov", "alternateName": "Григорий Гойкалов", "url": "https://goykalov.github.io/goikalov-architecture/"}, "author": {"@type": "Person", "@id": "https://goykalov.github.io/goikalov-architecture/#grigorii-goykalov", "name": "Grigorii Goykalov", "givenName": "Grigorii", "familyName": "Goykalov", "alternateName": ["Григорий Гойкалов", "Гойкалов Григорий", "Grigory Goykalov", "Grigoriy Goykalov"], "url": "https://goykalov.github.io/goikalov-architecture/", "image": "https://goykalov.github.io/goikalov-architecture/images/grigorii.webp", "sameAs": ["https://t.me/grisha_goy", "https://www.instagram.com/grishagoikalov/", "https://github.com/goykalov"], "knowsAbout": ["Computational architecture", "Photogrammetry", "Rhino", "Grasshopper", "Python", "ComfyUI", "ControlNet"]}, "mainEntity": {"@type": "CreativeWork", "@id": "https://goykalov.github.io/goikalov-architecture/work/urban-morphology/#project", "name": "Urban Morphology", "url": "https://goykalov.github.io/goikalov-architecture/work/urban-morphology/", "description": "A street study inspired by the Neva in Saint Petersburg. Compare seven passage widths in a custom ComfyUI graph and download the Rhino models.", "image": "https://goykalov.github.io/goikalov-architecture/images/urban.webp", "author": [{"@type": "Person", "@id": "https://goykalov.github.io/goikalov-architecture/#grigorii-goykalov", "name": "Grigorii Goykalov"}], "dateCreated": "2026"}}</script>
 <script defer src="../../site.js?v=17"></script>
 <script defer src="../../section-cut.js"></script>
@@ -42,7 +42,7 @@
       <a href="#files" class="um-shortcut">Open the workflows ↓</a>
     </div>
   </header>
-  <section class="um-case" aria-label="Compare passage widths from one viewpoint" id="street">
+  <section class="um-case" aria-label="Compare passage widths and building heights" id="street">
     <div class="um-picture">
       <div class="um-stage">
         <figure data-width="12" hidden>
@@ -102,21 +102,40 @@
       <rect x="740.21" y="474" width="186" height="78" fill="#0f100fec"/>
       <text x="833.21" y="531" fill="#ffefbc" text-anchor="middle" font-family="Arial,sans-serif" font-size="52">18 m</text></svg>
         </figure>
+        <div class="um-orbit" hidden>
+          <canvas tabindex="0" aria-label="West Quay in 3D. Drag or use the arrow keys to orbit. Press Home to restore the view."></canvas>
+          <div class="orbit-nav" role="group" aria-label="3D camera">
+            <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+            <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+            <button type="button" class="reset" title="Reset the camera, width and height">Reset</button>
+          </div>
+        </div>
+        <script type="application/json" id="quay-geometry">{"wings":{"12":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-64,-48,-6,-34,5],[-64,-34,-50,-7,7],[-20,-34,-6,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]},"13":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-65,-48,-7,-34,5],[-65,-34,-51,-7,7],[-21,-34,-7,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]},"14":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-66,-48,-8,-34,5],[-66,-34,-52,-7,7],[-22,-34,-8,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]},"15":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-67,-48,-9,-34,5],[-67,-34,-53,-7,7],[-23,-34,-9,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]},"16":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-68,-48,-10,-34,5],[-68,-34,-54,-7,7],[-24,-34,-10,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]},"17":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-69,-48,-11,-34,5],[-69,-34,-55,-7,7],[-25,-34,-11,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]},"18":{"A":[[-74,40,-12,54,8],[-74,7,-60,40,6],[-26,14,-12,40,6]],"B":[[-70,-48,-12,-34,5],[-70,-34,-56,-7,7],[-26,-34,-12,-17,4]],"C":[[12,40,74,54,7],[12,7,26,40,6],[59,21,74,40,10]],"D":[[6,-48,20,-7,5],[20,-21,72,-7,6],[58,-48,72,-21,4]]}},"area":19680,"rise":3.4}</script>
       </div>
       <div class="um-toggles">
         <div role="group" aria-label="Passage width" class="um-controls">
           <button type="button" data-setting="12" aria-label="12 metres" aria-pressed="false">12<span> m</span></button><button type="button" data-setting="13" aria-label="13 metres" aria-pressed="false">13<span> m</span></button><button type="button" data-setting="14" aria-label="14 metres" aria-pressed="false">14<span> m</span></button><button type="button" data-setting="15" aria-label="15 metres" aria-pressed="false">15<span> m</span></button><button type="button" data-setting="16" aria-label="16 metres" aria-pressed="false">16<span> m</span></button><button type="button" data-setting="17" aria-label="17 metres" aria-pressed="false">17<span> m</span></button><button type="button" data-setting="18" aria-label="18 metres" aria-pressed="true">18<span> m</span></button>
         </div>
-        <div role="group" aria-label="Street image layers" class="um-controls">
+        <div role="group" aria-label="Study views" class="um-controls">
           <button data-layer="photo" aria-pressed="true">View</button>
           <button data-layer="model" aria-pressed="false">Model</button>
           <button data-layer="trace" aria-pressed="false">Overlay</button>
+          <button type="button" data-layer="orbit" aria-label="3D model" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M2 5.5 10 10 18 5.5 M10 10V19"/></svg>3D</button>
         </div>
       </div>
     </div>
     <div class="um-brief">
-      <h2>From the crossing</h2>
-      <p>How much of the river can you see from here? Move the brick block west, a metre at a time. Watch the gap between B and the west boundary on the plan.</p>
+      <h2 class="street-only">From the crossing</h2>
+      <p class="street-only">How much of the river can you see from here? Move the brick block west, a metre at a time. Watch the gap between B and the west boundary on the plan.</p>
+      <div class="mass-only um-height">
+        <h2>Block B</h2>
+        <div role="group" aria-label="Storeys in block B">
+          <button type="button" data-floor="-1" aria-label="Remove one storey from each wing">−</button>
+          <output id="um-storeys">4–7 storeys</output>
+          <button type="button" data-floor="1" aria-label="Add one storey to each wing">+</button>
+        </div>
+      </div>
+      <p class="mass-only">Drag to rotate. Each step adds or removes one storey across all three brick wings. The street views keep their original heights.</p>
       <figure class="um-plan"><div data-width="12" hidden><svg class="um-map" xmlns="http://www.w3.org/2000/svg" viewBox="-98 -69 196 161" role="img" aria-label="Plan with north at the top. The sightline from S1 passes between B and D through a 12 metre opening.">
     <defs>
       <pattern id="water0" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#7195a1" stroke-width=".58"/></pattern>
@@ -251,10 +270,15 @@
     <path d="M-12 49v9M6 49v9 M-12 54H6" stroke="#fafafa" stroke-width=".7" fill="none"/>
     <path d="M-77 -54v11m-2 -8 2 -4 2 4 M46 85h30m-30 -2v4m15 -4v4m15 -4v4" fill="none" stroke="#eee" stroke-width=".72"/>
     <g fill="#e9e9e3" font-family="Arial,sans-serif" font-size="5.6"><text x="-79" y="-36">N</text><text x="79" y="87">30 m</text></g></svg></div></figure>
-      <div class="um-metrics" aria-live="polite" aria-atomic="true">
+      <div class="um-metrics street-only" aria-live="polite" aria-atomic="true">
         <div class="um-kpi"><span>Passage to the quay</span><strong id="um-dim">18 m</strong></div>
         <div class="um-kpi"><span>View angle from S1</span><span data-width="12" hidden>12.9°</span><span data-width="13" hidden>14.0°</span><span data-width="14" hidden>15.0°</span><span data-width="15" hidden>16.1°</span><span data-width="16" hidden>17.1°</span><span data-width="17" hidden>18.2°</span><span data-width="18">19.2°</span></div>
         <div class="um-kpi"><span>West boundary clearance</span><span data-width="12" hidden>18 m</span><span data-width="13" hidden>17 m</span><span data-width="14" hidden>16 m</span><span data-width="15" hidden>15 m</span><span data-width="16" hidden>14 m</span><span data-width="17" hidden>13 m</span><span data-width="18">12 m</span></div>
+      </div>
+      <div class="um-metrics mass-only" aria-live="polite" aria-atomic="true">
+        <div class="um-kpi"><span>Total floor area (est.)</span><span id="um-area"></span></div>
+        <div class="um-kpi"><span>Floor area ratio</span><span id="um-far"></span></div>
+        <div class="um-kpi"><span>Site coverage</span><span id="um-coverage"></span></div>
       </div>
     </div>
   </section>
@@ -263,7 +287,7 @@
       <p class="um-note">01 &nbsp; / &nbsp; Vasilyevsky Island</p>
       <h2>A landing on the Neva</h2>
       <p>I started with the granite steps on <a class="line-link" href="https://mostotrest-spb.krti.gov.spb.ru/embankments/naberezhnaya-lejtenanta-shmidta" target="_blank" rel="noopener">Lieutenant Schmidt Embankment</a>. I wanted the water to be visible from the far pavement, before you step off the kerb.</p>
-      <p>I drew a test site with four courtyards and a landing. Only block B moves. The footprints and storey counts stay the same, giving an estimated 40,006 m² of floor area.</p>
+      <p>I shifted block B west in one-metre steps. Across all seven street views, the buildings keep the same footprints and storey counts, with an estimated 40,006 m² of floor area.</p>
       <p>I’d take the <a class="line-link" href="#street" id="um-middle">15 m version</a> forward. It opens the view from 12.9° to 16.1° and still leaves 15 m along the west boundary.</p>
       <p class="um-minor">The 164 × 120 m site is hypothetical. The angle runs between the river corners of B and D, 53 m south of S1. Trees and street furniture are excluded.</p>
       <a href="#process" class="um-jump">Inspect the edit ↓</a>
@@ -359,7 +383,7 @@
   </section>
   <nav class="next" aria-label="Project navigation"><a href="../../work/">All projects</a><a class="next-link" href="../../work/nalichnik/"><span>Next project</span>Nalichnik</a></nav>
 </article>
-<script defer src="urban.js?v=6"></script>
+<script defer src="urban.js?v=7"></script>
 
 </main><footer class="wrap" id="contact">
 <div class="contacts"><h2>Contact</h2><a class="address" href="mailto:grisha.goykalov@mail.ru">grisha.goykalov@mail.ru</a>

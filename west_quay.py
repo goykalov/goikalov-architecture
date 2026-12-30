@@ -100,5 +100,9 @@ def project_page(base):
     for tag,items in [('views',frames),('buttons',buttons),('plans',maps),('angles',angles),('margins',margins)]:
         src=src.replace('[['+tag+']]',''.join(items))
     src=src.replace('[[protected]]',format(records[3]['measurements']['protected'],','))
-    assert '[[' not in src
-    return src
+    # Pass the same twelve wings used by the plans to the in-browser study.
+    wings = {p['passage_at_quay_m']: p['wings'] for p in plans}
+    top = max(w[-1] for group in plans[0]['wings'].values() for w in group)
+    geometry = dict(wings=wings, area=plans[0]['plot_m2'], rise=plans[0]['max_height_m']/top)
+    assert '[[' not in src.replace('[[geometry]]', '')
+    return src.replace('[[geometry]]', json.dumps(geometry, separators=(',', ':')))

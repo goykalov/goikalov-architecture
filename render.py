@@ -299,7 +299,7 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<meta property="og:locale:alternate" content="'+('en_US' if ru else 'ru_RU')+'">'
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
-    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=6">' if path=='/work/urban-morphology/' else ''
+    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=7">' if path=='/work/urban-morphology/' else ''
     if home or ru or path=='/work/':
         urban_assets='<link rel="stylesheet" href="/urban-link.css"><link rel="stylesheet" href="/project-grid.css">'
     if path == art(ATELIER):
@@ -557,6 +557,6 @@ if __name__=='__main__':
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-27" if path in ("/","/ru/","/work/","/work/urban-morphology/","/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-30" if path == "/work/urban-morphology/" else "2026-12-27" if path in ("/","/ru/","/work/","/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

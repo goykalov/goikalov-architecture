@@ -227,3 +227,39 @@
  #um .test-window figure:first-child{grid-column:1/-1}
 }
 
+
+/* The optional massing view occupies the existing street frame. */
+#um:not([data-layer="orbit"]) .mass-only,
+#um[data-layer="orbit"] :is(.street-only,.um-stage figure){display:none}
+#um button[data-layer="orbit"]{gap:.42em}
+#um button[data-layer="orbit"] svg{width:1.13em;height:1.13em}
+#um .um-orbit{position:absolute;inset:0;overflow:hidden;background:#e8e4da}
+#um .um-orbit canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#um .um-orbit canvas:active{cursor:grabbing}
+#um .um-orbit canvas:focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
+#um .orbit-nav{display:flex;position:absolute;bottom:.72rem;right:.72rem;background:#171816ea;color:#f8f6f1}
+#um .orbit-nav button{font:1.18rem Arial,sans-serif;min-height:40px;width:42px;padding:0}
+#um .orbit-nav .reset{border-left:1px solid #fff4;font: .86rem Manrope,sans-serif;width:auto;padding:0 .9rem}
+#um .orbit-nav button:hover,#um .um-height button:hover:not(:disabled){color:var(--orange)}
+#um .um-height,#um .um-height div{display:flex;align-items:center;justify-content:space-between}
+#um .um-height{gap:.6rem;flex-wrap:wrap}
+#um .um-height button{font-size:1.4rem;line-height:1;background:#272725;min-width:42px;padding:0}
+#um .um-height button:disabled{opacity:.42;cursor:default}
+#um-storeys{font-size:var(--fine);min-width:7em;text-align:center;font-variant-numeric:tabular-nums}
+#um-area{color:var(--orange);font-size:1.2em}
+@media(min-width:791px) and (max-width:1060px) {
+  #um .um-height h2{font-size:2.26vw}
+  #um .um-height button{min-width:34px;min-height:38px}
+  #um-storeys{min-width:6.4em;font-size:.81rem}
+}
+@media(max-width:790px) {
+  #um .um-height{grid-column:1/-1}
+  #um .um-height h2{font-size:clamp(1.38rem,6.6vw,2rem)}
+  #um .orbit-nav{bottom:.45rem;right:.45rem}
+  #um .orbit-nav button{min-height:36px;width:38px}
+  #um .orbit-nav .reset{padding:0 .7rem;font-size:.8rem}
+}
+@media(max-width:605px) {
+  #um[data-layer="orbit"] .um-plan{order:3}
+  #um[data-layer="orbit"] .um-brief>p{order:2;font-size:.92rem;color:var(--dim)}
+}

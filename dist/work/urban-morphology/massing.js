@@ -82,7 +82,7 @@ export function mount(page) {
   scene.querySelector('.reset').addEventListener('click', () => {
     extra = 0;
     setContext(false);
-    get('[data-setting="18"]').click();
+    get('[data-setting="15"]').click();
   });
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0 || drag) return;

@@ -6,6 +6,14 @@ West Quay tests a walk to the harbour on Vasilyevsky Island, Saint Petersburg. T
 
 This independent portfolio study was developed with AI assistance using Codex, Blender, rhino3dm and ComfyUI. It is uncommissioned. The full source directory here includes Blender scenes, original outputs and records. The smaller website kits are subsets.
 
+## Five views of the 15 m proposal
+
+[Compare the views and download the graphs](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/#view-graphs) · [Graph diagram](../../dist/work/urban-morphology/views/registration.svg) · [JSON files and input kits](../../dist/work/urban-morphology/views/)
+
+The harbour, passage, courtyard, brick detail and aerial views use the revised site model as a reference for Gemini. Each ComfyUI graph takes the finished view as an input. Its three outputs are an alignment overlay, a composite confined to the visible surface of block B, and a difference image against the model. The geometric measurements below come from the earlier controlled study.
+
+For any one view, unzip the matching kit, copy the three files from `input/` to the ComfyUI input directory and open the JSON workflow. The eleven standard nodes need no checkpoint. The depth map and camera record are supplied for reference. Differences in the camera framing and architectural detail can be inspected with the overlay. The area outside the mask should stay black in the difference output.
+
 ## Former Lenexpo grounds · December 2026
 
 [Compare the map and proposal](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/#plan) · [Rhino and GeoJSON, 15 m](https://goykalov.github.io/goikalov-architecture/work/urban-morphology/West_Quay_Site.zip)

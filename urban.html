@@ -1,13 +1,14 @@
-<article id="um" data-width="18" data-layer="photo">
+<article id="um" data-width="15" data-layer="photo">
   <header class="um-head">
-    <div><p class="um-note">Vasilyevsky Island &nbsp; / &nbsp; Saint Petersburg &nbsp; / &nbsp; 2026</p>
+    <div><p class="um-note"><a class="quay-location" href="[[location]]" target="_blank" rel="noopener">Vasilyevsky Island, Saint Petersburg ↗</a> &nbsp; / &nbsp; 2026</p>
     <h1>Urban Morphology</h1></div>
     <div class="um-intro"><p>A passage to the harbour</p>
       <p class="um-caption">West Quay · Independent study</p>
       <div class="um-actions">
         <a class="um-shortcut um-play" href="Urban_Morphology.mp4" aria-haspopup="dialog" aria-controls="quay-film"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 0v12l10-6Z"/></svg>Watch film · 0:15</a>
         <a href="#plan" class="um-shortcut">Site plan ↓</a>
-        <a href="#files" class="um-shortcut">Workflows ↓</a>
+        <a href="#3d" class="um-shortcut">3D model ↓</a>
+        <a href="#view-graphs" class="um-shortcut">ComfyUI ↓</a>
       </div>
     </div>
   </header>
@@ -20,8 +21,42 @@
       <video src="Urban_Morphology.mp4" data-poster="film-poster.webp" width="1080" height="1080" preload="none" playsinline muted controls aria-label="A rotating model of West Quay. The passage narrows from 18 to 12 metres and opens again. Raising or lowering the brick block changes total floor area from 32,418 to 37,682 square metres."></video>
     </div>
   </dialog>
+  <section class="quay-views" id="views" aria-label="Five views of the 15 metre proposal">
+    [[gallery]]
+  </section>
+  <section class="site-view" id="plan">
+    <div class="site-text">
+      <p class="um-note">01 &nbsp; / &nbsp; Former Lenexpo grounds</p>
+      <h2>From Nalichnaya to the water</h2>
+      <p>I drew a 166 m walk from the street edge opposite Opochininsky Garden to the quay. The first layout cut through Hall 3. I shortened two wings to keep the hall and pulled block D back from the diagonal footpath.</p>
+      <p>I chose the <a class="line-link" href="#street" id="um-middle">15 m opening</a>. It gives a 16.1° view from S1 and leaves 10 m between B and the hall. At 18 m that gap falls to 7.8 m.</p>
+      <p class="um-minor">This study replaces halls 1 and 2 as mapped in OSM. The dashed line marks my study area. The original ComfyUI images predate the site plan.</p>
+      <a href="West_Quay_Site.zip" download class="site-download">Site model · Rhino + GeoJSON ↓</a>
+    </div>
+    <div class="site-desk">
+      <div class="map-tabs" role="group" aria-label="Site comparison">
+        <button type="button" data-map="proposal" aria-pressed="true">Proposal</button>
+        <button type="button" data-map="mapped" aria-pressed="false">OSM</button>
+        <button type="button" data-map="image" aria-pressed="false">Early aerial</button>
+      </div>
+      <figure class="map-sheet" data-mode="proposal">
+        [[harbour]]
+        <figcaption><a href="[[location]]" class="line-link" target="_blank" rel="noopener">103 Bolshoy Prospekt, V.O. ↗</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+      </figure>
+      <figure class="um-lens aerial" hidden>
+      <div class="lens-stack">
+        <img src="aerial.webp" width="1448" height="1086" loading="lazy" alt="Aerial interpretation of the four blocks and two piers, with the pedestrian route down to the quay.">
+        <img class="under" src="model-revision.webp" width="1448" height="1086" loading="lazy" alt="Blender view of the same four blocks.">
+        <span class="divider" aria-hidden="true"><span>↔</span></span>
+        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the aerial view">
+      </div>
+      <figcaption><span>Initial scheme · 18 m</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
+    </figure>
+    </div>
+  </section>
+  <div class="study-heading"><p class="um-note">02 &nbsp; / &nbsp; Interactive study</p><h2>How wide should the passage be?</h2></div>
   <section class="um-case" aria-label="Compare passage widths and building heights" id="street">
-    <div class="um-picture">
+    <div class="um-picture" id="3d">
       <div class="um-stage">
         [[views]]
         <div class="um-orbit" hidden>
@@ -49,7 +84,7 @@
     </div>
     <div class="um-brief">
       <h2 class="street-only">From the crossing</h2>
-      <p class="street-only">Slide the brick block towards Hall 3, one metre at a time. The view of the harbour opens up as the space beside the hall narrows.</p>
+      <p class="street-only">Move the brick block towards Hall 3 in one-metre steps. The view of the harbour opens up as the space beside the hall narrows.</p>
       <div class="mass-only um-height">
         <h2>Block B</h2>
         <div role="group" aria-label="Storeys in block B">
@@ -61,7 +96,7 @@
       <p class="mass-only">Drag to rotate. Change the height of all three brick wings or choose Context to see the streets around the site.</p>
       <figure class="um-plan">[[plans]]</figure>
       <div class="um-metrics street-only" aria-live="polite" aria-atomic="true">
-        <div class="um-kpi"><span>Passage to the quay</span><strong id="um-dim">18 m</strong></div>
+        <div class="um-kpi"><span>Passage to the quay</span><strong id="um-dim">15 m</strong></div>
         <div class="um-kpi"><span>View angle from S1</span>[[angles]]</div>
         <div class="um-kpi"><span>Block B to Hall 3</span>[[margins]]</div>
       </div>
@@ -71,49 +106,33 @@
         <div class="um-kpi"><span>Site coverage</span><span id="um-coverage"></span></div>
       </div>
     </div>
-    <p class="quay-credit"><span class="street-only">Original view study · Site plan revised</span><span class="mass-only">Context heights from OSM tags or estimated</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+    <p class="quay-credit"><span class="street-only">Early street study · Updated site plan</span><span class="mass-only">Context heights from OSM tags or estimated</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
   </section>
-  <section class="site-view" id="plan">
-    <div class="site-text">
-      <p class="um-note">01 &nbsp; / &nbsp; Former Lenexpo grounds</p>
-      <h2>From Nalichnaya to the water</h2>
-      <p>I drew a 166 m walk from the street edge opposite Opochininsky Garden to the quay. The first layout cut through Hall 3. I shortened two wings to keep the hall and pulled block D back from the diagonal footpath.</p>
-      <p>I’d keep the <a class="line-link" href="#street" id="um-middle">15 m opening</a>. It gives a 16.1° view from S1 and leaves 10 m between B and the hall. At 18 m that gap falls to 7.8 m.</p>
-      <p class="um-minor">This study replaces halls 1 and 2 as mapped in OSM. The dashed line marks my study area. The original ComfyUI images predate the site plan.</p>
-      <a href="West_Quay_Site.zip" download class="site-download">Site model · Rhino + GeoJSON ↓</a>
+
+  <section class="um-section" id="files">
+    <div class="um-title">
+      <div><p class="um-note">03 &nbsp; / &nbsp; Process</p><h2>Inside ComfyUI</h2></div>
+      <p>I used the 15 m model as a reference for five views in Gemini. The ComfyUI graphs below compare the results with the model. Earlier tests show how the view changes as the brick facade moves.</p>
     </div>
-    <div class="site-desk">
-      <div class="map-tabs" role="group" aria-label="Site comparison">
-        <button type="button" data-map="proposal" aria-pressed="true">Proposal</button>
-        <button type="button" data-map="mapped" aria-pressed="false">OSM</button>
-        <button type="button" data-map="image" aria-pressed="false">Early aerial</button>
+    <details class="experiments" id="view-graphs">
+      <summary><span>Five views · Models and graphs</span><span aria-hidden="true"></span></summary>
+      <div class="new-workflows">
+        <div class="paired-views">[[view_pairs]]</div>
+        <div class="view-files">
+          <p>Choose a view and drag the divider to compare it with the model. Download the graph alone or take the ZIP with all three inputs, camera data and a depth map.</p>
+          <div class="view-table" role="group" aria-label="View comparisons and downloads">
+            [[view_links]]
+          </div>
+          <p class="um-credit">Copy the three files from <em>input</em> into ComfyUI’s input folder, then open the JSON graph. All eleven nodes are built in.</p>
+        </div>
       </div>
-      <figure class="map-sheet" data-mode="proposal">
-        [[harbour]]
-        <figcaption><a href="[[location]]" class="line-link" target="_blank" rel="noopener">Open map &#x2197;&#xFE0E;</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
-      </figure>
-      <figure class="um-lens aerial" hidden>
-      <div class="lens-stack">
-        <img src="aerial.webp" width="1448" height="1086" loading="lazy" alt="Aerial interpretation of the four blocks and two piers, with the pedestrian route down to the quay.">
-        <img class="under" src="model-revision.webp" width="1448" height="1086" loading="lazy" alt="Blender view of the same four blocks.">
-        <span class="divider" aria-hidden="true"><span>↔</span></span>
-        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the aerial view">
-      </div>
-      <figcaption><span>Initial scheme · 18 m</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
-    </figure>
-    </div>
-  </section>
-  <figure class="um-lens river">
-      <div class="lens-stack">
-        <img src="river.webp" width="1881" height="836" loading="lazy" alt="The first four blocks reflected in the water at dusk.">
-        <img class="under" src="river-model.webp" width="1881" height="836" loading="lazy" alt="Early massing seen from the water.">
-        <span class="divider" aria-hidden="true"><span>↔</span></span>
-        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the river view">
-      </div>
-      <figcaption><span>S2 &nbsp; / &nbsp; Early study at dusk</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
-    </figure>
+      <figure class="check-flow"><a href="views/registration.svg" target="_blank" rel="noopener"><img src="views/registration.svg" width="1220" height="462" loading="lazy" alt="The site model, final view and block B mask feed an alignment overlay, a local composite and a difference check."><figcaption>View the full ComfyUI diagram ↗</figcaption></a></figure>
+      <p class="um-credit">The overlay helps spot a shift in the roofline or window grid. The mask confines the new material to block B. The difference image checks which pixels changed during that step.</p>
+    </details>
+    <details class="experiments" id="street-study">
+      <summary><span>Street study · Reprojecting the facade</span><span aria-hidden="true"></span></summary>
   <section class="um-section" id="process">
-    <div class="um-title"><div><p class="um-note">02 &nbsp; / &nbsp; The 15 m option</p><h2>Moving one facade</h2></div>
+    <div class="um-title"><div><p class="um-note">The 15 m option</p><h2>Moving one facade</h2></div>
     <p>In my first pair of views, even the paving changed. For this pass I kept the woman with the paper bag, the bicycle and the street on a single plate. A custom ComfyUI node reprojects the long wall and translates the front face separately.</p></div>
     <div class="um-diags passes">
       <figure><img src="street-model-15.webp" width="1152" height="768" loading="lazy" alt="Massing for the middle option"><figcaption>S1 &nbsp; / &nbsp; 27 mm lens, eye level 1.65 m</figcaption></figure>
@@ -126,7 +145,17 @@
       <a href="https://github.com/goykalov/goikalov-architecture/blob/main/studies/urban-morphology/tools/passage.py" class="um-jump">Read the check in Python ↗</a> &nbsp; <a href="passages.json" class="um-jump">Seven runs ↗</a></div></div>
   </section>
 
-  <details class="experiments"><summary><span>ControlNet &amp; FLUX.2 tests</span><span aria-hidden="true"></span></summary>
+  <figure class="um-lens river">
+      <div class="lens-stack">
+        <img src="river.webp" width="1881" height="836" loading="lazy" alt="The first four blocks reflected in the water at dusk.">
+        <img class="under" src="river-model.webp" width="1881" height="836" loading="lazy" alt="Early massing seen from the water.">
+        <span class="divider" aria-hidden="true"><span>↔</span></span>
+        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the river view">
+      </div>
+      <figcaption><span>S2 &nbsp; / &nbsp; Early study at dusk</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
+    </figure>
+    </details>
+  <details class="experiments" id="tests"><summary><span>ControlNet &amp; FLUX.2 tests</span><span aria-hidden="true"></span></summary>
   <section class="um-section" id="material">
     <div class="um-title"><h2>Where the windows drift</h2>
       <p>I tried to swap brick for patinated copper. At 0.49 denoise, most of the brick stayed. At 0.72 the ground-floor doors disappeared and the mullions ran across several storeys. I kept the brick.</p></div>
@@ -169,21 +198,27 @@
     </div>
   </section>
   </details>
-  <section class="um-section" id="files">
-    <div class="um-title"><div><p class="um-note">03 &nbsp; / &nbsp; Source files</p><h2>Inside ComfyUI</h2></div>
-      <p>Install <a class="line-link" href="https://github.com/goykalov/goikalov-architecture/blob/main/studies/urban-morphology/custom_nodes/west_quay.py">WestQuayView</a> and open graph 05. Change the opening from 12 to 18 m. The two input images are included. This graph redraws the view without sampling again.</p></div>
+    <details class="experiments" id="earlier-graphs">
+      <summary><span>Earlier workflow diagrams</span><span aria-hidden="true"></span></summary>
+      <div class="legacy-intro"><p>Install <a class="line-link" href="https://github.com/goykalov/goikalov-architecture/blob/main/studies/urban-morphology/custom_nodes/west_quay.py">WestQuayView</a> and open graph 05. Change the opening from 12 to 18 m. The two input images are included. This graph redraws the view without sampling again.</p></div>
+    <div class="um-controls" role="group" aria-label="Inspect the workflows"><button data-node="5" aria-pressed="true">Daylight</button><button data-node="4" aria-pressed="false">Wet paving</button><button data-node="0" aria-pressed="false">Depth control</button><button data-node="1" aria-pressed="false">Local edit</button><button data-node="2" aria-pressed="false">FLUX.2</button><button data-node="3" aria-pressed="false">Projection</button></div>
+    <div class="um-graph"><figure data-graph="5"><a href="graph-5.webp" target="_blank" rel="noopener"><img src="graph-5.webp" width="1690" height="1006" alt="ComfyUI graph with two input views and a width control connected to four outputs" loading="lazy"><figcaption>WestQuayView &nbsp; / &nbsp; 15 m &nbsp; / &nbsp; Open full graph ↗</figcaption></a></figure><figure data-graph="4" hidden><a href="graph-4.webp" target="_blank" rel="noopener"><img width="2974" height="1573" src="graph-4.webp" alt="ComfyUI street edit with two model masks, image registration and verification outputs" loading="lazy"><figcaption>Earlier test with reflections &nbsp; / &nbsp; Open full graph ↗</figcaption></a></figure><figure data-graph="0" hidden><a href="graph.webp" target="_blank" rel="noopener"><img src="graph.webp" alt="Depth control workflow in ComfyUI" loading="lazy"><figcaption>Depth control   /   15 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="1" hidden><a href="graph-1.webp" target="_blank" rel="noopener"><img src="graph-1.webp" alt="Local edit workflow in ComfyUI" loading="lazy"><figcaption>Local edit   /   21 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="2" hidden><a href="graph-2.webp" target="_blank" rel="noopener"><img src="graph-2.webp" alt="FLUX.2 workflow in ComfyUI" loading="lazy"><figcaption>FLUX.2   /   16 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="3" hidden><a href="graph-3.webp" target="_blank" rel="noopener"><img src="graph-3.webp" alt="Projection workflow in ComfyUI" loading="lazy"><figcaption>Projection   /   14 nodes   /   Open full graph</figcaption></a></figure></div>
+    </details>
+    <details class="experiments" id="downloads">
+      <summary><span>Project files and credits</span><span aria-hidden="true"></span></summary>
     <div class="um-files">
       <a href="West_Quay_Site.zip" download>Site · Rhino + GeoJSON <span>ZIP ↓</span></a>
       <a href="West_Quay_Daylight.zip" download>Daylight study <span>ZIP ↓</span></a>
       <a href="West_Quay_Rhino.zip" download>Seven early Rhino models <span>ZIP ↓</span></a>
       <a href="West_Quay_Workflows.zip" download>Aerial studies <span>ZIP ↓</span></a>
+      <a href="West_Quay_Street.zip" download>Wet paving study <span>ZIP ↓</span></a>
+      <a href="West_Quay.pdf">Study booklet <span>PDF ↗</span></a>
     </div>
-    <div class="um-controls" role="group" aria-label="Inspect the workflows"><button data-node="5" aria-pressed="true">Daylight</button><button data-node="4" aria-pressed="false">Wet paving</button><button data-node="0" aria-pressed="false">Depth control</button><button data-node="1" aria-pressed="false">Local edit</button><button data-node="2" aria-pressed="false">FLUX.2</button><button data-node="3" aria-pressed="false">Projection</button></div>
-    <div class="um-graph"><figure data-graph="5"><a href="graph-5.webp" target="_blank" rel="noopener"><img src="graph-5.webp" width="1690" height="1006" alt="ComfyUI graph with two input views and a width control connected to four outputs" loading="lazy"><figcaption>WestQuayView &nbsp; / &nbsp; 15 m &nbsp; / &nbsp; Open full graph ↗</figcaption></a></figure><figure data-graph="4" hidden><a href="graph-4.webp" target="_blank" rel="noopener"><img width="2974" height="1573" src="graph-4.webp" alt="ComfyUI street edit with two model masks, image registration and verification outputs" loading="lazy"><figcaption>Earlier test with reflections &nbsp; / &nbsp; Open full graph ↗</figcaption></a></figure><figure data-graph="0"><a href="graph.webp" target="_blank" rel="noopener"><img src="graph.webp" alt="Depth control workflow in ComfyUI" loading="lazy"><figcaption>Depth control   /   15 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="1" hidden><a href="graph-1.webp" target="_blank" rel="noopener"><img src="graph-1.webp" alt="Local edit workflow in ComfyUI" loading="lazy"><figcaption>Local edit   /   21 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="2" hidden><a href="graph-2.webp" target="_blank" rel="noopener"><img src="graph-2.webp" alt="FLUX.2 workflow in ComfyUI" loading="lazy"><figcaption>FLUX.2   /   16 nodes   /   Open full graph</figcaption></a></figure><figure data-graph="3" hidden><a href="graph-3.webp" target="_blank" rel="noopener"><img src="graph-3.webp" alt="Projection workflow in ComfyUI" loading="lazy"><figcaption>Projection   /   14 nodes   /   Open full graph</figcaption></a></figure></div>
-    <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/tree/main/studies/urban-morphology">Source files on GitHub</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay.pdf">Study PDF</a> &nbsp; / &nbsp; <a class="line-link" href="study.json">Run records</a> &nbsp; / &nbsp; <a class="line-link" href="West_Quay_Street.zip" download>Wet paving study</a></p>
+    <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/tree/main/studies/urban-morphology">Source files on GitHub ↗</a> &nbsp; / &nbsp; <a class="line-link" href="study.json">Run records ↗</a></p>
     <p class="um-credit"><a class="line-link" href="https://github.com/goykalov/goikalov-architecture/blob/main/studies/urban-morphology/geometry/harbour.py">Site import in Python ↗</a> &nbsp; 65 building outlines, paths and shoreline from <a class="line-link" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, December 2026. Height tags take priority, followed by 3.2 m per mapped storey. Eleven untagged buildings use a one-storey proxy. The 16,895.5 m² study area excludes Hall 3. Floor areas are estimates for the proposed wings only.</p>
-    <p class="um-credit">Independent study by Grigorii Goykalov. The dimensions come from the model. OpenAI generated the source views from Blender references. ComfyUI produced the seven street comparisons and the separate SD 1.5, ControlNet and FLUX.2 tests. Geometry and code were developed with AI assistance.</p>
+    <p class="um-credit">Independent study by Grigorii Goykalov. The dimensions come from the model. For the five new views, I used Gemini with renders of the revised site model. The new ComfyUI graphs compare those views with the model and isolate block B. For the earlier experiments, OpenAI generated the source views from Blender references. ComfyUI produced the seven street comparisons and the separate SD 1.5, ControlNet and FLUX.2 tests. Geometry and code were developed with AI assistance.</p>
+    </details>
   </section>
   <nav class="next" aria-label="Project navigation"><a href="/work/">All projects</a><a class="next-link" href="/work/nalichnik/"><span>Next project</span>Nalichnik</a></nav>
 </article>
-<script defer src="urban.js?v=9"></script>
+<script defer src="urban.js?v=10"></script>

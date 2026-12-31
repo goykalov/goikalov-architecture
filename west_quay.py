@@ -55,7 +55,7 @@ def harbour_map(site):
     <circle cx="0" cy="-86" r="2.65" fill="#b9522c"/>
     <path d="M-13 80h26v5h-26z" fill="#f3ede0" stroke="#765c48" stroke-width=".7"/>''')
     for width,m in site['wings'].items():
-        attr=' hidden=""' if width!='18' else ''
+        attr=' hidden=""' if width!='15' else ''
         out.append(f'''<g data-width="{width}"{attr}>
           <path d="{blocks_path(m,'ABCD')}" transform="translate(4 -5)" fill="#453e31" opacity=".2"/>
           <path d="{blocks_path(m,'ACD')}" fill="#363937" stroke="#373936" stroke-width=".45"/>
@@ -144,12 +144,51 @@ def overlay(data):
       <rect x="{(x+X)/2-93:.2f}" y="474" width="186" height="78" fill="#0f100fec"/>
       <text x="{(x+X)/2:.2f}" y="531" fill="#ffefbc" text-anchor="middle" font-family="Arial,sans-serif" font-size="52">{east-west} m</text></svg>'''
 
-def project_page(base):
+# Each view links a portfolio image to the matching model camera and graph.
+VIEWS = [
+    ('01_WQ_Harbour', 'quay-harbour', 'Harbour', 'From the water, the granite landing marks the opening between the brick and limestone blocks.'),
+    ('02_WQ_Passage', 'quay-passage', 'Passage', 'Two people approach the water through the 15 m passage.'),
+    ('04_WQ_Court', 'quay-court', 'Courtyard', 'Young trees in the sheltered courtyard of block B.'),
+    ('06_WQ_Corner', 'quay-brick', 'Brickwork', 'Deep brick reveals along the east face of block B.'),
+    ('07_WQ_Above', 'quay-above', 'From above', 'The route to the quay seen from above the inland blocks.')
+]
+
+
+def views(photo, expand, dimensions):
+    gallery, rows, pairs = [], [], []
+    for i, (file, key, label, alt) in enumerate(VIEWS):
+        size = '94vw' if not i else '(max-width: 700px) 57vw, 28vw'
+        image = photo(key, size, alt=alt, first=not i)
+        gallery.append(f'''<figure>
+          <a class="enlarge" data-title="{alt}" aria-label="Enlarge image. {alt}" href="/images/{key}.webp">{image}<span class="expand">{expand}</span></a>
+          <figcaption>{'West Quay · View from the harbour' if not i else label}</figcaption>
+        </figure>''')
+        rows.append(f'''<div class="view-row">
+          <button type="button" data-camera="{i}" aria-pressed="{'true' if not i else 'false'}" aria-controls="camera-{i}">{label}</button>
+          <a download href="views/{file}.json" aria-label="Download {label} graph">JSON ↓</a>
+          <a download href="views/{file}.zip" aria-label="Download {label} graph and inputs">ZIP ↓</a>
+        </div>''')
+        width, height = dimensions[key+'-1280']
+        pairs.append(f'''<figure class="um-lens" data-pair="{i}" id="camera-{i}"{'' if not i else ' hidden'}>
+          <div class="lens-stack">
+            <img src="/images/{key}-1280.webp" width="{width}" height="{height}" loading="lazy" alt="{alt}">
+            <img class="under" src="views/{file}-model.webp" loading="lazy" alt="Site model from the same camera.">
+            <span class="divider" aria-hidden="true"><span>↔</span></span>
+            <input type="range" min="0" max="100" value="45" aria-label="Reveal the {label.lower()} model">
+          </div>
+          <figcaption><span>{label}</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="false" data-split="0">View</button></span></figcaption>
+        </figure>''')
+    return {'gallery': gallery, 'view_links': rows, 'view_pairs': pairs}
+
+
+def project_page(base, photo, expand, dimensions):
     src=(base/'urban.html').read_text(encoding='utf-8')
+    for key, fragments in views(photo, expand, dimensions).items():
+        src=src.replace('[['+key+']]', '\n'.join(fragments))
     path=base/'studies'/'urban-morphology'
-    plans=json.loads((path/'geometry/passages.json').read_text())
-    records=json.loads((path/'records/daylight.json').read_text())
-    site=json.loads((path/'geometry/harbour.json').read_text())
+    plans=json.loads((path/'geometry/passages.json').read_text(encoding='utf-8'))
+    records=json.loads((path/'records/daylight.json').read_text(encoding='utf-8'))
+    site=json.loads((path/'geometry/harbour.json').read_text(encoding='utf-8'))
     src=src.replace('[[harbour]]',harbour_map(site))
     lon,lat=site['origin']
     src=src.replace('[[location]]',f'https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=17/{lat}/{lon}')
@@ -159,12 +198,11 @@ def project_page(base):
         rec=run['measurements']
         assert rec['opening_m']==w and rec['changed_outside']==0
         assert rec['floor_area_proxy_m2']==pl['indicative_floor_area_m2']==40006
-        active=w==18
+        active=w==15
         attr=f'data-width="{w}"' + ('' if active else ' hidden')
-        file='/images/urban.webp' if active else f'street-{w}.webp'
-        priority='high' if active else 'low'
+        file='/images/urban.webp' if w==18 else f'street-{w}.webp'
         frames.append(f'''<figure {attr}>
-          <img src="{file}" width="1536" height="1024" fetchpriority="{priority}" alt="A {w} m passage between the stone and brick facades, looking towards the harbour in the initial study.">
+          <img src="{file}" width="1536" height="1024" loading="lazy" decoding="async" alt="Initial study of the {w} m passage between stone and brick facades, looking towards the harbour.">
           <img src="street-model-{w}.webp" class="um-model" width="1152" height="768" alt="Blender massing at {w} m, seen from S1." fetchpriority="low" loading="lazy">
           {overlay(pl)}
         </figure>''')

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="462" viewBox="0 0 1220 462" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+  <title id="name">West Quay · ComfyUI view checks</title>
+  <desc id="description">Fit the rendered image to the model. Compare their alignment, apply the render to block B and verify that the rest of the model stays unchanged.</desc>
+  <rect width="1220" height="462" fill="#171818"/>
+  <g fill="#b4b6b5" font-size="12" letter-spacing="2">
+    <text x="32" y="35">INPUTS</text>
+    <text x="270" y="35">PREPARATION</text>
+    <text x="521" y="35">COMPOSITE</text>
+    <text x="785" y="35">VERIFICATION</text>
+    <text x="1014" y="35">OUTPUTS</text>
+  </g>
+  <g stroke-linecap="round" fill="none">
+    <path d="M208 115H234Q244 115 244 105V65Q244 57 252 57H742Q752 57 752 67V353Q752 363 762 363H785" stroke="#171818" stroke-width="7"/><path d="M208 115H234Q244 115 244 105V65Q244 57 252 57H742Q752 57 752 67V353Q752 363 762 363H785" stroke="#91bde6" stroke-width="2.2"/>
+    <path d="M208 115H468C490 115 490 104 521 104" stroke="#171818" stroke-width="7"/><path d="M208 115H468C490 115 490 104 521 104" stroke="#91bde6" stroke-width="2.2"/>
+    <path d="M208 115H232Q242 115 242 125V177Q242 187 252 187H457C482 187 476 225 521 225" stroke="#171818" stroke-width="7"/><path d="M208 115H232Q242 115 242 125V177Q242 187 252 187H457C482 187 476 225 521 225" stroke="#91bde6" stroke-width="2.2"/>
+    <path d="M208 245H270" stroke="#171818" stroke-width="7"/><path d="M208 245H270" stroke="#f3a47d" stroke-width="2.2"/>
+    <path d="M208 375H270" stroke="#171818" stroke-width="7"/><path d="M208 375H270" stroke="#99cfac" stroke-width="2.2"/>
+    <path d="M440 375H458C497 375 470 265 521 265" stroke="#171818" stroke-width="7"/><path d="M440 375H458C497 375 470 265 521 265" stroke="#99cfac" stroke-width="2.2"/>
+    <path d="M440 245H458C496 245 465 126 521 126" stroke="#171818" stroke-width="7"/><path d="M440 245H458C496 245 465 126 521 126" stroke="#f3a47d" stroke-width="2.2"/>
+    <path d="M440 245H521" stroke="#171818" stroke-width="7"/><path d="M440 245H521" stroke="#f3a47d" stroke-width="2.2"/>
+    <path d="M716 245H721C756 245 704 387 785 387" stroke="#171818" stroke-width="7"/><path d="M716 245H721C756 245 704 387 785 387" stroke="#c8c0ec" stroke-width="2.2"/>
+    <path d="M716 115H1014" stroke="#171818" stroke-width="7"/><path d="M716 115H1014" stroke="#c8c0ec" stroke-width="2.2"/>
+    <path d="M716 245H1014" stroke="#171818" stroke-width="7"/><path d="M716 245H1014" stroke="#c8c0ec" stroke-width="2.2"/>
+    <path d="M955 375H1014" stroke="#171818" stroke-width="7"/><path d="M955 375H1014" stroke="#c8c0ec" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(32 115)">
+    <rect x="0" y="-45" width="176" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#91bde6" font-size="12">01 · LoadImage</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Site model</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">15 m opening</text>
+    <circle cx="176" cy="0" r="4" fill="#91bde6"/>
+  </g>
+  <g transform="translate(32 245)">
+    <rect x="0" y="-45" width="176" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#f3a47d" font-size="12">02 · LoadImage</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Finished view</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Selected render</text>
+    <circle cx="176" cy="0" r="4" fill="#f3a47d"/>
+  </g>
+  <g transform="translate(32 375)">
+    <rect x="0" y="-45" width="176" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#99cfac" font-size="12">03 · LoadImage</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Block B mask</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Visible surfaces</text>
+    <circle cx="176" cy="0" r="4" fill="#99cfac"/>
+  </g>
+  <g transform="translate(270 245)">
+    <rect x="0" y="-45" width="170" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#f3a47d" font-size="12">04 · ImageScale</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Match size</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Lanczos</text>
+    <circle cx="0" cy="0" r="4" fill="#f3a47d"/><circle cx="170" cy="0" r="4" fill="#f3a47d"/>
+  </g>
+  <g transform="translate(270 375)">
+    <rect x="0" y="-45" width="170" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#99cfac" font-size="12">05 · ImageToMask</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Read mask</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Red channel</text>
+    <circle cx="0" cy="0" r="4" fill="#99cfac"/><circle cx="170" cy="0" r="4" fill="#99cfac"/>
+  </g>
+  <g transform="translate(521 115)">
+    <rect x="0" y="-45" width="195" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#c8c0ec" font-size="12">07 · ImageBlend</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Check alignment</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">50% opacity</text>
+    <circle cx="0" cy="-11" r="4" fill="#91bde6"/><circle cx="0" cy="11" r="4" fill="#f3a47d"/><circle cx="195" cy="0" r="4" fill="#c8c0ec"/>
+  </g>
+  <g transform="translate(521 245)">
+    <rect x="0" y="-45" width="195" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#c8c0ec" font-size="12">06 · ImageCompositeMasked</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Isolate block B</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Masked composite</text>
+    <circle cx="0" cy="-20" r="4" fill="#91bde6"/><circle cx="0" cy="0" r="4" fill="#f3a47d"/><circle cx="0" cy="20" r="4" fill="#99cfac"/><circle cx="195" cy="0" r="4" fill="#c8c0ec"/>
+  </g>
+  <g transform="translate(785 375)">
+    <rect x="0" y="-45" width="170" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#c8c0ec" font-size="12">08 · ImageBlend</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Check changes</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Difference</text>
+    <circle cx="0" cy="-12" r="4" fill="#91bde6"/><circle cx="0" cy="12" r="4" fill="#c8c0ec"/><circle cx="170" cy="0" r="4" fill="#c8c0ec"/>
+  </g>
+  <g transform="translate(1014 115)">
+    <rect x="0" y="-45" width="174" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#c8c0ec" font-size="12">10 · SaveImage</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Alignment</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Overlay</text>
+    <circle cx="0" cy="0" r="4" fill="#c8c0ec"/>
+  </g>
+  <g transform="translate(1014 245)">
+    <rect x="0" y="-45" width="174" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#c8c0ec" font-size="12">09 · SaveImage</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Material study</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Edited model</text>
+    <circle cx="0" cy="0" r="4" fill="#c8c0ec"/>
+  </g>
+  <g transform="translate(1014 375)">
+    <rect x="0" y="-45" width="174" height="90" rx="6" fill="#252626" stroke="#424444"/>
+    <text x="12" y="-24" fill="#c8c0ec" font-size="12">11 · SaveImage</text>
+    <text x="12" y="3" fill="#f3f2ef" font-size="17" font-weight="bold">Difference</text>
+    <text x="12" y="27" fill="#c1c2be" font-size="14">Changed pixels</text>
+    <circle cx="0" cy="0" r="4" fill="#c8c0ec"/>
+  </g>
+</svg>

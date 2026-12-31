@@ -27,7 +27,7 @@ LINKS = {
   "zod": "https://zodchestvo.com/festival/",
   "announcement": "https://t.me/klauzura_co/2881"
 }
-DIMS = json.loads((BASE/'dimensions.json').read_text())
+DIMS = json.loads((BASE/'dimensions.json').read_text(encoding='utf-8'))
 items = [
  dict(id="nalichnik",name="Nalichnik",type="Generative façade design",year=2026,cover="modelcover",hero="modelcover",
    subtitle="Depth-conditioned ornament and additive fabrication",
@@ -44,20 +44,20 @@ items = [
    topic="Material junctions",
    body="At the hearth, a low stone plinth meets a full-height timber panel. The relief on the adjacent wall catches light from the side. As the sun moves, the shadow of the mullions crosses the red rug and shifts the focus from the window to the fireplace.",
    plates=[["garnet","rug"],["interior-sketch","kitchen"]]),
- dict(id="hemiun",name="Northern Hemiun",type="Arctic installation",year=2026,cover="frost",hero="frost",pair="pavilion",
+ dict(id="hemiun",name="Northern Hemiun",type="Arctic installation",year=2026,cover="frost",hero="frost",pair="rime",
    subtitle="Anamorphic structure on permafrost",
    text="From one viewpoint, the tips of a radial array of posts trace a pyramid. A few steps sideways dissolve the outline. In winter, drifting snow fills the gaps between the posts.",
    note="Concept proposal · Permafrost landscape.", links=[],
    topic="Differential settlement",
    body="The proposal places the posts on helical piles. If the ground thaws unevenly, relative movement between the supports would distort the silhouette. The sharp outline depends on the ground beneath it as much as on the viewer’s position.",
-   plates=[["winter","snow"],["pavilion"]]),
- dict(id="chamya", name="Chamya", type="Floodplain dwelling", year=2026, cover="board",hero="board",pair="chamya",
+   plates=[["rime"],["winter","snow"],["pavilion"]]),
+ dict(id="chamya", name="Chamya", type="Floodplain dwelling", year=2026, cover="board",hero="floodplain",pair="floodplain",
    subtitle="Recursive branching in a glulam support system",
    text="A triangular dwelling sits above a floodplain on branching glulam supports. Three rounds of subdivision turn a single stem into 27 branches beneath a continuous band of weathering steel.",
    note="Third prize, Young Artist category · Igor Minakov Award, 2026.", links=[("minakov","Exhibition at the Repin Academy")],
    topic="Ternary branching",
    body="I used the same three-way division at the scale of the plan and the support. The rooms gather around a central void. Below, the branches fan out towards the floor plate, leaving the ground open to seasonal flooding.",
-   plates=[["sketches","recursion"],["floor","elevation"],["chamya"]]),
+   plates=[["board"],["sketches","recursion"],["floor","elevation"],["chamya"]]),
  ATELIER,
  dict(id="koporye",name="Koporye Fortress",type="Heritage survey",year=2026,cover="survey",hero="fortress",pair="fortress",
    subtitle="Multi-scale photogrammetry and mesh reconstruction",
@@ -93,7 +93,9 @@ captions = {
  'rug':'Afternoon light across the woven rug',
  'interior-sketch':'Early perspective study of the double-height room',
  'winter':'The proposed pavilion in a snowstorm',
- 'pavilion':'Looking up through the ice-covered posts',
+ 'pavilion':'The posts silhouetted against the northern lights',
+ 'rime':'At dawn, windblown snow clings to one side of each post',
+ 'floodplain':'Spring water reaches the branching timber supports beneath the weathering steel house',
  'snow':'Post spacing and radial geometry in plan',
  'fortress':'Surviving masonry of Koporye Fortress',
  'survey':'Photogrammetric model of the gate towers and bridge',
@@ -160,7 +162,7 @@ def refs(items):
     lead='<span class="press-label">Press</span>' if items and items[0][0] =='tatlin' else ''
     return '<div class="refs">'+lead+''.join(link(k,name) for k,name in items)+'</div>' if items else ''
 
-captions['urban']='West Quay. A view to the water between limestone and brick facades.'
+captions['quay-harbour']='West Quay from the water, with a granite landing between the brick and limestone blocks.'
 def header(path):
     home=path=='/'
     work_current=' aria-current="page"' if path=='/work/' else (' aria-current="location"' if path.startswith('/work/') else '')
@@ -190,7 +192,21 @@ def urban_link(ru=False):
     action = 'Смотреть' if ru else 'View study'
     language = ' hreflang="en"' if ru else ''
     film_label = 'Посмотреть ролик об Urban Morphology, 15 секунд' if ru else 'Play the Urban Morphology film, 15 seconds'
-    return f'''<div class="urban-entry"><a class="urban-link"{language} href="/work/urban-morphology/"><img src="/images/urban-quay-model.webp" width="600" height="450" alt=""><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Гавань · ComfyUI" if ru else "West Quay · 3D + ComfyUI"}</span><span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span></a>
+    lon, lat = json.loads((BASE/'studies/urban-morphology/geometry/harbour.json').read_text(encoding="utf-8"))['origin']
+    point = f'https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=17/{lat}/{lon}'
+    district = 'Ленэкспо · Санкт-Петербург' if ru else 'Lenexpo · Saint Petersburg'
+    address = 'Большой проспект В.О., 103' if ru else '103 Bolshoy Prospekt, Vasilyevsky Island'
+    map_label = 'Открыть участок на карте' if ru else 'Open site on map'
+    return f'''<div class="urban-entry">
+<a class="urban-link"{language} href="/work/urban-morphology/">
+  <img src="/images/quay-harbour-760.webp" width="760" height="380" alt="">
+  <span class="urban-caption"><span class="urban-name">Urban Morphology</span><span class="urban-tools">{"Гавань · 3D и ComfyUI" if ru else "West Quay · 3D + ComfyUI"}</span></span>
+  <span class="urban-act">{action} <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12H21M12 3L21 12L12 21"/></svg></span>
+</a>
+<a class="urban-place" href="{point}" target="_blank" rel="noopener noreferrer" aria-label="{map_label}. {district}, {address}">
+  <svg width="18" height="21" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 9c0 6-8 13-8 13S2 15 2 9a8 8 0 1 1 16 0Z"/><circle cx="10" cy="9" r="2.8"/></svg>
+  <span>{district} ↗<small>{address}</small></span>
+</a>
 <a class="urban-film"{language} href="/work/urban-morphology/#film" aria-label="{film_label}"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 0v12l10-6Z"/></svg>0:15</a></div>'''
 
 def artworks_link(ru=False):
@@ -287,6 +303,9 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
     if card_key=='modelcover':
         card='nalichnik-brick.jpg'
         card_width,card_height=960,1080
+    elif card_key=='quay-harbour':
+        card='link-westquay.jpg'
+        card_width,card_height=DIMS[card_key]
     elif card_key in VIEW_CAPTIONS:
         card=cover
         card_width,card_height=DIMS[card_key]
@@ -300,9 +319,9 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         alternates+='\n<meta property="og:locale:alternate" content="'+('en_US' if ru else 'ru_RU')+'">'
     if ru:
         alternates+='\n<link rel="preload" href="/fonts/manrope-cyrillic.woff" as="font" type="font/woff" crossorigin>'
-    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=9">' if path=='/work/urban-morphology/' else ''
+    urban_assets = '<link rel="stylesheet" href="/work/urban-morphology/urban.css?v=10">' if path=='/work/urban-morphology/' else ''
     if home or ru or path=='/work/':
-        urban_assets='<link rel="stylesheet" href="/urban-link.css?v=2"><link rel="stylesheet" href="/project-grid.css">'
+        urban_assets='<link rel="stylesheet" href="/urban-link.css?v=3"><link rel="stylesheet" href="/project-grid.css">'
     if path == art(ATELIER):
         urban_assets = '<link rel="stylesheet" href="/work/baroque-atelier/atelier.css"><script defer src="/work/baroque-atelier/atelier.js"></script>'
     if home or ru or path == '/drawings/':
@@ -410,7 +429,7 @@ def tile_size(p, ru=False):
 def index():
     cards=''.join(f"""<a class="tile {p['id']}" href="{art(p)}"><div class="tile-image">{photo(p['cover'],tile_size(p),first=(i==0))}</div>
 <div class="tile-label"><h2>{p['name']}</h2><span>{p['year']}</span></div><p>{p['type']}</p></a>""" for i,p in enumerate(items))
-    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/urban.webp" width="1536" height="1024" alt="A pedestrian route to the water framed by limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>Vasilyevsky Island · Site model and ComfyUI</p></a>'+cards
+    cards='<a class="tile urban" href="/work/urban-morphology/"><div class="tile-image"><img src="/images/quay-passage.webp" srcset="/images/quay-passage-760.webp 760w, /images/quay-passage-1280.webp 1280w, /images/quay-passage.webp 2496w" sizes="(max-width: 700px) 94vw, 45vw" width="2496" height="1664" alt="The passage to the harbour between limestone and brick"></div><div class="tile-label"><h2>Urban Morphology</h2><span>2026</span></div><p>Vasilyevsky Island · Site model and ComfyUI</p></a>'+cards
     make('/work/','Selected projects — '+NAME,'Seven architecture, interior and computational design projects by Grigorii Goykalov.',f"""<div class="page-title"><h1>Selected projects</h1><a class="line-link" href="/drawings/">Artworks</a></div>
 <div class="tiles">{cards}</div>""")
 
@@ -554,11 +573,11 @@ if __name__=='__main__':
     for i,p in enumerate(items): detail(p,i)
     drawings()
     make('/work/urban-morphology/','Urban Morphology — West Quay — '+NAME,
-         'Explore a passage to the harbour on Vasilyevsky Island in Saint Petersburg. Compare the OpenStreetMap context with the proposal and download the Rhino site model.',
-         project_page(BASE),'urban.webp',
+         'Explore West Quay on Vasilyevsky Island, Saint Petersburg. See five views, change the passage width in 3D and download the Rhino model and ComfyUI graphs.',
+         project_page(BASE, photo, expand, DIMS),'quay-harbour.webp',
          {'id':'urban-morphology','name':'Urban Morphology','year':2026})
     (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" rx="8" fill="#101010"/><g transform="translate(4 4)" color="#fff">'+mark.replace('viewBox="0 0 48 48"','width="48" height="48" viewBox="0 0 48 48"')+'</g></svg>')
     paths=['/','/ru/','/work/','/work/urban-morphology/']+[art(p) for p in items]+['/drawings/']
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-31" if path in ("/","/ru/","/work/","/work/urban-morphology/") else "2026-12-27" if path in ("/work/chamya/",art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{ROOT+path}</loc><lastmod>{"2026-12-31" if path in ("/","/ru/","/work/","/work/urban-morphology/","/work/chamya/","/work/hemiun/") else "2026-12-27" if path in (art(ATELIER),"/drawings/","/work/garnet/") else "2026-12-25" if path == "/work/nalichnik/" else "2026-12-24"}</lastmod></url>' for path in paths)+'\n</urlset>\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ROOT+'/sitemap.xml\n')
     (OUT/'.nojekyll').touch()

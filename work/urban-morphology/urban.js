@@ -54,7 +54,7 @@
     if (orbit.hidden) return;
     try {
       if (!model) {
-        loading ??= import('./massing.js?v=2').then(m => m.mount(page));
+        loading ??= import('./massing.js?v=3').then(m => m.mount(page));
         model = await loading;
       }
       if (!orbit.hidden) model.refresh();
@@ -68,8 +68,14 @@
     }
   });
   function openOrbit() {
-    if (location.hash === '#3d') orbitButton.click();
+    if (location.hash === '#3d') {
+      orbitButton.click();
+      one('.um-case').scrollIntoView();
+    }
   }
+  one('a[href="#3d"]').addEventListener('click', () => {
+    if (location.hash === '#3d') openOrbit();
+  });
   openOrbit();
   window.addEventListener('hashchange', openOrbit);
 
@@ -124,14 +130,24 @@
     slider.addEventListener('input',sync);
     sync();
   });
-  function revealTest() {
-    if (['#compare','#method','#material'].includes(location.hash) && one(location.hash)){
-      one('.experiments').open=true;
-      one(location.hash).scrollIntoView();
-    }
+  group('camera', key => {
+    many('[data-pair]').forEach(box => { box.hidden = box.dataset.pair !== key; });
+  });
+  // Keep old section links usable even when the heading now lives in a drawer.
+  function openSection(){
+    const section = document.getElementById(location.hash.slice(1));
+    if (!section || !page.contains(section)) return;
+    if (section.hasAttribute('data-pair')) one('[data-camera="' + section.dataset.pair + '"]').click();
+    const details = section.closest('details.experiments');
+    if (!details) return;
+    details.open = true;
+    section.scrollIntoView();
   }
-  revealTest();
-  window.addEventListener('hashchange',revealTest);
+  one('a[href="#view-graphs"]').addEventListener('click', () => {
+    if (location.hash === '#view-graphs') openSection();
+  });
+  openSection();
+  window.addEventListener('hashchange', openSection);
 
   const pic=one('.um-fixed img');
   const label=one('.um-fixed figcaption');

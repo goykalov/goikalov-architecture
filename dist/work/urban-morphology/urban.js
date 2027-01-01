@@ -6,14 +6,14 @@
   const orbit = one('.um-orbit');
   const orbitButton = one('button[data-layer="orbit"]');
   let model, loading;
-  function group(attr, update) {
+  function group(attr, update, initial) {
     const buttons = many('[data-'+attr+']');
     function choose(key) {
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === key)));
       update(key);
     }
     buttons.forEach(b => b.addEventListener('click', () => choose(b.dataset[attr])));
-    choose(buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset[attr]);
+    choose(initial ?? buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset[attr]);
   }
   group('setting', width => {
     page.dataset.width=width;
@@ -46,7 +46,7 @@
     next.focus();
     next.click();
   }));
-  // Keep the 3D renderer off the critical path of the street photographs.
+  // Start in 3D. Preserve the street study for direct links and as the static fallback.
   orbitButton.hidden = false;
   group('layer', async mode => {
     page.dataset.layer = mode;
@@ -66,10 +66,10 @@
         orbitButton.textContent = 'Retry 3D';
       }
     }
-  });
+  }, location.hash === '#street' ? 'photo' : 'orbit');
   function openOrbit() {
     if (location.hash === '#3d') {
-      orbitButton.click();
+      if (orbit.hidden) orbitButton.click();
       one('.um-case').scrollIntoView();
     }
   }

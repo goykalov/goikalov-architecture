@@ -6,8 +6,8 @@
       <p class="um-caption">West Quay · Independent study</p>
       <div class="um-actions">
         <a class="um-shortcut um-play" href="Urban_Morphology.mp4" aria-haspopup="dialog" aria-controls="quay-film"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 0v12l10-6Z"/></svg>Watch film · 0:15</a>
-        <a href="#plan" class="um-shortcut">Site plan ↓</a>
         <a href="#3d" class="um-shortcut">3D model ↓</a>
+        <a href="#plan" class="um-shortcut">Site plan ↓</a>
         <a href="#view-graphs" class="um-shortcut">ComfyUI ↓</a>
       </div>
     </div>
@@ -21,40 +21,10 @@
       <video src="Urban_Morphology.mp4" data-poster="film-poster.webp" width="1080" height="1080" preload="none" playsinline muted controls aria-label="A rotating model of West Quay. The passage narrows from 18 to 12 metres and opens again. Raising or lowering the brick block changes total floor area from 32,418 to 37,682 square metres."></video>
     </div>
   </dialog>
-  <section class="quay-views" id="views" aria-label="Five views of the 15 metre proposal">
-    [[gallery]]
+  <section class="quay-views quay-cover" aria-label="View from the harbour">
+    [[cover]]
   </section>
-  <section class="site-view" id="plan">
-    <div class="site-text">
-      <p class="um-note">01 &nbsp; / &nbsp; Former Lenexpo grounds</p>
-      <h2>From Nalichnaya to the water</h2>
-      <p>I drew a 166 m walk from the street edge opposite Opochininsky Garden to the quay. The first layout cut through Hall 3. I shortened two wings to keep the hall and pulled block D back from the diagonal footpath.</p>
-      <p>I chose the <a class="line-link" href="#street" id="um-middle">15 m opening</a>. It gives a 16.1° view from S1 and leaves 10 m between B and the hall. At 18 m that gap falls to 7.8 m.</p>
-      <p class="um-minor">This study replaces halls 1 and 2 as mapped in OSM. The dashed line marks my study area. The original ComfyUI images predate the site plan.</p>
-      <a href="West_Quay_Site.zip" download class="site-download">Site model · Rhino + GeoJSON ↓</a>
-    </div>
-    <div class="site-desk">
-      <div class="map-tabs" role="group" aria-label="Site comparison">
-        <button type="button" data-map="proposal" aria-pressed="true">Proposal</button>
-        <button type="button" data-map="mapped" aria-pressed="false">OSM</button>
-        <button type="button" data-map="image" aria-pressed="false">Early aerial</button>
-      </div>
-      <figure class="map-sheet" data-mode="proposal">
-        [[harbour]]
-        <figcaption><a href="[[location]]" class="line-link" target="_blank" rel="noopener">103 Bolshoy Prospekt, V.O. ↗</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
-      </figure>
-      <figure class="um-lens aerial" hidden>
-      <div class="lens-stack">
-        <img src="aerial.webp" width="1448" height="1086" loading="lazy" alt="Aerial interpretation of the four blocks and two piers, with the pedestrian route down to the quay.">
-        <img class="under" src="model-revision.webp" width="1448" height="1086" loading="lazy" alt="Blender view of the same four blocks.">
-        <span class="divider" aria-hidden="true"><span>↔</span></span>
-        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the aerial view">
-      </div>
-      <figcaption><span>Initial scheme · 18 m</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
-    </figure>
-    </div>
-  </section>
-  <div class="study-heading"><p class="um-note">02 &nbsp; / &nbsp; Interactive study</p><h2>How wide should the passage be?</h2></div>
+  <div class="study-heading"><p class="um-note">01 &nbsp; / &nbsp; Interactive study</p><h2>How wide should the passage be?</h2></div>
   <section class="um-case" aria-label="Compare passage widths and building heights" id="street">
     <div class="um-picture" id="3d">
       <div class="um-stage">
@@ -107,6 +77,40 @@
       </div>
     </div>
     <p class="quay-credit"><span class="street-only">Early street study · Updated site plan</span><span class="mass-only">Context heights from OSM tags or estimated</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+  </section>
+
+  <section class="site-view" id="plan">
+    <div class="site-text">
+      <p class="um-note">02 &nbsp; / &nbsp; Former Lenexpo grounds</p>
+      <h2>From Nalichnaya to the water</h2>
+      <p>I drew a 166 m walk from the street edge opposite Opochininsky Garden to the quay. The first layout cut through Hall 3. I shortened two wings to keep the hall and pulled block D back from the diagonal footpath.</p>
+      <p>I chose the <a class="line-link" href="#street" id="um-middle">15 m opening</a>. It gives a 16.1° view from S1 and leaves 10 m between B and the hall. At 18 m that gap falls to 7.8 m.</p>
+      <p class="um-minor">This study replaces halls 1 and 2 as mapped in OSM. The dashed line marks my study area. The original ComfyUI images predate the site plan.</p>
+      <a href="West_Quay_Site.zip" download class="site-download">Site model · Rhino + GeoJSON ↓</a>
+    </div>
+    <div class="site-desk">
+      <div class="map-tabs" role="group" aria-label="Site comparison">
+        <button type="button" data-map="proposal" aria-pressed="true">Proposal</button>
+        <button type="button" data-map="mapped" aria-pressed="false">OSM</button>
+        <button type="button" data-map="image" aria-pressed="false">Early aerial</button>
+      </div>
+      <figure class="map-sheet" data-mode="proposal">
+        [[harbour]]
+        <figcaption><a href="[[location]]" class="line-link" target="_blank" rel="noopener">103 Bolshoy Prospekt, V.O. ↗</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+      </figure>
+      <figure class="um-lens aerial" hidden>
+      <div class="lens-stack">
+        <img src="aerial.webp" width="1448" height="1086" loading="lazy" alt="Aerial interpretation of the four blocks and two piers, with the pedestrian route down to the quay.">
+        <img class="under" src="model-revision.webp" width="1448" height="1086" loading="lazy" alt="Blender view of the same four blocks.">
+        <span class="divider" aria-hidden="true"><span>↔</span></span>
+        <input type="range" min="0" max="100" value="0" aria-label="Reveal the underlying model for the aerial view">
+      </div>
+      <figcaption><span>Initial scheme · 18 m</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="true" data-split="0">View</button></span></figcaption>
+    </figure>
+    </div>
+  </section>
+  <section class="quay-views" id="views" aria-label="Four views of the 15 metre proposal">
+    [[gallery]]
   </section>
 
   <section class="um-section" id="files">
@@ -221,4 +225,4 @@
   </section>
   <nav class="next" aria-label="Project navigation"><a href="/work/">All projects</a><a class="next-link" href="/work/nalichnik/"><span>Next project</span>Nalichnik</a></nav>
 </article>
-<script defer src="urban.js?v=10"></script>
+<script defer src="urban.js?v=11"></script>

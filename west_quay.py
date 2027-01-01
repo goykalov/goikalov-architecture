@@ -178,7 +178,7 @@ def views(photo, expand, dimensions):
           </div>
           <figcaption><span>{label}</span><span class="lens-control"><button type="button" aria-pressed="false" data-split="100">Model</button><button type="button" aria-pressed="false" data-split="0">View</button></span></figcaption>
         </figure>''')
-    return {'gallery': gallery, 'view_links': rows, 'view_pairs': pairs}
+    return {'cover': gallery[:1], 'gallery': gallery[1:], 'view_links': rows, 'view_pairs': pairs}
 
 
 def project_page(base, photo, expand, dimensions):

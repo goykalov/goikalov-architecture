@@ -333,10 +333,10 @@
 #um .um-head .um-actions .um-shortcut{font-size:clamp(.84rem,1.02vw,1.3rem)}
 #um .quay-views{display:grid;grid-template-columns:1.5fr 1.333fr .799fr 1.5fr;gap:clamp(12px,1.25vw,24px)}
 #um .quay-views figure{min-width:0}
-#um .quay-views figure:first-child{grid-column:1/-1}
+#um .quay-cover figure{grid-column:1/-1}
 #um .quay-views .enlarge{display:block;background:#1a1b1b}
 #um .quay-views figcaption{font-size:clamp(.82rem,1.05vw,1.19rem);margin:.55rem 0 0}
-#um .quay-views figure:first-child figcaption{margin-bottom:clamp(.6rem,1.2vw,1.65rem)}
+#um .quay-cover{margin-bottom:clamp(2rem,4vw,5rem)}
 #um .study-heading{padding:clamp(2rem,4vw,5rem) 0 clamp(1.5rem,2.4vw,3rem);border-top:var(--hair)}
 #um .study-heading h2{font-size:clamp(1.82rem,3.35vw,4.35rem)}
 #um .study-heading p{margin-bottom:1rem}
@@ -380,10 +380,10 @@
 }
 @media(max-width:700px){
   #um .quay-views{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem;align-items:start}
-  #um .quay-views figure:nth-child(n+2) img{aspect-ratio:1.22;object-fit:cover}
-  #um .quay-views figure:nth-child(4) img{object-position:center 73%}
+  #um .quay-views:not(.quay-cover) figure img{aspect-ratio:1.22;object-fit:cover}
+  #um .quay-views figure:nth-child(3) img{object-position:center 73%}
   #um .quay-views .expand{width:1.7rem;height:1.7rem;bottom:.4rem;right:.4rem}
-  #um .quay-views figure:first-child figcaption{margin-bottom:0}
+  #um .quay-cover{margin-bottom:1.75rem}
   #um .um-head{gap:.6rem}
   #um .um-head h1{font-size:clamp(1.8rem,10vw,3.85rem)}
   #um .um-head .um-actions{justify-content:space-between;gap:.18rem .3rem}

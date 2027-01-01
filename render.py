@@ -326,6 +326,8 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
         urban_assets = '<link rel="stylesheet" href="/work/baroque-atelier/atelier.css"><script defer src="/work/baroque-atelier/atelier.js"></script>'
     if home or ru or path == '/drawings/':
         urban_assets += '<link rel="stylesheet" href="/artworks.css">'
+    cut_css = '<link rel="stylesheet" href="/section-cut.css?v=2">' if home else ''
+    cut_js = '<script defer src="/section-cut.js?v=2"></script>' if home else ''
     schema=metadata(path,title,description,cover,extra,lang)
     document=f"""<!doctype html>
 <html lang="{lang}" id="top">
@@ -349,10 +351,10 @@ def make(path,title,description,content,cover='modelcover.webp', extra=None):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css?v=18">
-<link rel="stylesheet" href="/section-cut.css">{urban_assets}
+{cut_css}{urban_assets}
 <script type="application/ld+json">{schema}</script>
 <script defer src="/site.js?v=17"></script>
-<script defer src="/section-cut.js"></script>
+{cut_js}
 </head>
 <body class="{'home' if home else 'russian' if ru else 'inside'}">{ru_header() if ru else header(path)}
 <main id="main" class="wrap" tabindex="-1">

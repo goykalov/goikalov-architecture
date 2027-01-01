@@ -1,7 +1,7 @@
 (() => {
-  const main = document.querySelector('main');
+  const main = document.querySelector('body.home > main');
   if (!main || !window.CSS?.supports('clip-path', 'inset(0px)') ||
-      !CSS.supports('-webkit-text-stroke', '1px white')) return;
+      !document.createElement('canvas').getContext('2d')) return;
 
   const screen = document.createElement('div');
   screen.className = 'section-cut-screen';
@@ -21,8 +21,8 @@
   const highContrast = matchMedia('(forced-colors: active)');
   let paused = false;
   try { paused = sessionStorage.getItem('section-cut-paused') === 'true'; } catch {}
-  let headings = [], photos = [], visibleHeadings = [], visiblePhotos = [];
-  let dirty = true, raf = 0, last = null, elapsed = 0, settleUntil = 0;
+  let photos = [], visibleHeadings = [], visiblePhotos = [];
+  let dirty = true, raf = 0, last = null, elapsed = 0;
   try { elapsed = Number(sessionStorage.getItem('section-cut-clock')) || 0; } catch {}
   let viewportWidth = window.innerWidth, suspended = false;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -31,31 +31,158 @@
     if (node.style.getPropertyValue(name) !== value) node.style.setProperty(name, value);
   };
 
-  function refresh() {
-    headings = [...main.querySelectorAll('h1, h2')]
-      .filter(heading => !heading.closest('.credits'))
-      .map(heading => {
-        // Keep each real link intact, including its focus ring and hit area.
-        const host = heading.children.length === 1 && heading.firstElementChild.tagName === 'A'
-          ? heading.firstElementChild : heading;
-        if (!host.classList.contains('section-cut-type')) {
-          const fill = document.createElement('span');
-          fill.className = 'section-cut-fill';
-          while (host.firstChild) fill.append(host.firstChild);
-          const outline = fill.cloneNode(true);
-          outline.className = 'section-cut-outline';
-          outline.setAttribute('aria-hidden', 'true');
-          outline.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-          outline.querySelectorAll('a, button').forEach(node => node.setAttribute('tabindex', '-1'));
-          host.classList.add('section-cut-type');
-          host.append(fill, outline);
-        }
-        return host;
-      });
+  // Use the browser's own spacing and baseline. The original, selectable text
+  // stays in the heading, including when motion or canvas is unavailable.
+  const sparks = [];
+  let sparkCount = 0;
+  const contrast = matchMedia('(prefers-contrast: more)');
+  function prepare(host) {
+    const text = host.firstChild;
+    const mark = document.createElement('span');
+    mark.className = 'section-cut-baseline';
+    mark.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('canvas');
+    const outline = document.createElement('canvas');
+    fill.className = 'section-cut-fill';
+    outline.className = 'section-cut-outline';
+    for (const canvas of [fill, outline]) canvas.setAttribute('aria-hidden', 'true');
+    const words = document.createElement('span');
+    words.className = 'section-cut-words';
+    words.append(text);
+    host.classList.add('section-cut-type');
+    host.append(words, mark, fill, outline);
+    return {host, text, mark, fill, outline};
+  }
 
+  function paint(face, box) {
+    const {host, text, mark, fill, outline} = face;
+    const style = getComputedStyle(host);
+    const em = parseFloat(style.fontSize);
+    const scale = em < 64 ? 3 : clamp(Math.ceil(window.devicePixelRatio || 1), 2, 3);
+    const key = [style.fontFamily, em, style.letterSpacing, style.wordSpacing,
+      style.color, box.width, scale, contrast.matches].join('|');
+    if (face.key === key) return;
+    face.key = key;
+    const range = document.createRange();
+    const base = mark.getBoundingClientRect().top - box.top;
+    const pad = Math.ceil(em * .12);
+    const chars = [];
+    let right = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (text.data[i] === ' ') continue;
+      range.setStart(text, i);
+      range.setEnd(text, i + 1);
+      const rect = range.getBoundingClientRect();
+      chars.push([text.data[i], rect.left - box.left + pad]);
+      right = rect.right - box.left;
+    }
+    const width = Math.ceil(right + 2 * pad);
+    const height = Math.ceil(base + em * .36 + pad);
+    const ink = fill.getContext('2d', {willReadFrequently:true});
+    const edge = outline.getContext('2d');
+    if (!ink || !edge || width <= 0 || !height) return;
+    for (const ctx of [ink, edge]) {
+      const canvas = ctx.canvas;
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      canvas.style.width = px(width);
+      canvas.style.height = px(height);
+      canvas.style.left = canvas.style.top = px(-pad);
+      ctx.scale(scale, scale);
+      ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+      ctx.fillStyle = ctx.strokeStyle = style.color;
+      ctx.lineJoin = 'round';
+    }
+    edge.lineWidth = contrast.matches ? 1.35 : em < 55 ? .84 : 1.04;
+    for (const [char, x] of chars) {
+      ink.fillText(char, x, base + pad);
+      edge.strokeText(char, x, base + pad);
+    }
+    // Keep a centred contour. Erase only the interior of the combined ink
+    // mask, so construction seams inside overlapping strokes disappear but
+    // the outer edge doesn't expand into the gaps between neighbouring letters.
+    const core = document.createElement('canvas');
+    core.width = fill.width;
+    core.height = fill.height;
+    const mask = core.getContext('2d');
+    if (!mask) { host.classList.remove('section-cut-ready'); return; }
+    const inset = Math.ceil(edge.lineWidth * scale * .65);
+    mask.drawImage(fill, 0, 0);
+    mask.globalCompositeOperation = 'destination-in';
+    for (const [dx, dy] of [[-inset,0], [inset,0], [0,-inset], [0,inset]]) {
+      mask.drawImage(fill, dx, dy);
+    }
+    edge.resetTransform();
+    edge.globalCompositeOperation = 'destination-out';
+    edge.drawImage(core, 0, 0);
+    core.width = core.height = 0;
+    face.scale = scale;
+    face.pad = pad;
+    face.width = width;
+    // Read the mask once after typesetting, never in the animation loop.
+    try { face.alpha = ink.getImageData(0, 0, fill.width, fill.height).data; }
+    catch { face.alpha = null; }
+    host.classList.add('section-cut-ready');
+  }
+
+  function glint(y, size, pulse) {
+    if (!sparks[sparkCount]) {
+      const dot = document.createElement('i');
+      dot.className = 'section-cut-glint';
+      screen.firstElementChild.append(dot);
+      sparks.push(dot);
+    }
+    const dot = sparks[sparkCount++];
+    const glow = pulse * (.94 + .06 * Math.sin(elapsed / 47 + sparkCount));
+    if (dot.hidden) dot.hidden = false;
+    dot.style.transform = 'translateY(' + px(y) + ') scale(' + (size * (.86 + .23 * glow)).toFixed(2) + ')';
+    dot.style.opacity = (.51 + .46 * glow).toFixed(2);
+  }
+
+  // The cut through an o yields two bands. Light the outside of each,
+  // not both edges of every thin stroke. Leave empty columns untouched.
+  function contacts(face, offset, top) {
+    const {alpha, scale, pad, fill} = face;
+    if (!alpha || offset < 0 || offset >= face.width) return;
+    const col = Math.floor(offset * scale), stride = fill.width * 4;
+    const runs = [];
+    let from = -1;
+    for (let y = 0, k = col * 4 + 3; y < fill.height; y++, k += stride) {
+      if (alpha[k] >= 128) {
+        if (from < 0) from = y;
+      } else if (from >= 0) {
+        if (y - from >= scale) runs.push([from / scale, y / scale]);
+        from = -1;
+      }
+    }
+    if (!runs.length) { face.bands = 0; return; }
+    if (face.bands !== runs.length) face.contactStart = elapsed;
+    face.bands = runs.length;
+    const age = elapsed - face.contactStart;
+    const wave = .5 + .5 * Math.cos(age / 118);
+    const pulse = Math.max(0, 1 - age / 165, .86 * wave ** 5);
+    const origin = top - pad;
+    const size = face.host.tagName === 'H1' ? 1 : .79;
+    for (let i = 0; i < runs.length; i++) {
+      const [a, b] = runs[i];
+      if (runs.length === 1 && b - a > 9) {
+        glint(origin + a, size, pulse);
+        glint(origin + b, size, pulse);
+      } else {
+        const pos = runs.length === 1 ? (a+b)/2 : !i ? a : i === runs.length-1 ? b : (a+b)/2;
+        glint(origin + pos, size, pulse);
+      }
+    }
+  }
+
+  const headings = [...main.querySelectorAll('h1, h2')].filter(h =>
+    h.childNodes.length === 1 && h.firstChild.nodeType === Node.TEXT_NODE
+  ).map(prepare);
+
+  function refresh() {
     // Local overlays scroll with their photographs. No duplicate image downloads,
     // full-screen tint, video overlays, or changes to the interactive drawing field.
-    photos = [...main.querySelectorAll('.cover-frame img, .side-frame img, .tile-image img, .enlarge img')]
+    photos = [...main.querySelectorAll('.cover-frame img, .side-frame img')]
       .map(image => {
         const host = image.parentElement;
         let shade = host.querySelector('.section-cut-photo');
@@ -77,7 +204,13 @@
       const rect = node.getBoundingClientRect();
       return rect.width > 0 && rect.height > 0 && rect.bottom >= -40 && rect.top <= window.innerHeight + 40;
     };
-    visibleHeadings = headings.filter(inView).map(host=>({host,rect:host.getBoundingClientRect()}));
+    visibleHeadings = [];
+    for (const face of headings) {
+      const rect = face.host.getBoundingClientRect();
+      if (!rect.width || rect.bottom < -40 || rect.top > window.innerHeight + 40) continue;
+      paint(face, rect);
+      if (face.width) visibleHeadings.push({face, rect});
+    }
     visiblePhotos = photos.filter(({ host }) => inView(host)).map(photo => {
       const style = getComputedStyle(photo.image);
       const rect=photoGeometry({...photo, fit:style.objectFit,position:style.objectPosition.split(' ')});
@@ -124,7 +257,7 @@
   }
 
   function render() {
-    if (dirty || performance.now()<settleUntil) measure();
+    if (dirty) measure();
     // Constant speed; the two directions meet without a reset or a jump.
     const travel = (0.61 + elapsed / 32000) % 2;
     const progress = travel <= 1 ? travel : 2 - travel;
@@ -134,9 +267,13 @@
     const headingFrames = visibleHeadings;
     const photoFrames = visiblePhotos;
     setStyle(screen, '--screen-cut', px(x));
-    for (const { host, rect } of headingFrames) {
-      setStyle(host, '--heading-cut', px(clamp(x - rect.left, 0, rect.width)));
+    sparkCount = 0;
+    for (const { face, rect } of headingFrames) {
+      const offset = x - rect.left + face.pad;
+      setStyle(face.host, '--heading-cut', px(clamp(offset, 0, face.width)));
+      if (!paused) contacts(face, offset + .5, rect.top);
     }
+    for (let i = sparkCount; i < sparks.length; i++) sparks[i].hidden = true;
     for (const { photo, rect } of photoFrames) {
       if (!rect) continue;
       const clip = 'inset(0 ' + px(rect.width-clamp(x-rect.origin,0,rect.width)) + ' 0 0)';
@@ -151,7 +288,7 @@
     if (last !== null && moving()) elapsed += Math.min(time - last, 100);
     last = time;
     if (!suspended && !document.hidden) render();
-    if (moving() || (!suspended && !document.hidden && time < settleUntil)) raf = requestAnimationFrame(frame);
+    if (moving()) raf = requestAnimationFrame(frame);
   }
   function invalidate() {
     dirty = true;
@@ -171,9 +308,8 @@
     raf = 0;
     last = null;
     toggle.hidden = reduced.matches || highContrast.matches;
-    const ru = document.documentElement.lang === 'ru';
-    toggle.textContent = ru ? (paused ? 'Запустить линию' : 'Остановить линию') : (paused ? 'Resume line' : 'Pause line');
-    toggle.setAttribute('aria-label', ru ? toggle.textContent : paused ? 'Resume the moving section line' : 'Pause the moving section line');
+    toggle.textContent = paused ? 'Resume line' : 'Pause line';
+    toggle.setAttribute('aria-label', paused ? 'Resume the moving section line' : 'Pause the moving section line');
 
     invalidate();
   }
@@ -196,27 +332,22 @@
   visualViewport?.addEventListener('resize', syncMotion, { passive: true });
   visualViewport?.addEventListener('scroll', invalidate, { passive: true });
   main.addEventListener('load', invalidate, true);
-  main.addEventListener('toggle', invalidate, true);
-  // Cover transitions must stay aligned even when the line is paused.
-  for (const event of ['pointerover', 'pointerout']) {
-    main.addEventListener(event, e => {
-      if (e.target.closest('.tile')) {
-        settleUntil = performance.now() + 700;
-        invalidate();
-      }
-    }, { passive: true });
-  }
   const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(invalidate) : null;
   resize?.observe(main);
-  // Routes replace main's children; decoration never retriggers this observer.
+  // The slideshow replaces the cover whenever a new project is selected.
   const gallery = main.querySelector('.stage-view');
   if (gallery) new MutationObserver(refresh).observe(gallery,{childList:true});
-  main.querySelectorAll('details').forEach(node=>node.addEventListener('toggle',invalidate));
   const overlays = new MutationObserver(syncMotion);
   overlays.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   document.querySelectorAll('dialog, .top nav').forEach(node =>
     overlays.observe(node, { attributes: true, attributeFilter: ['open', 'class'] }));
-  document.fonts?.ready.then(invalidate);
+  function retype() {
+    for (const face of headings) face.key = null;
+    invalidate();
+  }
+  document.fonts?.ready.then(retype);
+  document.fonts?.addEventListener('loadingdone', retype);
+  contrast.addEventListener?.('change', retype);
   refresh();
   syncMotion();
 })();
